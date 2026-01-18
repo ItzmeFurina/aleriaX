@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "161023602994",
+    "project_id": "digitalwings-50417",
+    "storage_bucket": "digitalwings-50417.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:161023602994:android:f347c011e611af6f93272b",
+        "android_client_info": {
+          "package_name": "com.example.digitalwings"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "161023602994-ba97h2irb6vndvb0pogfhhhds2j854pg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.digitalwings",
+            "certificate_hash": "9ae12cfdf8131a57d82a08167a652a12b7c0c397"
+          }
+        },
+        {
+          "client_id": "161023602994-4fkjm1nn28vfssi2ovfhkc126h69gn46.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhJC03yijl0RLpWwIyCwJOboHYu_VS_Aw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "161023602994-4fkjm1nn28vfssi2ovfhkc126h69gn46.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "161023602994-nvledofq2j2q1r206t861h33s0v7ev85.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.digitalwings"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

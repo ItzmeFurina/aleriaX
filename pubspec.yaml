@@ -1,0 +1,71 @@
+name: aleriax
+description: "A new Flutter project."
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  lucide_flutter: 0.555.0
+  animated_splash_screen: ^1.3.0
+  flutter_map: ^8.2.2
+  latlong2: ^0.9.1
+  chewie: ^1.13.0
+  firebase_core: ^4.2.1
+  firebase_auth: ^6.1.2
+  google_sign_in: ^6.1.0
+  cloud_firestore: ^6.1.0
+  shared_preferences: ^2.5.3
+  audioplayers: ^6.5.1
+  just_audio: ^0.10.5
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.13.1
+  flutter_lints: ^5.0.0
+
+# -------------------------------------------------------------
+# LAUNCHER ICON CONFIGURATION  
+# (IMPORTANT: Must be top-level, same indentation as 'name')
+# -------------------------------------------------------------
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/cockatoo.png"
+  min_sdk_android: 21
+
+  web:
+    generate: true
+    image_path: "assets/cockatoo.png"
+    background_color: "#FFFFFF"
+    theme_color: "#FFFFFF"
+
+  windows:
+    generate: true
+    image_path: "assets/cockatoo.png"
+    icon_size: 48
+
+  macos:
+    generate: true
+    image_path: "assets/cockatoo.png"
+
+# -------------------------------------------------------------
+# ASSETS
+# -------------------------------------------------------------
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/
+    - assets/birds/
+    - assets/audio/
+    - assets/mp4/
+
+    
