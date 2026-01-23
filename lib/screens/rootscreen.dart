@@ -4,12 +4,14 @@ import '../components/bottom.dart';
 import 'modulescreen.dart';
 import 'videosscree.dart';
 import 'imagescreen.dart';
-import 'quizscreen.dart';
 import 'maps.dart';
+import 'profile.dart';
 
 
 class RootScreen extends StatefulWidget {
-  const RootScreen({super.key});
+  final bool isGuest;
+
+  const RootScreen({super.key, this.isGuest = false});
 
   @override
   State<RootScreen> createState() => _RootScreenState();
@@ -18,18 +20,20 @@ class RootScreen extends StatefulWidget {
 class _RootScreenState extends State<RootScreen> {
   int activeIndex = 0;
 
-  final screens =  [
-    ModulesScreen(),
+  late final List<Widget> screens;
+
+@override
+void initState() {
+  super.initState();
+
+  screens = [
+    ModulesScreen(isGuest: widget.isGuest),
     VideosScreen(),
     BirdGalleryScreen(),
-    QuizTopicsScreen(),
     MapsScreen(),
-    
-    // ImagesScreen(),
-    // QuizScreen(),
-    // MapsScreen(),
+    ProfileScreen(),
   ];
-
+}
   @override
   Widget build(BuildContext context) {
     return Scaffold(

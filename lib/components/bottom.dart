@@ -17,8 +17,8 @@ class BottomNav extends StatelessWidget {
       {"icon": LucideIcons.bookOpen, "label": "Modules"},
       {"icon": LucideIcons.video, "label": "Videos"},
       {"icon": LucideIcons.image, "label": "Images"},
-      {"icon": LucideIcons.clipboardList, "label": "Quiz"},
       {"icon": LucideIcons.map, "label": "Maps"},
+      {"icon": LucideIcons.user, "label": "Profile"},
     ];
 
     return Container(

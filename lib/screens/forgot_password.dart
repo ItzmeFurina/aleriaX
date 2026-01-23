@@ -1,7 +1,7 @@
-
-import 'signup.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+import 'auth_screen.dart'; // import AuthScreen
 
 class ForgotPassword extends StatefulWidget {
   const ForgotPassword({super.key});
@@ -12,25 +12,20 @@ class ForgotPassword extends StatefulWidget {
 
 class _ForgotPasswordState extends State<ForgotPassword> {
   String email = "";
-  TextEditingController mailcontroller = new TextEditingController();
-
+  TextEditingController mailcontroller = TextEditingController();
   final _formkey = GlobalKey<FormState>();
 
   resetPassword() async {
     try {
       await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(
-        "Password Reset Email has been sent !",
-        style: TextStyle(fontSize: 20.0),
-      )));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text("Password Reset Email has been sent!", style: TextStyle(fontSize: 18)),
+      ));
     } on FirebaseAuthException catch (e) {
       if (e.code == "user-not-found") {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(
-          "No user found for that email.",
-          style: TextStyle(fontSize: 20.0),
-        )));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text("No user found for that email.", style: TextStyle(fontSize: 18)),
+        ));
       }
     }
   }
@@ -39,130 +34,63 @@ class _ForgotPasswordState extends State<ForgotPassword> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Container(
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 40),
         child: Column(
           children: [
-            SizedBox(
-              height: 70.0,
-            ),
-            Container(
-              alignment: Alignment.topCenter,
-              child: Text(
-                "Password Recovery",
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 30.0,
-                    fontWeight: FontWeight.bold),
+            const SizedBox(height: 70),
+            const Center(child: Text("Password Recovery", style: TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.bold))),
+            const SizedBox(height: 10),
+            const Text("Enter your email", style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 30),
+            Form(
+              key: _formkey,
+              child: TextFormField(
+                controller: mailcontroller,
+                style: const TextStyle(color: Colors.white),
+                decoration: InputDecoration(
+                  hintText: "Email",
+                  hintStyle: const TextStyle(color: Colors.white, fontSize: 18),
+                  prefixIcon: const Icon(Icons.email, color: Colors.white70),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(30)),
+                  filled: true,
+                  fillColor: Colors.grey[900],
+                ),
+                validator: (v) => v == null || v.isEmpty ? 'Please enter email' : null,
               ),
             ),
-            SizedBox(
-              height: 10.0,
+            const SizedBox(height: 20),
+            GestureDetector(
+              onTap: () {
+                if (_formkey.currentState!.validate()) {
+                  setState(() => email = mailcontroller.text);
+                  resetPassword();
+                }
+              },
+              child: Container(
+                width: 150,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+                child: const Center(child: Text("Send Email", style: TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold))),
+              ),
             ),
-            Text(
-              "Enter your mail",
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20.0,
-                  fontWeight: FontWeight.bold),
+            const SizedBox(height: 50),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text("Don't have an account?", style: TextStyle(color: Colors.white, fontSize: 16)),
+                const SizedBox(width: 5),
+                GestureDetector(
+                  onTap: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (_) => const AuthScreen(showSignUp: true)),
+                    );
+                  },
+                  child: const Text("Create", style: TextStyle(color: Color.fromARGB(225, 184, 166, 6), fontSize: 18, fontWeight: FontWeight.w500)),
+                ),
+              ],
             ),
-            Expanded(
-                child: Form(
-                    key: _formkey,
-                    child: Padding(
-                      padding: EdgeInsets.only(left: 10.0),
-                      child: ListView(
-                        children: [
-                          Container(
-                            padding: EdgeInsets.only(left: 10.0),
-                            decoration: BoxDecoration(
-                              border:
-                                  Border.all(color: Colors.white70, width: 2.0),
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                            child: TextFormField(
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Please Enter Email';
-                                }
-                                return null;
-                              },
-                              controller: mailcontroller,
-                              style: TextStyle(color: Colors.white),
-                              decoration: InputDecoration(
-                                  hintText: "Email",
-                                  hintStyle: TextStyle(
-                                      fontSize: 18.0, color: Colors.white),
-                                  prefixIcon: Icon(
-                                    Icons.person,
-                                    color: Colors.white70,
-                                    size: 30.0,
-                                  ),
-                                  border: InputBorder.none),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 40.0,
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              if(_formkey.currentState!.validate()){
-                                setState(() {
-                                  email=mailcontroller.text;
-                                });
-                                resetPassword();
-                              }
-                            },
-                            child: Container(
-                              width: 140,
-                              padding: EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(10)),
-                              child: Center(
-                                child: Text(
-                                  "Send Email",
-                                  style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 18.0,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 50.0,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                "Don't have an account?",
-                                style: TextStyle(
-                                    fontSize: 18.0, color: Colors.white),
-                              ),
-                              SizedBox(
-                                width: 5.0,
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                  Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => SignUp()));
-                                },
-                                child: Text(
-                                  "Create",
-                                  style: TextStyle(
-                                      color: Color.fromARGB(225, 184, 166, 6),
-                                      fontSize: 20.0,
-                                      fontWeight: FontWeight.w500),
-                                ),
-                              )
-                            ],
-                          )
-                        ],
-                      ),
-                    ))),
           ],
         ),
       ),

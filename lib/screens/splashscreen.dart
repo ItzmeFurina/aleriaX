@@ -1,8 +1,8 @@
-import 'package:aleriax/screens/login.dart';
+
 import 'package:flutter/material.dart';
 import 'package:animated_splash_screen/animated_splash_screen.dart';
 import 'package:page_transition/page_transition.dart';
-import 'rootscreen.dart';
+import 'auth_screen.dart';
 
 
 
@@ -56,7 +56,7 @@ class SplashScreen extends StatelessWidget {
           ),
         ],
       ),
-      nextScreen: LogIn(),
+      nextScreen: AuthScreen(),
       splashIconSize: 250,
       splashTransition: SplashTransition.fadeTransition,
       pageTransitionType: PageTransitionType.rightToLeft,
