@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'auth_screen.dart';
 import '../components/header.dart';
@@ -11,40 +12,83 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
-      return const Scaffold(
-        body: Center(child: Text("No user logged in")),
-      );
-    }
+  return Scaffold(
+    backgroundColor: Colors.grey[100],
+    appBar: PreferredSize(
+      preferredSize: const Size.fromHeight(90.0),
+      child: Header(
+        title: "Profile",
+        logo: Image.asset(
+          'assets/cockatoo.png',
+          height: 40,
+        ),
+      ),
+    ),
+    body: Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.person_off, size: 70, color: Colors.grey),
+            const SizedBox(height: 16),
+            const Text(
+              "Guest Mode",
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              "You are not logged in.",
+              style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+            ),
+            const SizedBox(height: 24),
+
+            // 🔹 Button to AuthScreen
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (_) => const AuthScreen()),
+                  (route) => false,
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+              ),
+              child: const Text(
+                "GO TO LOGIN / SIGN UP",
+                style: TextStyle(fontSize: 16),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
 
     final uid = user.uid;
 
     // Define all modules
     final List<Map<String, dynamic>> modules = [
-      {
-        "id": 1,
-        "title": "Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape",
-      },
-      {
-        "id": 2,
-        "title": "Introduction to Avian Biodiversity",
-      },
-      {
-        "id": 3,
-        "title": "Bird Identification Basics",
-      },
+      {"id": 1, "title": "Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape"},
+      {"id": 2, "title": "Introduction to Avian Biodiversity"},
+      {"id": 3, "title": "Bird Identification Basics"},
     ];
 
     return Scaffold(
       backgroundColor: Colors.grey[100],
-       appBar: PreferredSize( // <<< TINANGGAL ANG 'const' DITO
+      appBar: PreferredSize(
         preferredSize: const Size.fromHeight(90.0),
         child: Header(
           title: "Profile",
-          // ⭐ IDINAGDAG ANG LOGO WIDGET DITO
           logo: Image.asset(
-            // **IMPORTANTE**: Palitan ang path na ito kung saan nakalagay ang logo mo.
-            'assets/cockatoo.png', // Halimbawa lang. Palitan ang path.
-            height: 40, // I-adjust ang height kung kailangan
+            'assets/cockatoo.png',
+            height: 40,
           ),
         ),
       ),
@@ -117,18 +161,25 @@ class ProfileScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(name,
-                              style: const TextStyle(
-                                  fontSize: 24, fontWeight: FontWeight.bold)),
-                          const SizedBox(height: 4),
-                          Text("Silver Learner",
-                              style: TextStyle(
-                                  fontSize: 16, color: Colors.grey[600])),
-                        ],
+                      Flexible(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              name,
+                              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis, // prevents overflow
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              "Silver Learner",
+                              style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+                            ),
+                          ],
+                        ),
                       ),
+                      const SizedBox(width: 12),
                       CircleAvatar(
                         radius: 28,
                         backgroundColor: Colors.green[100],
@@ -226,8 +277,7 @@ class ProfileScreen extends StatelessWidget {
                                   border: Border.all(color: Colors.green.shade200),
                                 ),
                                 child: Text(m['title'] ?? 'Unknown Module',
-                                    style: const TextStyle(
-                                        fontSize: 16, color: Colors.green)),
+                                    style: const TextStyle(fontSize: 16, color: Colors.green)),
                               ),
                             ))
                         .toList(),
@@ -241,7 +291,18 @@ class ProfileScreen extends StatelessWidget {
                 Center(
                   child: ElevatedButton(
                     onPressed: () async {
+                      final GoogleSignIn googleSignIn = GoogleSignIn();
+
+                      // Sign out from Firebase
                       await FirebaseAuth.instance.signOut();
+
+                      // Sign out from Google (forces account picker next time)
+                      if (await googleSignIn.isSignedIn()) {
+                        await googleSignIn.disconnect();
+                        await googleSignIn.signOut();
+                      }
+
+                      // Navigate to AuthScreen
                       Navigator.pushAndRemoveUntil(
                         context,
                         MaterialPageRoute(builder: (_) => const AuthScreen()),
@@ -251,8 +312,7 @@ class ProfileScreen extends StatelessWidget {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red,
                       padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                     ),
                     child: const Text("LOGOUT", style: TextStyle(fontSize: 16)),
                   ),

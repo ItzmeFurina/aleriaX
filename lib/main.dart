@@ -1,16 +1,24 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'screens/splashscreen.dart';
-
+import 'package:path_provider/path_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+import 'screens/splashscreen.dart';
+import 'screens/maps.dart'; // Siguraduhin na tama ang path ng maps screen mo
 
-void main() async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // 1. Initialize Firebase
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
-);
+  );
 
+  // 2. Offline Map Bundling Logic
+  await setupOfflineMap();
+
+  // 3. UI Settings
   SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.manual,
     overlays: [],
@@ -24,6 +32,25 @@ void main() async{
   runApp(const AvianApp());
 }
 
+Future<void> setupOfflineMap() async {
+  try {
+    // Gamitin ang Documents Directory dahil ito ang ginamit natin sa MapsScreen
+    final dir = await getApplicationDocumentsDirectory();
+    final targetFile = File("${dir.path}/birds_map_cache.hive");
+
+    if (!await targetFile.exists()) {
+      // Load file mula sa assets/cache/
+      final data = await rootBundle.load("assets/cache/birds_map_cache.hive");
+      final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+      
+      await targetFile.writeAsBytes(bytes);
+      print("✅ Offline map bundled successfully!");
+    }
+  } catch (e) {
+    print("❌ Error bundling map: $e");
+  }
+}
+
 class AvianApp extends StatelessWidget {
   const AvianApp({super.key});
 
@@ -34,7 +61,7 @@ class AvianApp extends StatelessWidget {
       initialRoute: '/splash',
       routes: {
         '/splash': (_) => const SplashScreen(),
-       
+        '/map': (_) => const MapsScreen(), // Halimbawa ng route para sa mapa
       },
     );
   }

@@ -1,11 +1,14 @@
-// lib/maps.dart
-
+import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_map_cache/flutter_map_cache.dart';
 import 'package:latlong2/latlong.dart' as L;
-import '../components/header.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:dio_cache_interceptor_hive_store/dio_cache_interceptor_hive_store.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:flutter_compass/flutter_compass.dart'; // 🧭 Dagdag na package
 
-// Custom data structure para sa mga lokasyon
 class BiodiversitySpot {
   final String title;
   final String details;
@@ -29,150 +32,410 @@ class MapsScreen extends StatefulWidget {
   State<MapsScreen> createState() => _MapsScreenState();
 }
 
-class _MapsScreenState extends State<MapsScreen> {
+class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
+  HiveCacheStore? _cacheStore;
+  Position? _currentPosition;
+  double? _direction; // 🧭 Imbak ng compass heading
+  final MapController _mapController = MapController();
+  String _gpsStatus = "Checking GPS...";
+  StreamSubscription<Position>? _positionStreamSubscription;
+  StreamSubscription<CompassEvent>? _compassSubscription;
+
+  final List<L.LatLng> _gpsTrack = [];
+  BiodiversitySpot? _trackedSpot;
+
   final List<BiodiversitySpot> spots = const [
     BiodiversitySpot(
       title: 'Mt. Palay-Palay Summit Trail',
       details: 'Primary forest zone, 0.5 km from base',
       speciesCount: 32,
       location: L.LatLng(14.214361, 120.645875),
-      birds: ['Philippine Eagle', 'Kingfisher', 'Sunbird'],
+      birds: ['Philippine Eagle', 'Kingfisher', 'Sunbird', 'Flowerpecker'],
     ),
     BiodiversitySpot(
-      title: 'Pico de Loro Forest',
-      details: 'Montane forest habitat, 3.8 km from base',
-      speciesCount: 25,
-      location: L.LatLng(14.215141, 120.647774),
-      birds: ['Owl', 'Parrot', 'Hornbill'],
+      title: 'Mt. Palay-Palay Trailhead',
+      details: 'Early morning bird activity',
+      speciesCount: 15,
+      location: L.LatLng(14.213900, 120.646200),
+      birds: ['Bulbul', 'Swift', 'Oriole'],
     ),
     BiodiversitySpot(
-      title: 'Mataas na Gulod Protected Area',
-      details: 'Core area for biodiversity',
-      speciesCount: 28,
-      location: L.LatLng(14.226800, 120.634572),
-      birds: ['Swiftlet', 'Woodpecker', 'Wren'],
+      title: 'Mt. Palay-Palay Mid-Trail',
+      details: 'Good for canopy birds',
+      speciesCount: 12,
+      location: L.LatLng(14.214800, 120.646500),
+      birds: ['Hornbill', 'Sunbird', 'Drongo'],
+    ),
+    BiodiversitySpot(
+      title: 'Waterfall Area',
+      details: 'Birds frequent the small stream',
+      speciesCount: 10,
+      location: L.LatLng(14.215200, 120.645500),
+      birds: ['Kingfisher', 'Swallow', 'Swiftlet'],
     ),
   ];
 
-  BiodiversitySpot? selectedSpot;
-
-  List<Marker> _buildMarkers() {
-    return spots.map((spot) {
-      return Marker(
-        point: spot.location,
-        width: 60,
-        height: 60,
-        child: GestureDetector(
-          onTap: () {
-            setState(() {
-              selectedSpot = spot;
-            });
-            _showSpotDetails(spot);
-          },
-          child: const Icon(
-            Icons.location_on,
-            color: Colors.red,
-            size: 40,
-          ),
-        ),
-      );
-    }).toList();
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _initializeCache();
+    _checkGpsStatus();
+    _initCompassStream(); // 🧭 Simulan ang compass
   }
 
-  void _showSpotDetails(BiodiversitySpot spot) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) {
-        return DraggableScrollableSheet(
-          initialChildSize: 0.4,
-          minChildSize: 0.2,
-          maxChildSize: 0.8,
-          builder: (context, scrollController) {
-            return Container(
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-              ),
-              padding: const EdgeInsets.all(20),
-              child: ListView(
-                controller: scrollController,
-                shrinkWrap: true,
-                physics: const ClampingScrollPhysics(),
-                children: [
-                  Text(
-                    spot.title,
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      const Icon(Icons.terrain, size: 16, color: Colors.grey),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: Text(
-                          '${spot.speciesCount} bird species • ${spot.details}',
-                          softWrap: true,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 15),
-                  const Text(
-                    'Birds Observed:',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                  ),
-                  const SizedBox(height: 8),
-                  ...spot.birds.map(
-                    (bird) => ListTile(
-                      leading: const Icon(Icons.pets, color: Color.fromARGB(255, 71, 170, 0)), // bird-themed icon
-                      title: Text(bird),
-                      contentPadding: EdgeInsets.zero, // optional to reduce left padding
-                      horizontalTitleGap: 8, // smaller gap
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
-        );
-      },
+  @override
+  void dispose() {
+    _positionStreamSubscription?.cancel();
+    _compassSubscription?.cancel(); // 🧭 Itigil ang compass
+    _cacheStore?.close();
+    _mapController.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // 🧭 Pakikinig sa Magnetic Sensor ng phone
+  void _initCompassStream() {
+    _compassSubscription = FlutterCompass.events!.listen((event) {
+      if (mounted) {
+        setState(() {
+          _direction = event.heading;
+        });
+      }
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _checkGpsStatus();
+    }
+  }
+
+  Future<void> _initializeCache() async {
+    final dir = await getApplicationDocumentsDirectory();
+    setState(() {
+      _cacheStore = HiveCacheStore(dir.path, hiveBoxName: 'birds_map_cache');
+    });
+  }
+
+  Future<void> _checkGpsStatus() async {
+    final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      setState(() => _gpsStatus = "GPS disabled - enable in settings");
+      return;
+    }
+
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      setState(() => _gpsStatus = "Permission denied");
+      return;
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      setState(() => _gpsStatus = "Permission permanently denied");
+      return;
+    }
+
+    setState(() => _gpsStatus = "GPS Ready");
+    _initLocationStream();
+  }
+
+  Future<void> _requestPermissionAndInit() async {
+    LocationPermission permission = await Geolocator.requestPermission();
+    if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
+      setState(() => _gpsStatus = "GPS Ready");
+      _initLocationStream();
+    } else {
+      await Geolocator.openAppSettings();
+    }
+  }
+
+  Future<void> _initLocationStream() async {
+    try {
+      Position position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+      );
+      
+      if (mounted) {
+        setState(() {
+          _currentPosition = position;
+          _gpsTrack.add(L.LatLng(position.latitude, position.longitude));
+        });
+      }
+
+      _positionStreamSubscription = Geolocator.getPositionStream(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          distanceFilter: 5, 
+        ),
+      ).listen((position) {
+        if (position.accuracy > 35) return;
+
+        setState(() {
+          _currentPosition = position;
+          _gpsTrack.add(L.LatLng(position.latitude, position.longitude));
+        });
+      });
+    } catch (_) {
+      setState(() => _gpsStatus = "GPS Error");
+    }
+  }
+
+  double distanceTo(L.LatLng target) {
+    if (_currentPosition == null) return 0;
+    return Geolocator.distanceBetween(
+      _currentPosition!.latitude,
+      _currentPosition!.longitude,
+      target.latitude,
+      target.longitude,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: PreferredSize( // <<< TINANGGAL ANG 'const' DITO
-        preferredSize: const Size.fromHeight(90.0),
-        child: Header(
-          title: "Bird Map",
-          // ⭐ IDINAGDAG ANG LOGO WIDGET DITO
-          logo: Image.asset(
-            // **IMPORTANTE**: Palitan ang path na ito kung saan nakalagay ang logo mo.
-            'assets/cockatoo.png', // Halimbawa lang. Palitan ang path.
-            height: 40, // I-adjust ang height kung kailangan
+      body: Stack(
+        children: [
+          _cacheStore == null
+              ? const Center(child: CircularProgressIndicator())
+              : FlutterMap(
+                  mapController: _mapController,
+                  options: MapOptions(
+                    initialCenter: spots.first.location,
+                    initialZoom: 14,
+                    maxZoom: 17,
+                  ),
+                  children: [
+                    TileLayer(
+                      urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      userAgentPackageName: 'com.digitalwings.app',
+                      tileProvider: CachedTileProvider(store: _cacheStore!),
+                    ),
+                    if (_gpsTrack.isNotEmpty)
+                      PolylineLayer(
+                        polylines: [
+                          Polyline(
+                            points: _gpsTrack,
+                            strokeWidth: 4,
+                            color: Colors.blueAccent.withOpacity(0.7),
+                          ),
+                        ],
+                      ),
+                    MarkerLayer(markers: _buildMarkers()),
+                  ],
+                ),
+          if (_trackedSpot != null && _currentPosition != null)
+            _buildTrackingInfoOverlay(),
+          _buildGpsStatusPanel(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTrackingInfoOverlay() {
+    return Positioned(
+      top: MediaQuery.of(context).padding.top + 16,
+      left: 16,
+      right: 16,
+      child: Card(
+        color: Colors.black.withOpacity(0.85),
+        elevation: 8,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                _trackedSpot!.title.toUpperCase(),
+                style: const TextStyle(color: Colors.grey, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.2),
+              ),
+              const SizedBox(height: 4),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.directions_walk, color: Colors.blueAccent, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    '${distanceTo(_trackedSpot!.location).toStringAsFixed(0)} meters away',
+                    style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       ),
-      body: FlutterMap(
-        options: MapOptions(
-          initialCenter: spots.first.location,
-          initialZoom: 12.0,
-        ),
+    );
+  }
+
+  Widget _buildGpsStatusPanel() {
+    return Positioned(
+      bottom: 24,
+      right: 16,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          TileLayer(
-            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            userAgentPackageName: 'com.digitalwings.app',
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.black.withOpacity(0.7),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              _gpsStatus, 
+              style: const TextStyle(color: Colors.white, fontSize: 11),
+            ),
           ),
-          MarkerLayer(
-            markers: _buildMarkers(),
+          const SizedBox(height: 12),
+          FloatingActionButton(
+            heroTag: "gps",
+            elevation: 4,
+            backgroundColor: _gpsStatus.contains("Ready") ? Colors.blueAccent : Colors.deepOrange,
+            onPressed: () async {
+              if (_gpsStatus == "GPS Ready" && _currentPosition != null) {
+                _mapController.move(
+                  L.LatLng(_currentPosition!.latitude, _currentPosition!.longitude), 
+                  16,
+                );
+              } else {
+                await _requestPermissionAndInit();
+              }
+            },
+            child: Icon(
+              _gpsStatus.contains("Ready") ? Icons.my_location : Icons.gps_off,
+              color: Colors.white,
+            ),
           ),
         ],
+      ),
+    );
+  }
+
+  List<Marker> _buildMarkers() {
+    final markers = spots.map((spot) {
+      return Marker(
+        point: spot.location,
+        width: 50,
+        height: 50,
+        child: GestureDetector(
+          onTap: () => _showSpotDetails(spot),
+          child: const Icon(Icons.location_on, color: Colors.red, size: 42),
+        ),
+      );
+    }).toList();
+
+    if (_currentPosition != null) {
+      // 🧭 Kunin ang heading: unahin ang compass, backup ang GPS
+      double rotationAngle = (_direction ?? _currentPosition!.heading) * (math.pi / 180);
+
+      markers.add(
+        Marker(
+          point: L.LatLng(_currentPosition!.latitude, _currentPosition!.longitude),
+          width: 60,
+          height: 60,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: 35,
+                height: 35,
+                decoration: BoxDecoration(
+                  color: Colors.blueAccent.withOpacity(0.2),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white, width: 2),
+                ),
+              ),
+              Transform.rotate(
+                angle: rotationAngle,
+                child: const Icon(
+                  Icons.navigation, 
+                  color: Colors.blueAccent, 
+                  size: 30
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return markers;
+  }
+
+  void _showSpotDetails(BiodiversitySpot spot) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => Container(
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(2)))),
+            const SizedBox(height: 20),
+            Text(spot.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Icon(Icons.eco, size: 16, color: Colors.green[700]),
+                const SizedBox(width: 4),
+                Text('${spot.speciesCount} Species Found', style: TextStyle(color: Colors.green[800], fontWeight: FontWeight.w600)),
+                const SizedBox(width: 12),
+                const Icon(Icons.info_outline, size: 16, color: Colors.grey),
+                const SizedBox(width: 4),
+                Expanded(child: Text(spot.details, style: const TextStyle(color: Colors.grey), overflow: TextOverflow.ellipsis)),
+              ],
+            ),
+            const SizedBox(height: 20),
+            const Text("NOTABLE BIRDS", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.blueGrey, letterSpacing: 1.1)),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: spot.birds.map((bird) => Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                decoration: BoxDecoration(
+                  color: Colors.blueAccent.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.blueAccent.withOpacity(0.3)),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.flutter_dash, size: 14, color: Colors.blueAccent),
+                    const SizedBox(width: 6),
+                    Text(bird, style: const TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.w500)),
+                  ],
+                ),
+              )).toList(),
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blueAccent,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                ),
+                onPressed: () {
+                  setState(() => _trackedSpot = spot);
+                  Navigator.pop(context);
+                },
+                icon: const Icon(Icons.track_changes),
+                label: const Text("Start Distance Tracking"),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
