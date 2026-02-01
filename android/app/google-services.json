@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "161023602994-ba97h2irb6vndvb0pogfhhhds2j854pg.apps.googleusercontent.com",
+          "client_id": "161023602994-l03qbnthkglpismml4gmeelbi1osl8o9.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.digitalwings",
-            "certificate_hash": "9ae12cfdf8131a57d82a08167a652a12b7c0c397"
+            "certificate_hash": "bea27c94b7ef59f8a0840237e16a9fc2e203f1fc"
           }
         },
         {

@@ -10,7 +10,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class ModulesScreen extends StatefulWidget {
-  final bool isGuest; // true = guest, false = online
+  final bool isGuest;
   const ModulesScreen({super.key, this.isGuest = false});
 
   @override
@@ -18,7 +18,7 @@ class ModulesScreen extends StatefulWidget {
 }
 
 class _ModulesScreenState extends State<ModulesScreen> {
-  int unlockedModule = 1;
+  int guestUnlockedModule = 1;
 
   final List<Map<String, Object>> modules = [
     {
@@ -46,15 +46,14 @@ class _ModulesScreenState extends State<ModulesScreen> {
     super.initState();
     if (widget.isGuest) {
       _loadGuestProgress();
-    } else {
-      _loadOnlineProgress();
     }
   }
 
+  // --- GUEST LOGIC ---
   Future<void> _loadGuestProgress() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
-      unlockedModule = prefs.getInt('unlockedModule') ?? 1;
+      guestUnlockedModule = prefs.getInt('unlockedModule') ?? 1;
     });
   }
 
@@ -63,45 +62,14 @@ class _ModulesScreenState extends State<ModulesScreen> {
     await prefs.setInt('unlockedModule', moduleId);
   }
 
-  Future<void> _loadOnlineProgress() async {
+  // --- ONLINE LOGIC ---
+  Future<void> _saveOnlineProgress(int moduleId, int points, String title) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
 
-    try {
-      final doc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(user.uid)
-          .get();
+    final docRef = FirebaseFirestore.instance.collection('users').doc(user.uid);
 
-      if (doc.exists) {
-        final data = doc.data();
-        final progress =
-            List<Map<String, dynamic>>.from(data?['progress'] ?? []);
-
-        setState(() {
-          if (progress.isEmpty) {
-            unlockedModule = 1;
-          } else {
-            unlockedModule =
-                (progress.map((m) => m['id'] as int).reduce(
-                        (a, b) => a > b ? a : b)) +
-                    1;
-          }
-        });
-      }
-    } catch (e) {
-      debugPrint('Error loading online progress: $e');
-    }
-  }
-
-  Future<void> _saveOnlineProgress(
-      int moduleId, int points, String title) async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
-
-    final docRef =
-        FirebaseFirestore.instance.collection('users').doc(user.uid);
-
+    // ✅ FieldValue.arrayUnion ensures na hindi magdu-duplicate ang same module object sa progress list.
     await docRef.set({
       'progress': FieldValue.arrayUnion([
         {'id': moduleId, 'title': title, 'completed': true}
@@ -110,55 +78,94 @@ class _ModulesScreenState extends State<ModulesScreen> {
     }, SetOptions(merge: true));
   }
 
-  void completeModule(int moduleId, {int points = 0}) {
-    if (moduleId >= unlockedModule) {
-      setState(() {
-        unlockedModule = moduleId + 1;
-      });
+  // 🔹 FIXED: COMPLETE MODULE LOGIC
+  void completeModule(int moduleId, {int points = 0}) async {
+    if (widget.isGuest) {
+      if (moduleId >= guestUnlockedModule) {
+        setState(() => guestUnlockedModule = moduleId + 1);
+        _saveGuestProgress(guestUnlockedModule);
+      }
+    } else {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null) return;
 
-      if (widget.isGuest) {
-        _saveGuestProgress(unlockedModule);
-      } else {
-        final title = modules
-            .firstWhere((m) => m["id"] == moduleId)["title"] as String;
-        _saveOnlineProgress(moduleId, points, title);
+      try {
+        // 1. Check muna natin sa DB kung tapos na ba talaga ang module na ito.
+        final doc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
+        
+        if (doc.exists) {
+          final List progress = doc.data()?['progress'] ?? [];
+          
+          // 2. Hanapin kung ang moduleId ay nandun na sa progress array.
+          bool isAlreadyCompleted = progress.any((m) => m['id'] == moduleId);
+
+          if (!isAlreadyCompleted) {
+            // 3. KUNG WALA PA: Save progress at dagdag points.
+            final title = modules.firstWhere((m) => m["id"] == moduleId)["title"] as String;
+            await _saveOnlineProgress(moduleId, points, title);
+            debugPrint("Module $moduleId completed for the first time. Points added!");
+          } else {
+            // 4. KUNG NANDUN NA: Wag na magdagdag ng points.
+            debugPrint("Module $moduleId already done. Skipping point increment.");
+          }
+        }
+      } catch (e) {
+        debugPrint("Error completing module: $e");
       }
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final double progressValue =
-        (unlockedModule - 1) / modules.length.clamp(1, modules.length);
+    if (widget.isGuest) {
+      return _buildModuleList(guestUnlockedModule);
+    }
+
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return const Scaffold(body: Center(child: Text("Please login")));
+
+    return StreamBuilder<DocumentSnapshot>(
+      stream: FirebaseFirestore.instance.collection('users').doc(user.uid).snapshots(),
+      builder: (context, snapshot) {
+        int onlineUnlocked = 1;
+
+        if (snapshot.hasData && snapshot.data!.exists) {
+          final data = snapshot.data!.data() as Map<String, dynamic>?;
+          final progress = List<dynamic>.from(data?['progress'] ?? []);
+          
+          if (progress.isNotEmpty) {
+            // Logic: Unlocked module is the highest completed ID + 1
+            onlineUnlocked = (progress.map((m) => m['id'] as int).reduce((a, b) => a > b ? a : b)) + 1;
+          }
+        }
+
+        return _buildModuleList(onlineUnlocked);
+      },
+    );
+  }
+
+  Widget _buildModuleList(int unlockedLevel) {
+    // Progress bar value: (completed modules / total modules)
+    final double progressValue = (unlockedLevel - 1) / modules.length;
 
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
           children: [
-            /// ✅ SCROLLABLE HEADER
             Header(
-              title:
-                  widget.isGuest ? "Learning Module (Guest)" : "Learning Module",
-              logo: Image.asset(
-                'assets/cockatoo.png',
-                height: 40,
-                width: 40,
-                 fit: BoxFit.fill,
-              ),
+              title: widget.isGuest ? "Learning Module (Guest)" : "Learning Module",
+              logo: Image.asset('assets/cockatoo.png', height: 40, width: 40, fit: BoxFit.fill),
             ),
-
             const SizedBox(height: 16),
-
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(
                 children: [
                   ProgressCard(progress: progressValue),
                   const SizedBox(height: 16),
-
                   ...modules.map((m) {
                     final int moduleId = m["id"] as int;
-                    final bool isUnlocked = moduleId <= unlockedModule;
+                    final bool isUnlocked = moduleId <= unlockedLevel;
 
                     return Opacity(
                       opacity: isUnlocked ? 1.0 : 0.4,
@@ -166,56 +173,10 @@ class _ModulesScreenState extends State<ModulesScreen> {
                         title: m["title"] as String,
                         description: m["description"] as String,
                         time: m["time"] as String,
-                        topics: [],
+                        topics: const [],
                         onStart: isUnlocked
-                            ? () async {
-                                Widget lessonScreen;
-                                switch (moduleId) {
-                                  case 1:
-                                    lessonScreen = Lesson1Screen(
-                                      moduleId: moduleId,
-                                      isGuest: widget.isGuest,
-                                      onComplete: completeModule,
-                                    );
-                                    break;
-                                  case 2:
-                                    lessonScreen = Lesson2Screen(
-                                      moduleId: moduleId,
-                                      isGuest: widget.isGuest,
-                                      onComplete: completeModule,
-                                    );
-                                    break;
-                                  case 3:
-                                    lessonScreen = Lesson3Screen(
-                                      moduleId: moduleId,
-                                      isGuest: widget.isGuest,
-                                      onComplete: completeModule,
-                                    );
-                                    break;
-                                  default:
-                                    lessonScreen = Lesson1Screen(
-                                      moduleId: moduleId,
-                                      isGuest: widget.isGuest,
-                                      onComplete: completeModule,
-                                    );
-                                }
-
-                                await Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => lessonScreen,
-                                  ),
-                                );
-                              }
-                            : () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      "Finish the previous module to unlock this.",
-                                    ),
-                                  ),
-                                );
-                              },
+                            ? () => _navigateToLesson(moduleId)
+                            : () => _showLockedMessage(),
                       ),
                     );
                   }).toList(),
@@ -225,6 +186,23 @@ class _ModulesScreenState extends State<ModulesScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  void _navigateToLesson(int moduleId) {
+    Widget lessonScreen;
+    switch (moduleId) {
+      case 1: lessonScreen = Lesson1Screen(moduleId: moduleId, isGuest: widget.isGuest, onComplete: completeModule); break;
+      case 2: lessonScreen = Lesson2Screen(moduleId: moduleId, isGuest: widget.isGuest, onComplete: completeModule); break;
+      case 3: lessonScreen = Lesson3Screen(moduleId: moduleId, isGuest: widget.isGuest, onComplete: completeModule); break;
+      default: lessonScreen = Lesson1Screen(moduleId: moduleId, isGuest: widget.isGuest, onComplete: completeModule);
+    }
+    Navigator.push(context, MaterialPageRoute(builder: (_) => lessonScreen));
+  }
+
+  void _showLockedMessage() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text("Finish the previous module to unlock this.")),
     );
   }
 }

@@ -298,7 +298,7 @@ class ProfileScreen extends StatelessWidget {
 
                       // Sign out from Google (forces account picker next time)
                       if (await googleSignIn.isSignedIn()) {
-                        await googleSignIn.disconnect();
+                      
                         await googleSignIn.signOut();
                       }
 

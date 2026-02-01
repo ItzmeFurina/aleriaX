@@ -12,17 +12,30 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(), // 🔹 stream lang, hindi .first
+      stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
-        Widget nextScreen;
+        Widget nextScreen = const SizedBox();
 
         if (snapshot.connectionState == ConnectionState.waiting) {
-          nextScreen = const SizedBox(); // habang nagche-check
+          nextScreen = const SizedBox();
         } else {
-          if (snapshot.hasData && snapshot.data != null) {
-            nextScreen = const RootScreen(); // may login
-          } else {
-            nextScreen = const AuthScreen(); // walang login
+          final user = snapshot.data;
+
+          // ❌ No user logged in
+          if (user == null) {
+            nextScreen = const AuthScreen();
+          }
+
+          // Logged in BUT NOT VERIFIED → Resume verification flow
+          // Do NOT delete the auth user here. Let the AuthScreen handle
+          // verification and possible cancellation (which will remove drafts).
+          else if (!user.emailVerified) {
+            nextScreen = const AuthScreen(showSignUp: true);
+          }
+
+          // ✅ Logged in AND VERIFIED
+          else {
+            nextScreen = const RootScreen();
           }
         }
 

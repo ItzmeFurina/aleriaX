@@ -1,1 +1,43 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"digitalwings-50417","appId":"1:161023602994:android:f347c011e611af6f93272b","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"digitalwings-50417","configurations":{"android":"1:161023602994:android:f347c011e611af6f93272b","ios":"1:161023602994:ios:a920dcd27507af6d93272b","macos":"1:161023602994:ios:a920dcd27507af6d93272b","web":"1:161023602994:web:5a60c33d2fb860ce93272b","windows":"1:161023602994:web:28780eb9dd5b0add93272b"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "digitalwings-50417",
+          "appId": "1:161023602994:android:f347c011e611af6f93272b",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "digitalwings-50417",
+          "configurations": {
+            "android": "1:161023602994:android:f347c011e611af6f93272b",
+            "ios": "1:161023602994:ios:a920dcd27507af6d93272b",
+            "macos": "1:161023602994:ios:a920dcd27507af6d93272b",
+            "web": "1:161023602994:web:5a60c33d2fb860ce93272b",
+            "windows": "1:161023602994:web:28780eb9dd5b0add93272b"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run lint",
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ]
+}
