@@ -1,178 +1,330 @@
+import 'package:aleriax/screens/BirdDetailScreen.dart';
 import 'package:flutter/material.dart';
-import '../birds/eagle.dart';
-import '../birds/falconet.dart';
-import '../birds/fairybluebird.dart';
-import '../birds/hawkcuckoo.dart';
-import '../birds/trogon.dart';
-import '../birds/wooodpecker.dart';
-import '../components/header.dart';
+import 'package:animate_do/animate_do.dart';
+import '../data/birds_data.dart';
 
-class BirdGalleryScreen extends StatelessWidget {
+class BirdGalleryScreen extends StatefulWidget {
   const BirdGalleryScreen({super.key});
 
   @override
+  State<BirdGalleryScreen> createState() => _BirdGalleryScreenState();
+}
+
+class _BirdGalleryScreenState extends State<BirdGalleryScreen> {
+  // DENR Theme Colors
+  static const Color denrDarkGreen = Color(0xFF1B5E20);
+  static const Color denrPrimaryGreen = Color(0xFF2E7D32);
+  static const Color bgLeaf = Color(0xFFF1F8E9);
+
+  @override
   Widget build(BuildContext context) {
-    final birds = [
-      {"name": "Philippine Eagle Owl", "image": "assets/birds/eagle.png"},
-      {"name": "Philippine falconet", "image": "assets/birds/philippinefalconet.webp"},
-      {"name": "Philippine Fairy-bluebird", "image": "assets/birds/Fairy-bluebird.jpg"},
-      {"name": "Philippine hawk-cuckoo", "image": "assets/birds/hawk-cuckoo.webp"},
-      {"name": "Philippine Trogon", "image": "assets/birds/Trogon.jpg"},
-      {"name": "Philippine pygmy woodpecker", "image": "assets/birds/woodpecker.jpg"},
-    ];
+    // 1. Priority Map para sa Sorting Logic
+    // Mas mababang number = Mas mataas sa listahan (Uunahin ang mga endangered)
+    final Map<String, int> statusPriority = {
+      'critically endangered': 1,
+      'endangered': 2,
+      'vulnerable': 3,
+      'near threatened': 4,
+      'least concern': 5,
+    };
+
+    // 2. I-sort ang listahan ng ibon base sa status priority
+    final sortedBirds = List.from(kBirds)..sort((a, b) {
+      final statusA = (a['status'] ?? 'least concern').toString().toLowerCase();
+      final statusB = (b['status'] ?? 'least concern').toString().toLowerCase();
+      
+      final priorityA = statusPriority[statusA] ?? 6; 
+      final priorityB = statusPriority[statusB] ?? 6;
+      
+      return priorityA.compareTo(priorityB);
+    });
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF2F5F3),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-
-            /// ✅ Scrollable header like ModulesScreen
-            Header(
-              title: "Learn Different Birds",
-              subtitle: "Identify Different Birds",
-              logo: ClipOval(
-                child: Image.asset(
-                  'assets/cockatoo.png',
-                  height: 40,
-                  width: 40,
-                  fit: BoxFit.cover, // circular crop
+      backgroundColor: bgLeaf,
+      body: SafeArea(
+        child: CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            // --- PREMIUM BANNER ---
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
+              sliver: SliverToBoxAdapter(
+                child: FadeInDown(
+                  duration: const Duration(milliseconds: 600),
+                  child: _buildFeaturedCard(),
                 ),
               ),
             ),
 
-            const SizedBox(height: 16),
-
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                children: [
-
-                  // Section Card
-                  Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black12.withOpacity(0.05),
-                          blurRadius: 8,
-                          offset: const Offset(0, 3),
+            // --- SECTION TITLE ---
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
+                child: FadeInLeft(
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 4,
+                        height: 15,
+                        decoration: BoxDecoration(
+                          color: denrPrimaryGreen,
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                      ],
+                      ),
+                      const SizedBox(width: 8),
+                      const Text(
+                        "Mt-Palay-palay Avian Species",
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.5,
+                          color: Colors.blueGrey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // --- BIRD GRID (Gamit ang sortedBirds) ---
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              sliver: SliverGrid(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 15,
+                  crossAxisSpacing: 15,
+                  childAspectRatio: 0.72,
+                ),
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    final bird = sortedBirds[index];
+                    return FadeInUp(
+                      delay: Duration(milliseconds: index * 50),
+                      child: _buildModernBirdCard(bird),
+                    );
+                  },
+                  childCount: sortedBirds.length,
+                ),
+              ),
+            ),
+
+            const SliverToBoxAdapter(child: SizedBox(height: 100)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // --- WIDGET: STATUS BADGE ---
+  Widget _buildStatusBadge(String status) {
+    Color badgeColor;
+    switch (status.toLowerCase()) {
+      case 'critically endangered':
+        badgeColor = Colors.red.shade900;
+        break;
+      case 'endangered':
+        badgeColor = Colors.redAccent;
+        break;
+      case 'vulnerable':
+        badgeColor = Colors.orange;
+        break;
+      case 'near threatened':
+        badgeColor = Colors.blueGrey;
+        break;
+      default:
+        badgeColor = denrPrimaryGreen;
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: badgeColor,
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: const [
+          BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
+        ],
+      ),
+      child: Text(
+        status.toUpperCase(),
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 7,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+
+  // --- WIDGET: BIRD CARD ---
+  Widget _buildModernBirdCard(Map<String, dynamic> bird) {
+    final List<String> imageList = bird["images"] is List 
+        ? List<String>.from(bird["images"]) 
+        : [bird["image"].toString()];
+    final String firstImage = imageList.isNotEmpty ? imageList[0] : 'assets/placeholder.jpg';
+    final String status = bird["status"] ?? "Least Concern";
+
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => BirdDetailScreen(bird: bird)),
+        );
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(25),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 5),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Expanded(
+              flex: 3,
+              child: Stack(
+                children: [
+                  Container(
+                    margin: const EdgeInsets.all(10),
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF9F9F9),
+                      borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Birds Gallery",
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF2d7a4f),
+                    child: Hero(
+                      tag: bird["name"]!,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Image.asset(
+                            firstImage,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const Icon(Icons.broken_image, color: Colors.grey),
                           ),
                         ),
-                        SizedBox(height: 4 , width: 500,),
-                        Text(
-                          "Explore bird species",
-                          style: TextStyle(fontSize: 15, color: Colors.black54),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-
-                  const SizedBox(height: 20),
-
-                  // Bird Grid
-                  GridView.builder(
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 12,
-                      crossAxisSpacing: 12,
-                      childAspectRatio: 0.95,
-                    ),
-                    itemCount: birds.length,
-                    itemBuilder: (context, index) {
-                      final bird = birds[index];
-
-                      return InkWell(
-                        onTap: () {
-                          switch (bird["name"]) {
-                            case "Philippine Eagle Owl":
-                              Navigator.push(context,
-                                  MaterialPageRoute(builder: (_) => const EagleScreen()));
-                              break;
-                            case "Philippine falconet":
-                              Navigator.push(context,
-                                  MaterialPageRoute(builder: (_) => const FalconetScreen()));
-                              break;
-                            case "Philippine Fairy-bluebird":
-                              Navigator.push(context,
-                                  MaterialPageRoute(builder: (_) => const FairyBluebirdScreen()));
-                              break;
-                            case "Philippine hawk-cuckoo":
-                              Navigator.push(context,
-                                  MaterialPageRoute(builder: (_) => const HawkCuckooScreen()));
-                              break;
-                            case "Philippine Trogon":
-                              Navigator.push(context,
-                                  MaterialPageRoute(builder: (_) => const TrogonScreen()));
-                              break;
-                            case "Philippine pygmy woodpecker":
-                              Navigator.push(context,
-                                  MaterialPageRoute(builder: (_) => const PygmyWoodpeckerScreen()));
-                              break;
-                          }
-                        },
-                        borderRadius: BorderRadius.circular(16),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFDFF6E0),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: Colors.green.shade200, width: 1),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black12.withOpacity(0.05),
-                                blurRadius: 6,
-                              ),
-                            ],
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              ClipOval(
-                                child: Image.asset(
-                                  bird["image"]!,
-                                  height: 80,
-                                  width: 80,
-                                  fit: BoxFit.cover, // circular image
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                bird["name"]!,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.black87,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
+                  Positioned(
+                    top: 15,
+                    right: 15,
+                    child: _buildStatusBadge(status),
                   ),
                 ],
               ),
             ),
+            Expanded(
+              flex: 1,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      bird["name"]!,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: denrDarkGreen,
+                        height: 1.1,
+                      ),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 4),
+                    Container(
+                      width: 12,
+                      height: 2,
+                      decoration: BoxDecoration(
+                        color: Colors.orangeAccent,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
+      ),
+    );
+  }
+
+  // --- WIDGET: TOP BANNER ---
+  Widget _buildFeaturedCard() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(25),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [denrDarkGreen, denrPrimaryGreen],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: [
+          BoxShadow(
+            color: denrDarkGreen.withOpacity(0.3),
+            blurRadius: 15,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white24,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Text(
+                  "ALERIAX GALLERY",
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1),
+                ),
+              ),
+              const SizedBox(height: 15),
+              const Text(
+                "Mt-Palay-Palay Avian\nBiodiversity",
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.white,
+                  height: 1.1,
+                ),
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                "Protect our wings, preserve our future.",
+                style: TextStyle(fontSize: 12, color: Colors.white70),
+              ),
+            ],
+          ),
+          const Positioned(
+            right: 0,
+            bottom: 0,
+            child: Opacity(
+              opacity: 0.2,
+              child: Icon(Icons.egg_rounded, size: 80, color: Colors.white),
+            ),
+          ),
+        ],
       ),
     );
   }

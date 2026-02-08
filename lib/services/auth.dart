@@ -8,38 +8,49 @@ class AuthMethods {
   final FirebaseAuth auth = FirebaseAuth.instance;
   final FirebaseFirestore firestore = FirebaseFirestore.instance;
 
-  Future<void> signInWithGoogle(BuildContext context) async {
+  Future<void> signInWithGoogle(BuildContext context, {GoogleSignInAccount? preselectedAccount}) async {
     final GoogleSignIn googleSignIn = GoogleSignIn();
 
     try {
-      // 1. CLEAR PREVIOUS SESSION (The Fix for channel-error)
-      // Sinisiguro nito na laging "fresh" ang request sa Google.
-      if (await googleSignIn.isSignedIn()) {
-        await googleSignIn.signOut();
-      }
-
-      // 2. SHOW LOADING
-      showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => const Center(
-          child: CircularProgressIndicator(color: Color(0xFF006400)),
-        ),
-      );
-
-      // 3. GOOGLE SIGN IN
-      final GoogleSignInAccount? googleAccount = await googleSignIn.signIn();
+      // If no preselected account was passed, clear previous session and start sign-in.
+      GoogleSignInAccount? googleAccount = preselectedAccount;
 
       if (googleAccount == null) {
-        if (context.mounted) Navigator.pop(context); // Close loading
-        return;
+        if (await googleSignIn.isSignedIn()) {
+          await googleSignIn.signOut();
+        }
+
+        // Show loading while the native account picker/auth flow runs
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (_) => const Center(
+            child: CircularProgressIndicator(color: Color(0xFF006400)),
+          ),
+        );
+
+        googleAccount = await googleSignIn.signIn();
+
+        if (googleAccount == null) {
+          if (context.mounted) Navigator.pop(context); // Close loading
+          return;
+        }
+      } else {
+        // If caller already selected an account, we still show loading for UX consistency
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (_) => const Center(
+            child: CircularProgressIndicator(color: Color(0xFF006400)),
+          ),
+        );
       }
 
       debugPrint("⏱️ [1] Account selected: ${googleAccount.email}");
 
       final GoogleSignInAuthentication googleAuth = await googleAccount.authentication;
       debugPrint("⏱️ [2] Got authentication tokens");
-      
+
       final AuthCredential credential = GoogleAuthProvider.credential(
         idToken: googleAuth.idToken,
         accessToken: googleAuth.accessToken,
@@ -47,17 +58,15 @@ class AuthMethods {
 
       debugPrint("⏱️ [3] Created Firebase credential");
 
-      // 4. FIREBASE AUTH
+      // FIREBASE AUTH
       UserCredential result = await auth.signInWithCredential(credential);
       debugPrint("⏱️ [4] Firebase sign-in complete");
-      
+
       User? user = result.user;
 
       if (user != null && context.mounted) {
         debugPrint("⏱️ [5] User authenticated: ${user.uid}");
-        
-        // 5. BILIS TRICK: NAVIGATE AGAD!
-        // Huwag nang hintayin matapos ang Firestore update bago pumasok sa app.
+
         Navigator.pop(context); // Close loading
         Navigator.pushReplacement(
           context,
@@ -66,16 +75,16 @@ class AuthMethods {
 
         debugPrint("⏱️ [6] Navigation complete");
 
-        // 6. BACKGROUND UPDATE (Hindi na naka-await para hindi block ang UI)
+        // BACKGROUND UPDATE (no await)
         _updateUserFirestore(user);
       }
     } catch (e) {
       if (context.mounted) Navigator.pop(context); // Close loading
       debugPrint("Login Error: $e");
-      
+
       String message;
       final errStr = e.toString();
-      
+
       if (errStr.contains('10:') || errStr.contains('DEVELOPER_ERROR') || errStr.contains('ApiException')) {
         message = 'Google Sign-In OAuth misconfigured. Check Firebase Console for SHA-1/sha-256 fingerprints.';
       } else if (errStr.contains('sign_in_canceled') || errStr.contains('12501')) {
@@ -83,7 +92,7 @@ class AuthMethods {
       } else {
         message = 'Google Sign-In failed: $errStr';
       }
-      
+
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

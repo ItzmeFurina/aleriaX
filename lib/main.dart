@@ -5,6 +5,9 @@ import 'package:path_provider/path_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'screens/splashscreen.dart';
+import 'screens/welcome_screen.dart';
+import 'screens/rootscreen.dart';
+import 'screens/auth_screen.dart';
 import 'screens/maps.dart'; // Siguraduhin na tama ang path ng maps screen mo
 
 void main() async {
@@ -61,6 +64,9 @@ class AvianApp extends StatelessWidget {
       initialRoute: '/splash',
       routes: {
         '/splash': (_) => const SplashScreen(),
+        '/authScreen': (_) => const AuthScreen(),
+        '/welcome': (_) => const WelcomeScreen(),
+        '/root': (_) => const RootScreen(),
         '/map': (_) => const MapsScreen(), // Halimbawa ng route para sa mapa
       },
     );

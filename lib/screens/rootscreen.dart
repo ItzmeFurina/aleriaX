@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:animate_do/animate_do.dart'; // Import ito
 import '../components/bottom.dart';
 
 import 'modulescreen.dart';
@@ -6,7 +7,6 @@ import 'videosscree.dart';
 import 'imagescreen.dart';
 import 'maps.dart';
 import 'profile.dart';
-
 
 class RootScreen extends StatefulWidget {
   final bool isGuest;
@@ -20,35 +20,46 @@ class RootScreen extends StatefulWidget {
 class _RootScreenState extends State<RootScreen> {
   int activeIndex = 0;
 
-  late final List<Widget> screens;
+  // Gagawin nating function ito para ma-trigger ang animation tuwing nag-swiswitch
+  Widget _buildAnimatedScreen(Widget screen, int index) {
+    return Visibility(
+      visible: activeIndex == index,
+      child: FadeIn(
+        duration: const Duration(milliseconds: 400),
+        // Ginagamit ang manualTrigger o Key para mag-restart ang animation 
+        // tuwing binabalikan ang tab
+        key: ValueKey('tab_$index'), 
+        child: screen,
+      ),
+    );
+  }
 
-@override
-void initState() {
-  super.initState();
-
-  screens = [
-    ModulesScreen(isGuest: widget.isGuest),
-    VideosScreen(),
-    BirdGalleryScreen(),
-    MapsScreen(),
-    ProfileScreen(),
-  ];
-}
   @override
   Widget build(BuildContext context) {
+    // List ng screens na nakabalot sa animations
+    final List<Widget> animatedScreens = [
+      _buildAnimatedScreen(ModulesScreen(isGuest: widget.isGuest), 0),
+      _buildAnimatedScreen(VideosScreen(), 1),
+      _buildAnimatedScreen(BirdGalleryScreen(), 2),
+      _buildAnimatedScreen(MapsScreen(), 3),
+      _buildAnimatedScreen(ProfileScreen(), 4),
+    ];
+
     return Scaffold(
       body: IndexedStack(
         index: activeIndex,
-        children: screens,
+        children: animatedScreens,
       ),
-
-      bottomNavigationBar: BottomNav(
-        activeIndex: activeIndex,
-        onTap: (index) {
-          setState(() {
-            activeIndex = index;
-          });
-        },
+      bottomNavigationBar: FadeInUp( // pati bottom nav pwede nating i-animate sa start!
+        duration: const Duration(milliseconds: 600),
+        child: BottomNav(
+          activeIndex: activeIndex,
+          onTap: (index) {
+            setState(() {
+              activeIndex = index;
+            });
+          },
+        ),
       ),
     );
   }
