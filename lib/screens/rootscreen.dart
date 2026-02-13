@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:animate_do/animate_do.dart'; // Import ito
+import 'package:animate_do/animate_do.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../components/bottom.dart';
 
+// Import ang mga Screens mo
 import 'modulescreen.dart';
 import 'videosscree.dart';
 import 'imagescreen.dart';
 import 'maps.dart';
 import 'profile.dart';
+import 'staffScreen.dart';
 
 class RootScreen extends StatefulWidget {
   final bool isGuest;
-
   const RootScreen({super.key, this.isGuest = false});
 
   @override
@@ -20,37 +23,62 @@ class RootScreen extends StatefulWidget {
 class _RootScreenState extends State<RootScreen> {
   int activeIndex = 0;
 
-  // Gagawin nating function ito para ma-trigger ang animation tuwing nag-swiswitch
-  Widget _buildAnimatedScreen(Widget screen, int index) {
-    return Visibility(
-      visible: activeIndex == index,
-      child: FadeIn(
-        duration: const Duration(milliseconds: 400),
-        // Ginagamit ang manualTrigger o Key para mag-restart ang animation 
-        // tuwing binabalikan ang tab
-        key: ValueKey('tab_$index'), 
-        child: screen,
-      ),
-    );
+  // 🔥 SOLUTION: Imbes na IndexedStack, gagamit tayo ng List of Widgets
+  // at tatawagin natin base sa activeIndex para mag-trigger ang FadeIn.
+  Widget _getScreen(int index) {
+    switch (index) {
+      case 0:
+        return ModulesScreen(isGuest: widget.isGuest);
+      case 1:
+        return VideosScreen();
+      case 2:
+        return BirdGalleryScreen();
+      case 3:
+        return MapsScreen();
+      case 4:
+        return ProfileScreen();
+      default:
+        return ModulesScreen(isGuest: widget.isGuest);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    // List ng screens na nakabalot sa animations
-    final List<Widget> animatedScreens = [
-      _buildAnimatedScreen(ModulesScreen(isGuest: widget.isGuest), 0),
-      _buildAnimatedScreen(VideosScreen(), 1),
-      _buildAnimatedScreen(BirdGalleryScreen(), 2),
-      _buildAnimatedScreen(MapsScreen(), 3),
-      _buildAnimatedScreen(ProfileScreen(), 4),
-    ];
+    if (widget.isGuest) {
+      return _buildHikerScaffold();
+    }
 
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return const Scaffold(body: Center(child: Text("Please login again.")));
+
+    return StreamBuilder<DocumentSnapshot>(
+      stream: FirebaseFirestore.instance.collection('users').doc(user.uid).snapshots(),
+      builder: (context, snapshot) {
+        if (snapshot.hasError) return const Scaffold(body: Center(child: Text("Error loading data.")));
+        if (!snapshot.hasData) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+
+        final userData = snapshot.data?.data() as Map<String, dynamic>? ?? {};
+        final String role = userData['role'] ?? 'user';
+
+        if (role == 'staff') {
+          return const StaffDashboard(); 
+        }
+
+        return _buildHikerScaffold();
+      },
+    );
+  }
+
+  Widget _buildHikerScaffold() {
     return Scaffold(
-      body: IndexedStack(
-        index: activeIndex,
-        children: animatedScreens,
+      // 🔥 DITO ANG PAGBABAGO 🔥
+      // Inalis ang IndexedStack at pinalitan ng Animated Switcher look
+      body: FadeIn(
+        key: ValueKey<int>(activeIndex), // Dito magti-trigger ang animation tuwing nagbabago ang index
+        duration: const Duration(milliseconds: 400),
+        child: _getScreen(activeIndex),
       ),
-      bottomNavigationBar: FadeInUp( // pati bottom nav pwede nating i-animate sa start!
+      bottomNavigationBar: FadeInUp(
         duration: const Duration(milliseconds: 600),
         child: BottomNav(
           activeIndex: activeIndex,

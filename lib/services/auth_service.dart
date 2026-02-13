@@ -21,7 +21,6 @@ class AuthService {
   }) async {
     User? user = _auth.currentUser;
 
-    // If currentUser is null, try signing in silently with provided credentials
     if (user == null) {
       if (email.isEmpty || password.isEmpty) {
         throw Exception("Unable to resend verification. Please re-open Sign Up.");
@@ -78,6 +77,7 @@ class AuthService {
         'lastName': lastName,
         'fullName': '$firstName $lastName',
         'email': email,
+        'role': 'user', // 🔹 Idinagdag: Default role para sa bagong verified user
         'photoURL': '',
         'provider': 'email',
         'points': 0,
@@ -87,6 +87,7 @@ class AuthService {
         'createdAt': FieldValue.serverTimestamp(),
         'verified': true,
         'lastLogin': FieldValue.serverTimestamp(),
+        'lastClaimDate': null, // 🔹 For daily streak
       });
     } else {
       await docRef.update({
@@ -121,7 +122,6 @@ class AuthService {
   }) async {
     String emailToUse = input;
 
-    // If input is username (no @), lookup email in Firestore
     if (!input.contains('@')) {
       final userSnap = await _firestore
           .collection('users')
@@ -129,9 +129,7 @@ class AuthService {
           .limit(1)
           .get();
 
-      if (userSnap.docs.isEmpty) {
-        throw Exception('User not found');
-      }
+      if (userSnap.docs.isEmpty) throw Exception('User not found');
       emailToUse = userSnap.docs.first['email'];
     }
 
@@ -144,7 +142,6 @@ class AuthService {
       throw Exception('Please verify your email first.');
     }
 
-    // Background update lastLogin
     await _firestore.collection('users').doc(cred.user!.uid).update({
       'lastLogin': FieldValue.serverTimestamp(),
     });
@@ -158,38 +155,27 @@ class AuthService {
     required String firstName,
     required String lastName,
   }) async {
-    // Check if username exists
     final nameCheck = await _firestore
         .collection('users')
         .where('username', isEqualTo: username)
         .limit(1)
         .get();
+    if (nameCheck.docs.isNotEmpty) throw Exception('Username is already taken');
 
-    if (nameCheck.docs.isNotEmpty) {
-      throw Exception('Username is already taken');
-    }
-
-    // Check if email exists
     final emailCheck = await _firestore
         .collection('users')
         .where('email', isEqualTo: email)
         .limit(1)
         .get();
+    if (emailCheck.docs.isNotEmpty) throw Exception('Email is already in use');
 
-    if (emailCheck.docs.isNotEmpty) {
-      throw Exception('Email is already in use');
-    }
-
-    // Create Firebase Auth account
     UserCredential cred = await _auth.createUserWithEmailAndPassword(
       email: email,
       password: password,
     );
 
-    // Send verification email
     await cred.user!.sendEmailVerification();
 
-    // Create draft Firestore document
     await _firestore.collection('users').doc(cred.user!.uid).set({
       'uid': cred.user!.uid,
       'username': username,
@@ -197,6 +183,7 @@ class AuthService {
       'lastName': lastName,
       'fullName': '$firstName $lastName',
       'email': email,
+      'role': 'user', // 🔹 Idinagdag: Default role kapag gumawa ng account
       'photoURL': '',
       'provider': 'email',
       'points': 0,
@@ -205,7 +192,36 @@ class AuthService {
       'hasSeenWelcome': false,
       'createdAt': FieldValue.serverTimestamp(),
       'verified': false,
+      'lastClaimDate': null, // 🔹 Daily streak
     });
+  }
+
+  // ✅ Claim daily reward
+  Future<int> claimDailyReward(String uid) async {
+    final docRef = _firestore.collection('users').doc(uid);
+    final snapshot = await docRef.get();
+    if (!snapshot.exists) throw Exception('User not found');
+
+    final data = snapshot.data()!;
+    Timestamp? lastClaimTimestamp = data['lastClaimDate'];
+    DateTime today = DateTime.now();
+    DateTime lastClaimDate = lastClaimTimestamp?.toDate() ?? today.subtract(const Duration(days: 2));
+
+    int dayDiff = today.difference(
+      DateTime(lastClaimDate.year, lastClaimDate.month, lastClaimDate.day)
+    ).inDays;
+
+    if (dayDiff >= 1) {
+      int currentPoints = data['points'] ?? 0;
+      int reward = 10; // daily points
+      await docRef.update({
+        'points': currentPoints + reward,
+        'lastClaimDate': Timestamp.fromDate(today),
+      });
+      return reward;
+    } else {
+      throw Exception('Already claimed today!');
+    }
   }
 
   // ✅ Sign out

@@ -3,8 +3,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'auth_screen.dart';
+import 'shopScreen.dart'; 
+import 'inventoryScreen.dart'; // 🔥 Siguraduhin na gagawin mo itong file na ito
 import '../data/modules_data.dart';
-
+import '../data/achievementsdata.dart'; 
+import '../components/achievementsBadge.dart'; 
+import '../services/rewardservice.dart'; 
+import '../logic/ranksystem.dart';     
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -14,7 +19,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  // DENR Theme Colors
   static const Color denrDarkGreen = Color(0xFF1B5E20);
   static const Color denrPrimaryGreen = Color(0xFF2E7D32);
   static const Color denrAccentGold = Color(0xFFF9A825);
@@ -22,74 +26,54 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   List<dynamic> claimedAchievements = [];
 
+  // 🔥 PERSISTENT RANK UP CHECKER 🔥
+  // I-save ang rank sa DB para hindi na mag-popup ulit hangga't 'di nag-le-level up
+  Future<void> _checkAndShowRankUp(String calculatedRank, String? savedRank, String uid) async {
+    if (savedRank != null && savedRank != calculatedRank) {
+      // 1. Update Database agad para hindi mag-loop ang popup
+      await FirebaseFirestore.instance.collection('users').doc(uid).update({
+        'currentRank': calculatedRank,
+      });
+
+      // 2. Ipakita ang Dialog
+      if (mounted) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          RankSystem.showRankUpDialog(context, calculatedRank);
+        });
+      }
+    } else if (savedRank == null) {
+      // First time user initialization sa DB
+      await FirebaseFirestore.instance.collection('users').doc(uid).update({
+        'currentRank': calculatedRank,
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return _buildGuestView();
 
-    // ───── Guest Mode ─────
-    if (user == null) {
-      return Scaffold(
-        backgroundColor: denrSoftWhite,
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.person_off, size: 70, color: Colors.grey),
-                const SizedBox(height: 16),
-                const Text(
-                  "Guest Mode",
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  "You are not logged in.",
-                  style: TextStyle(fontSize: 14, color: Colors.grey),
-                ),
-                const SizedBox(height: 24),
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(builder: (_) => const AuthScreen()),
-                      (route) => false,
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: denrDarkGreen,
-                    padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-                  ),
-                  child: const Text(
-                    "GO TO LOGIN / SIGN UP",
-                    style: TextStyle(fontSize: 16, color: Colors.white),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    // ───── Logged-in User ─────
     return StreamBuilder<DocumentSnapshot>(
       stream: FirebaseFirestore.instance.collection('users').doc(user.uid).snapshots(),
       builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Scaffold(
-            backgroundColor: denrSoftWhite,
-            body: Center(child: CircularProgressIndicator(color: denrPrimaryGreen)),
-          );
-        }
+        if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
 
-        // Safe data parsing
         final data = snapshot.data?.data() as Map<String, dynamic>? ?? {};
         final name = data['username'] ?? 'Eco Guardian';
         final points = data['points'] ?? 0;
-        final List<dynamic> firebaseProgress = data['progress'] ?? [];
+        final List<dynamic> progress = data['progress'] ?? [];
+        final String? savedRank = data['currentRank']; // Galing sa Firestore
         claimedAchievements = List.from(data['claimedAchievements'] ?? []);
+
+        final int modulesDone = progress.length; 
+        bool isModulesAllDone = modulesDone >= kModules.length;
+
+        // Rank calculation base sa modules
+        String calculatedRank = RankSystem.calculateRank(modulesDone);
+
+        // 🔥 Trigger Rank Up Dialog kung kailangan
+        _checkAndShowRankUp(calculatedRank, savedRank, user.uid);
 
         return Scaffold(
           backgroundColor: denrSoftWhite,
@@ -101,15 +85,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildShopCard(points),
+                      _buildShopCard(points, isModulesAllDone), 
+                      const SizedBox(height: 12),
+                      
+                      // 🔥 NEW: INVENTORY / MY REWARDS BUTTON 🔥
+                      _buildInventoryButton(context),
+                      
                       const SizedBox(height: 24),
                       Row(
                         children: [
-                          _buildModernStatCard("Total XP", "$points", Icons.bolt, Colors.blue),
+                          _buildModernStatCard("Modules Done", "$modulesDone/${kModules.length}", Icons.auto_stories, Colors.blue),
                           const SizedBox(width: 15),
-                          _buildModernStatCard("Rank", _getRank(points), Icons.workspace_premium, denrAccentGold),
+                          _buildModernStatCard("Rank", calculatedRank, Icons.workspace_premium, denrAccentGold),
                         ],
                       ),
                       const SizedBox(height: 30),
@@ -117,14 +105,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         context,
                         title: "ACHIEVEMENTS",
                         buttonLabel: "VIEW ALL",
-                        onPressed: () => _showAchievementsModal(context, points, firebaseProgress),
+                        onPressed: () => _showAchievementsModal(context, modulesDone, progress),
                       ),
                       const SizedBox(height: 12),
-                      _buildAchievementRow(points, firebaseProgress),
+                      _buildAchievementHorizontalList(modulesDone, progress),
                       const SizedBox(height: 30),
                       _buildSectionHeader(context, title: "LEARNING PROGRESS"),
                       const SizedBox(height: 12),
-                      _buildModuleListFromFirebase(firebaseProgress),
+                      _buildModuleList(progress),
                       const SizedBox(height: 40),
                       _buildLogoutButton(context),
                       const SizedBox(height: 40),
@@ -139,99 +127,118 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // ---------------- LOGIC HELPERS ----------------
+  // --- UI COMPONENTS ---
 
-  String _getRank(int points) {
-    if (points >= 300) return "Legend";
-    if (points >= 200) return "Gold";
-    if (points >= 70) return "Silver";
-    return "Bronze";
+  Widget _buildInventoryButton(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton.icon(
+        onPressed: () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const InventoryScreen()));
+        },
+        icon: const Icon(Icons.qr_code_scanner, color: Colors.white),
+        label: const Text("MY REWARDS & QR CODES", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: denrAccentGold,
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        ),
+      ),
+    );
   }
 
-  bool _isModuleCompleted(List<dynamic> progress, int id) {
-    return progress.any((m) => m['id'] == id && (m['completed'] == true));
+  void _showAchievementsModal(BuildContext context, int modulesDone, List progress) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
+      builder: (context) => StatefulBuilder(
+        builder: (context, setModalState) => Container(
+          height: MediaQuery.of(context).size.height * 0.7,
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            children: [
+              Container(width: 40, height: 5, decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(10))),
+              const SizedBox(height: 20),
+              const Text("ACHIEVEMENT GALLERY", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+              const SizedBox(height: 20),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: kAchievements.length,
+                  itemBuilder: (context, index) {
+                    final ach = kAchievements[index];
+                    final unlocked = ach.checkUnlock(modulesDone, progress);
+                    final claimed = claimedAchievements.contains(ach.id);
+
+                    return ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor: unlocked ? denrAccentGold.withOpacity(0.1) : Colors.grey[100],
+                        child: Icon(ach.icon, color: unlocked ? denrAccentGold : Colors.grey),
+                      ),
+                      title: Text(ach.title, style: TextStyle(fontWeight: FontWeight.bold, color: unlocked ? Colors.black : Colors.grey)),
+                      subtitle: Text("${ach.desc} (+${ach.reward} XP)"),
+                      trailing: claimed
+                          ? const Icon(Icons.check_circle, color: Colors.green)
+                          : (unlocked
+                              ? ElevatedButton(
+                                  onPressed: () => RewardService.claimAchievement(
+                                    context: context,
+                                    id: ach.id,
+                                    reward: ach.reward,
+                                    onSuccess: () => setModalState(() {}),
+                                  ),
+                                  style: ElevatedButton.styleFrom(backgroundColor: denrPrimaryGreen),
+                                  child: const Text("CLAIM", style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+                                )
+                              : const Icon(Icons.lock_outline, color: Colors.grey)),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
-  Future<void> _claimAchievement(BuildContext context, String achievementId, int reward) async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
-
-    final userRef = FirebaseFirestore.instance.collection('users').doc(user.uid);
-
-    try {
-      await FirebaseFirestore.instance.runTransaction((transaction) async {
-        DocumentSnapshot snapshot = await transaction.get(userRef);
-
-        if (!snapshot.exists) return;
-
-        final snapshotData = snapshot.data() as Map<String, dynamic>? ?? {};
-        List<dynamic> claimed = List.from(snapshotData['claimedAchievements'] ?? []);
-
-        if (claimed.contains(achievementId)) return;
-
-        transaction.update(userRef, {
-          'points': FieldValue.increment(reward),
-          'claimedAchievements': FieldValue.arrayUnion([achievementId]),
-        });
-      });
-
-      // 🔹 Update local state immediately
-      if (context.mounted) {
-        setState(() {
-          claimedAchievements.add(achievementId);
-        });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Success! You claimed $reward XP!")),
-        );
-      }
-    } catch (e) {
-      debugPrint("Claim failed or already done: $e");
-    }
+  Widget _buildAchievementHorizontalList(int modulesDone, List prog) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      physics: const BouncingScrollPhysics(),
+      child: Row(
+        children: kAchievements.take(5).map((ach) {
+          return AchievementBadge(
+            icon: ach.icon,
+            label: ach.title,
+            isUnlocked: ach.checkUnlock(modulesDone, prog),
+            isClaimed: claimedAchievements.contains(ach.id),
+          );
+        }).toList(),
+      ),
+    );
   }
-
-  // ---------------- UI COMPONENTS ----------------
 
   Widget _buildDynamicHeader(String name) {
     return SliverAppBar(
-      expandedHeight: 220,
-      pinned: true,
-      backgroundColor: denrDarkGreen,
+      expandedHeight: 220, pinned: true, backgroundColor: denrDarkGreen,
       flexibleSpace: FlexibleSpaceBar(
         background: Container(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [denrDarkGreen, denrPrimaryGreen],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            gradient: LinearGradient(colors: [denrDarkGreen, denrPrimaryGreen], begin: Alignment.topLeft, end: Alignment.bottomRight),
           ),
           child: Stack(
             children: [
-              const Positioned(
-                right: -30,
-                top: -20,
-                child: Icon(Icons.eco, size: 200, color: Colors.white10),
-              ),
+              const Positioned(right: -30, top: -20, child: Icon(Icons.eco, size: 200, color: Colors.white10)),
               Padding(
                 padding: const EdgeInsets.only(left: 24, bottom: 30),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const CircleAvatar(
-                      radius: 35,
-                      backgroundColor: Colors.white,
-                      child: Icon(Icons.person, size: 40, color: denrDarkGreen),
-                    ),
+                    const CircleAvatar(radius: 35, backgroundColor: Colors.white, child: Icon(Icons.person, size: 40, color: denrDarkGreen)),
                     const SizedBox(height: 12),
-                    Text(
-                      name.toUpperCase(),
-                      style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
-                    ),
-                    const Text(
-                      "DENR BIODIVERSITY GUARDIAN",
-                      style: TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 2),
-                    ),
+                    Text(name.toUpperCase(), style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900)),
+                    const Text("DENR BIODIVERSITY GUARDIAN", style: TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 2)),
                   ],
                 ),
               ),
@@ -242,125 +249,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildAchievementRow(int points, List<dynamic> progress) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      physics: const BouncingScrollPhysics(),
-      child: Row(
-        children: [
-          _buildBadge(Icons.wb_sunny, "Early Bird", true, claimedAchievements.contains("early_bird")),
-          _buildBadge(Icons.auto_stories, "Novice", _isModuleCompleted(progress, 1), claimedAchievements.contains("nature_scholar")),
-          _buildBadge(Icons.eco, "Seedling", points >= 50, claimedAchievements.contains("seedling")),
-          _buildBadge(Icons.forest, "Warden", points >= 250, claimedAchievements.contains("forest_warden")),
-          _buildBadge(Icons.workspace_premium, "Hero", points >= 500, claimedAchievements.contains("hero")),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBadge(IconData icon, String label, bool isUnlocked, bool isClaimed) {
-    return Container(
-      margin: const EdgeInsets.only(right: 15),
-      padding: const EdgeInsets.all(15),
-      width: 100,
-      decoration: BoxDecoration(
-        color: isUnlocked ? Colors.white : Colors.grey[200],
-        borderRadius: BorderRadius.circular(24),
-        border: isClaimed
-            ? Border.all(color: Colors.green, width: 2)
-            : (isUnlocked ? Border.all(color: denrAccentGold, width: 2) : null),
-        boxShadow: isUnlocked ? [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 5)] : null,
-      ),
-      child: Column(
-        children: [
-          Icon(icon, color: isClaimed ? Colors.green : (isUnlocked ? denrAccentGold : Colors.grey[400]), size: 30),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: isUnlocked ? Colors.black87 : Colors.grey),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildModuleListFromFirebase(List<dynamic> progress) {
-    // Use centralized module data
-    final completedIds = progress.map<int>((m) => (m['id'] as int)).toList();
-    int highestCompleted = 0;
-    if (completedIds.isNotEmpty) highestCompleted = completedIds.reduce((a, b) => a > b ? a : b);
-    final unlockedLevel = highestCompleted + 1;
-
-    return Column(
-      children: kModules.map((m) {
-        final int id = m['id'] as int;
-        final String title = m['title'] as String;
-        final bool isDone = completedIds.contains(id);
-        final bool isUnlocked = id <= unlockedLevel;
-
-        return Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: isDone ? denrPrimaryGreen : Colors.black12),
-          ),
-          child: Row(
-            children: [
-              Icon(isDone ? Icons.check_circle : (isUnlocked ? Icons.lock_open : Icons.lock), color: isDone ? Colors.green : Colors.grey),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-                    const SizedBox(height: 6),
-                    Text(isDone ? 'Completed' : (isUnlocked ? 'Unlocked' : 'Locked'), style: TextStyle(color: Colors.grey[600], fontSize: 12)),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              // Replace action buttons with simple status icons
-              if (isDone)
-                const Icon(Icons.check_circle, color: Colors.green)
-              else if (!isUnlocked)
-                const Icon(Icons.lock, color: Colors.grey)
-              else
-                const SizedBox.shrink(),
-            ],
-          ),
-        );
-      }).toList(),
-    );
-  }
-
-  Widget _buildShopCard(int points) {
+  Widget _buildShopCard(int points, bool isAllDone) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)],
-      ),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)]),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text("AVAILABLE XP", style: TextStyle(color: Colors.grey, fontSize: 10, fontWeight: FontWeight.w800)),
-              Text("$points", style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
-            ],
-          ),
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text("AVAILABLE XP WALLET", style: TextStyle(color: Colors.grey, fontSize: 10, fontWeight: FontWeight.w800)),
+            Text("⚡ $points", style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
+          ]),
           ElevatedButton(
-            onPressed: () {},
-            style: ElevatedButton.styleFrom(
-              backgroundColor: denrDarkGreen,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            ),
-            child: const Text("SHOP", style: TextStyle(color: Colors.white)),
+            onPressed: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen(userXP: points, allModulesCompleted: isAllDone)));
+            }, 
+            style: ElevatedButton.styleFrom(backgroundColor: denrDarkGreen, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))), 
+            child: const Text("SHOP", style: TextStyle(color: Colors.white))
           ),
         ],
       ),
@@ -371,17 +276,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 15),
-        decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Column(
-          children: [
-            Icon(icon, color: color),
-            Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: color)),
-            Text(label, style: TextStyle(fontSize: 10, color: color)),
-          ],
-        ),
+        decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(20)),
+        child: Column(children: [
+          Icon(icon, color: color),
+          Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: color)),
+          Text(label, style: TextStyle(fontSize: 10, color: color)),
+        ]),
       ),
     );
   }
@@ -392,84 +292,56 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: [
         Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
         if (buttonLabel != null)
-          TextButton(
-            onPressed: onPressed,
-            child: Text(buttonLabel,
-                style: const TextStyle(color: denrPrimaryGreen, fontSize: 12, fontWeight: FontWeight.bold)),
-          ),
+          TextButton(onPressed: onPressed, child: Text(buttonLabel, style: const TextStyle(color: denrPrimaryGreen, fontSize: 12, fontWeight: FontWeight.bold))),
       ],
     );
   }
 
-  void _showAchievementsModal(BuildContext context, int points, List<dynamic> progress) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
-      builder: (context) => StatefulBuilder(
-        builder: (context, setModalState) {
-          Widget _buildClaimTileModal(String id, String title, String desc, IconData icon, bool isUnlocked, int reward) {
-            final isClaimed = claimedAchievements.contains(id);
-            return ListTile(
-              leading: Icon(icon, color: isUnlocked ? denrAccentGold : Colors.grey),
-              title: Text(title, style: TextStyle(fontWeight: FontWeight.bold, color: isUnlocked ? Colors.black : Colors.grey)),
-              subtitle: Text("$desc (+$reward XP)"),
-              trailing: isClaimed
-                  ? const Icon(Icons.check_circle, color: Colors.green)
-                  : (isUnlocked
-                      ? ElevatedButton(
-                          onPressed: () async {
-                            await _claimAchievement(context, id, reward);
-                            setModalState(() {}); // refresh modal immediately
-                          },
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: denrPrimaryGreen, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
-                          child: const Text("CLAIM", style: TextStyle(color: Colors.white, fontSize: 10)),
-                        )
-                      : const Icon(Icons.lock_outline, color: Colors.grey)),
-            );
-          }
-
-          return Container(
-            height: MediaQuery.of(context).size.height * 0.7,
-            padding: const EdgeInsets.all(24.0),
-            child: Column(
-              children: [
-                const Center(child: Text("ACHIEVEMENT GALLERY", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900))),
-                const SizedBox(height: 20),
-                Expanded(
-                  child: ListView(
-                    children: [
-                      _buildClaimTileModal("early_bird", "Early Bird", "Logged in successfully", Icons.wb_sunny, true, 5),
-                      _buildClaimTileModal("nature_scholar", "Nature Scholar", "Finished Module 1", Icons.school, _isModuleCompleted(progress, 1), 5),
-                      _buildClaimTileModal("seedling", "Seedling", "Reached 50 XP", Icons.eco, points >= 50, 5),
-                      _buildClaimTileModal("forest_warden", "Forest Warden", "Reached 250 XP", Icons.forest, points >= 250, 5),
-                      _buildClaimTileModal("hero", "Biodiversity Hero", "Reached 500 XP", Icons.workspace_premium, points >= 500, 5),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
+  Widget _buildModuleList(List progress) {
+    final completedIds = progress.map<int>((m) => (m['id'] as int)).toList();
+    return Column(
+      children: kModules.map((m) {
+        final id = m['id'] as int;
+        final isDone = completedIds.contains(id);
+        return Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: isDone ? denrPrimaryGreen : Colors.black12)),
+          child: Row(children: [
+            Icon(isDone ? Icons.check_circle : Icons.lock_outline, color: isDone ? Colors.green : Colors.grey),
+            const SizedBox(width: 12),
+            Expanded(child: Text(m['title'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+            if (isDone) const Icon(Icons.check, color: Colors.green),
+          ]),
+        );
+      }).toList(),
     );
   }
 
   Widget _buildLogoutButton(BuildContext context) {
     return Center(
       child: TextButton.icon(
-        onPressed: () => _handleLogout(context),
+        onPressed: () async {
+          await FirebaseAuth.instance.signOut();
+          await GoogleSignIn().signOut();
+          if (context.mounted) Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const AuthScreen()));
+        },
         icon: const Icon(Icons.logout, color: Colors.red),
         label: const Text("SIGN OUT", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
       ),
     );
   }
 
-  Future<void> _handleLogout(BuildContext context) async {
-    await FirebaseAuth.instance.signOut();
-    await GoogleSignIn().signOut();
-    if (!context.mounted) return;
-    Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const AuthScreen()), (route) => false);
+  Widget _buildGuestView() {
+    return Scaffold(
+      backgroundColor: denrSoftWhite,
+      body: Center(
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          const Icon(Icons.person_off, size: 70, color: Colors.grey),
+          const SizedBox(height: 20),
+          ElevatedButton(onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const AuthScreen())), child: const Text("LOGIN")),
+        ]),
+      ),
+    );
   }
 }

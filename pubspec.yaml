@@ -39,6 +39,11 @@ dependencies:
   lottie: ^3.1.2
   animate_do: ^3.3.4
   video_player: ^2.8.2
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^5.1.1
+  pdf: ^3.10.8
+  printing: ^5.11.1
+  
 
 dev_dependencies:
   flutter_test:
