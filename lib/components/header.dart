@@ -66,7 +66,7 @@ class ModernHeader extends StatelessWidget {
       ),
       child: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(25, 20, 25, 35),
+          padding: const EdgeInsets.fromLTRB(24, 18, 24, 30),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -122,7 +122,12 @@ class ModernHeader extends StatelessWidget {
                       ),
                     ),
                   ),
-                  _buildGlassStats(),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _buildGlassStats(),
+                    ],
+                  ),
                 ],
               ),
 

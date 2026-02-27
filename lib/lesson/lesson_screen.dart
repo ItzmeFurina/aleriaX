@@ -4,32 +4,38 @@ import 'package:chewie/chewie.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../quiz/quizq.dart';
 
-class Lesson1Screen extends StatefulWidget {
-  final int moduleId;
+// Siguraduhin na tama ang paths mo dito:
+import '../game/quizq.dart';
+import 'lesson_model.dart';
+import '../game/sorting_game.dart';
+
+class LessonScreen extends StatefulWidget {
+  final LessonData lessonData;
   final bool isGuest;
   final Function(int moduleId, {int points}) onComplete;
   final bool alreadyPassed;
 
-  const Lesson1Screen({
+  const LessonScreen({
     super.key,
-    required this.moduleId,
+    required this.lessonData,
     required this.isGuest,
     required this.onComplete,
     this.alreadyPassed = false,
   });
 
   @override
-  State<Lesson1Screen> createState() => _Lesson1ScreenState();
+  State<LessonScreen> createState() => _LessonScreenState();
 }
 
-class _Lesson1ScreenState extends State<Lesson1Screen>
+class _LessonScreenState extends State<LessonScreen>
     with SingleTickerProviderStateMixin {
   late VideoPlayerController _videoController;
   ChewieController? _chewieController;
 
-  bool lessonFinished = false;
+  // 👉 DITO TAYO NAGHIWALAY NG STATE
+  bool lessonFinished = false; // Naging true lang kapag tapos na panoorin ang video
+  bool activityPassed = false; // Magiging true lang kapag naipasa na yung Quiz/Game
   bool dialogShown = false;
 
   late AnimationController _animationController;
@@ -45,8 +51,7 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
   void initState() {
     super.initState();
 
-    // Video setup
-    _videoController = VideoPlayerController.asset("assets/mp4/kokoro.mp4")
+    _videoController = VideoPlayerController.asset(widget.lessonData.videoPath)
       ..initialize().then((_) {
         if (mounted) setState(() {});
       })
@@ -64,14 +69,12 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
       ),
     );
 
-    // Animation setup
     _animationController =
         AnimationController(vsync: this, duration: const Duration(seconds: 1));
     _fadeIn = Tween<double>(begin: 0, end: 1).animate(
         CurvedAnimation(parent: _animationController, curve: Curves.easeIn));
     _animationController.forward();
 
-    // Load completion state
     _loadCompletionStatus();
   }
 
@@ -79,8 +82,13 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
     if (widget.isGuest) {
       final prefs = await SharedPreferences.getInstance();
       final completed =
-          prefs.getBool('module_${widget.moduleId}_passed') ?? false;
-      if (completed) setState(() => lessonFinished = true);
+          prefs.getBool('module_${widget.lessonData.moduleId}_passed') ?? false;
+      if (completed) {
+        setState(() {
+          lessonFinished = true;
+          activityPassed = true; // Set to true dahil naka-record na sa SharedPreferences
+        });
+      }
     } else {
       final uid = FirebaseAuth.instance.currentUser?.uid;
       if (uid != null) {
@@ -88,8 +96,14 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
             .collection('users')
             .doc(uid)
             .get();
-        final completed = doc.data()?['module_${widget.moduleId}_passed'] ?? false;
-        if (completed) setState(() => lessonFinished = true);
+        final completed =
+            doc.data()?['module_${widget.lessonData.moduleId}_passed'] ?? false;
+        if (completed) {
+          setState(() {
+            lessonFinished = true;
+            activityPassed = true; // Set to true dahil naka-record na sa Firebase
+          });
+        }
       }
     }
   }
@@ -112,56 +126,103 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
     super.dispose();
   }
 
-  void _takeQuiz() {
+  // 👉 START ACTIVITY FUNCTION (DYNAMIC ROUTING)
+  void _startActivity() {
     if (!lessonFinished) return;
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => QuizQuestionScreen(
-          moduleId: widget.moduleId,
-          difficulty: "Easy",
+    // Shared callback para i-save ang progress kapag pumasa
+    Future<void> handleActivityComplete({required bool passed, required int score}) async {
+      if (!passed) {
+        // Kapag bumagsak o nag-back, magpapakita ito at hindi ise-set ang activityPassed sa true
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("❌ You must PASS the activity to unlock the next module."),
+            backgroundColor: Colors.redAccent,
+          ),
+        );
+        return; // Huminto na dito
+      }
+
+      // Kapag PASADO, i-save ang state:
+      if (widget.isGuest) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('module_${widget.lessonData.moduleId}_passed', true);
+      } else {
+        final uid = FirebaseAuth.instance.currentUser?.uid;
+        if (uid != null) {
+          await FirebaseFirestore.instance
+              .collection('users')
+              .doc(uid)
+              .set({'module_${widget.lessonData.moduleId}_passed': true},
+                  SetOptions(merge: true));
+        }
+      }
+
+      setState(() => activityPassed = true); // 👉 Dito lang siya magiging TRUE kapag pumasa
+      final points = widget.isGuest ? 0 : score;
+      widget.onComplete(widget.lessonData.moduleId, points: points);
+      Navigator.pop(context); // Bumalik sa modules list
+    }
+
+    Widget nextScreen;
+
+    switch (widget.lessonData.moduleId) {
+      case 1:
+        nextScreen = QuizQuestionScreen(
+          moduleId: widget.lessonData.moduleId,
           isGuest: widget.isGuest,
-          onQuizComplete: ({required bool passed, required int score}) async {
-            if (!passed) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                    "❌ You must PASS the quiz to unlock the next module.",
-                  ),
-                ),
-              );
-              return;
-            }
+          difficulty: "Easy",
+          onQuizComplete: handleActivityComplete,
+          // 👉 Pwede mo itong gawing dynamic based sa moduleId o lessonData
+        );
+        break;
+      case 2:
+        nextScreen = SortingGameScreen(
+          moduleId: widget.lessonData.moduleId,
+          isGuest: widget.isGuest,
+          onGameComplete: handleActivityComplete, 
+        );
+        break;
+      default:
+        nextScreen = QuizQuestionScreen(
+          moduleId: widget.lessonData.moduleId,
+          isGuest: widget.isGuest,
+          difficulty: "Easy",
+          onQuizComplete: handleActivityComplete,
+          
+          
+        );
+    }
 
-            // Save completion state
-            if (widget.isGuest) {
-              final prefs = await SharedPreferences.getInstance();
-              await prefs.setBool('module_${widget.moduleId}_passed', true);
-            } else {
-              final uid = FirebaseAuth.instance.currentUser?.uid;
-              if (uid != null) {
-                await FirebaseFirestore.instance
-                    .collection('users')
-                    .doc(uid)
-                    .set({'module_${widget.moduleId}_passed': true},
-                        SetOptions(merge: true));
-              }
-            }
+    Navigator.push(context, MaterialPageRoute(builder: (_) => nextScreen));
+  }
 
-            setState(() => lessonFinished = true);
+  // 👉 DYNAMIC BUTTON TEXT
+  String _getActivityName() {
+    // 👉 Tinitingnan na niya yung activityPassed imbes na lessonFinished
+    if (widget.alreadyPassed || activityPassed) return "MODULE COMPLETED"; 
+    switch (widget.lessonData.moduleId) {
+      case 1: return "TAKE QUIZ";
+      case 2: return "PLAY SORTING GAME"; 
+      case 3: return "WORD PUZZLE";
+      default: return "START ACTIVITY";
+    }
+  }
 
-            final points = widget.isGuest ? 0 : score;
-            widget.onComplete(widget.moduleId, points: points);
-            Navigator.pop(context);
-          },
-        ),
-      ),
-    );
+  // 👉 DYNAMIC BUTTON ICON
+  IconData _getActivityIcon() {
+    // 👉 Tinitingnan na niya yung activityPassed imbes na lessonFinished
+    if (widget.alreadyPassed || activityPassed) return Icons.check_circle;
+    switch (widget.lessonData.moduleId) {
+      case 1: return Icons.quiz;
+      case 2: return Icons.category; 
+      case 3: return Icons.sort_by_alpha;
+      default: return Icons.play_lesson;
+    }
   }
 
   void _showFinishedDialog() {
-    if (dialogShown || widget.alreadyPassed) return;
+    if (dialogShown || widget.alreadyPassed || activityPassed) return;
     dialogShown = true;
 
     showDialog(
@@ -173,14 +234,14 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
           "🎉 Congratulations!",
           style: TextStyle(color: denrDarkGreen, fontWeight: FontWeight.bold),
         ),
-        content: const Text(
-          "You have finished this module.\n\nTake the quiz to proceed to Module 2.",
+        content: Text(
+          "You have finished ${widget.lessonData.title}.\n\nTap below to start the activity.",
         ),
         actions: [
           ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
-              _takeQuiz();
+              _startActivity();
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: denrPrimaryGreen,
@@ -188,7 +249,7 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
                   borderRadius: BorderRadius.circular(8)),
             ),
             child: const Text(
-              "Take Quiz",
+              "Start Activity",
               style: TextStyle(color: Colors.white),
             ),
           ),
@@ -199,7 +260,8 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
 
   @override
   Widget build(BuildContext context) {
-    final quizEnabled = lessonFinished;
+    // 👉 Dito pinagkaiba natin, kailangan lang matapos ang video (lessonFinished) para ma-click ang button.
+    final canStartActivity = lessonFinished; 
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7F5),
@@ -208,13 +270,12 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
         elevation: 0,
         centerTitle: true,
         title: Text(
-          "LESSON ${widget.moduleId}",
+          "LESSON ${widget.lessonData.moduleId}",
           style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1.2,
-            fontSize: 18,
-            color: Colors.white
-          ),
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1.2,
+              fontSize: 18,
+              color: Colors.white),
         ),
       ),
       body: FadeTransition(
@@ -241,9 +302,9 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      "Mt. Palay-Palay Module",
-                      style: TextStyle(
+                    Text(
+                      widget.lessonData.title,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
@@ -307,12 +368,9 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: Colors.black12),
                       ),
-                      child: const Text(
-                        "Mt. Palay-Palay is a protected forest area in the Philippines, "
-                        "known for its rich biodiversity including endemic flora and fauna. "
-                        "This lesson will guide you through its ecological significance, "
-                        "conservation efforts, and sustainable tourism practices.",
-                        style: TextStyle(
+                      child: Text(
+                        widget.lessonData.description,
+                        style: const TextStyle(
                           fontSize: 14,
                           color: Colors.black87,
                           height: 1.6,
@@ -321,7 +379,7 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
                     ),
 
                     const SizedBox(height: 24),
-                    // Quiz Button
+                    // 👉 DYNAMIC BUTTON 
                     Center(
                       child: Column(
                         children: [
@@ -329,17 +387,13 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
                             width: double.infinity,
                             height: 56,
                             child: ElevatedButton.icon(
-                              onPressed: quizEnabled ? _takeQuiz : null,
+                              onPressed: canStartActivity ? _startActivity : null,
                               icon: Icon(
-                                widget.alreadyPassed || lessonFinished
-                                    ? Icons.check_circle
-                                    : Icons.play_lesson,
+                                _getActivityIcon(),
                                 color: Colors.white,
                               ),
                               label: Text(
-                                widget.alreadyPassed || lessonFinished
-                                    ? "MODULE COMPLETED"
-                                    : "TAKE QUIZ",
+                                _getActivityName(),
                                 style: const TextStyle(
                                   letterSpacing: 1.1,
                                   fontWeight: FontWeight.bold,
@@ -356,7 +410,7 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
                               ),
                             ),
                           ),
-                          if (!quizEnabled)
+                          if (!canStartActivity)
                             Padding(
                               padding: const EdgeInsets.only(top: 8.0),
                               child: Text(
@@ -401,10 +455,8 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
                             padding: EdgeInsets.symmetric(vertical: 8.0),
                             child: Divider(),
                           ),
-                          _buildBulletPoint("Respect wildlife habitats"),
-                          _buildBulletPoint("Avoid littering"),
-                          _buildBulletPoint("Stick to marked trails"),
-                          _buildBulletPoint("Support local conservation efforts"),
+                          ...widget.lessonData.ecoTips
+                              .map((tip) => _buildBulletPoint(tip)),
                         ],
                       ),
                     ),
@@ -419,7 +471,6 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
     );
   }
 
-  // Helper: Section Header
   Widget _buildSectionHeader(IconData icon, String title) {
     return Row(
       children: [
@@ -437,7 +488,6 @@ class _Lesson1ScreenState extends State<Lesson1Screen>
     );
   }
 
-  // Helper: Bullet point
   Widget _buildBulletPoint(String text) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4.0),

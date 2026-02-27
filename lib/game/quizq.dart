@@ -1,0 +1,482 @@
+import 'dart:math';
+import 'dart:ui';
+import 'package:flutter/material.dart';
+import 'package:just_audio/just_audio.dart';
+import 'gamedata.dart';
+
+class QuizQuestionScreen extends StatefulWidget {
+  final int moduleId;
+  final String difficulty;
+  final bool isGuest;
+
+  final Function({
+    required bool passed,
+    required int score,
+  }) onQuizComplete;
+
+  const QuizQuestionScreen({
+    super.key,
+    required this.moduleId,
+    required this.difficulty,
+    required this.isGuest,
+    required this.onQuizComplete,
+  });
+
+  @override
+  State<QuizQuestionScreen> createState() => _QuizQuestionScreenState();
+}
+
+class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
+  final bgPlayer = AudioPlayer();
+
+  int current = 0;
+  int score = 0;
+  int hearts = 3;
+  int? selectedIndex;
+  bool answered = false;
+
+  late List<Map<String, dynamic>> questions;
+
+  // Premium DENR Design Colors matching Sorting Game
+  final Color primaryGreen = const Color(0xFF1B4332);
+  final Color lightGreen = const Color(0xFF2D6A4F);
+  final Color accentGold = const Color(0xFFFFB703);
+  final Color dangerRed = const Color(0xFFD32F2F);
+  final Color safeGreen = const Color(0xFF388E3C);
+
+  @override
+  void initState() {
+    super.initState();
+    loadQuestions();
+    playBG();
+  }
+
+  void loadQuestions() {
+    questions = List<Map<String, dynamic>>.from(
+      quizDB[widget.moduleId]![widget.difficulty]!,
+    );
+    shuffleQuestions();
+  }
+
+  void shuffleQuestions() {
+    questions.shuffle(Random());
+    for (var q in questions) {
+      List choices = q["choices"];
+      String correct = choices[q["answer"]];
+      choices.shuffle(Random());
+      q["answer"] = choices.indexOf(correct);
+    }
+  }
+
+  Future<void> playBG() async {
+    try {
+      await bgPlayer.setAsset("assets/audio/bg1.ogg");
+      await bgPlayer.setLoopMode(LoopMode.one);
+      await bgPlayer.play();
+    } catch (e) {
+      debugPrint("Audio Error: $e");
+    }
+  }
+
+  Future<void> stopBG() async {
+    await bgPlayer.stop();
+  }
+
+  @override
+  void dispose() {
+    bgPlayer.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final q = questions[current];
+    double progress = (current + 1) / questions.length;
+
+    return Scaffold(
+      body: Stack(
+        children: [
+          // 1. Background Image (Same as Sorting Game)
+          Positioned.fill(
+            child: Image.asset("assets/image/bg1.jpg",
+                fit: BoxFit.cover,
+                errorBuilder: (c, e, s) => Container(color: primaryGreen)),
+          ),
+          Positioned.fill(
+              child: Container(color: Colors.black.withOpacity(0.5))), // Darker overlay for readability
+
+          // 2. Main Content
+          SafeArea(
+            child: Column(
+              children: [
+                _buildTopBar(),
+                _buildProgressBar(progress),
+                const SizedBox(height: 15),
+                _buildQuestionCounter(),
+                const SizedBox(height: 20),
+
+                // Question Area
+                Expanded(
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // The Question Card
+                        Container(
+                          padding: const EdgeInsets.all(25),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(25),
+                            boxShadow: [
+                              BoxShadow(
+                                  color: Colors.black.withOpacity(0.3),
+                                  blurRadius: 15,
+                                  offset: const Offset(0, 8))
+                            ],
+                            border: Border.all(color: accentGold, width: 3),
+                          ),
+                          child: Text(
+                            q["question"],
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFF2D3436),
+                              height: 1.4,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 30),
+
+                        // The Choices
+                        ...List.generate(q["choices"].length, (index) {
+                          bool isCorrect = q["answer"] == index;
+                          bool isSelected = index == selectedIndex;
+
+                          Color btnColor = Colors.white;
+                          Color borderColor = Colors.grey[300]!;
+                          Color textColor = const Color(0xFF4E342E);
+                          Widget? trailingIcon;
+
+                          if (answered) {
+                            if (isCorrect) {
+                              btnColor = safeGreen;
+                              borderColor = Colors.white;
+                              textColor = Colors.white;
+                              trailingIcon = const Icon(Icons.check_circle_rounded, color: Colors.white, size: 28);
+                            } else if (isSelected) {
+                              btnColor = dangerRed;
+                              borderColor = Colors.white;
+                              textColor = Colors.white;
+                              trailingIcon = const Icon(Icons.cancel_rounded, color: Colors.white, size: 28);
+                            }
+                          } else if (isSelected) {
+                            btnColor = Colors.grey[200]!;
+                          }
+
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: GestureDetector(
+                              onTap: answered ? null : () => _handleAnswer(index, isCorrect),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 300),
+                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                                decoration: BoxDecoration(
+                                  color: btnColor,
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(color: borderColor, width: 3),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.2),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 5),
+                                    )
+                                  ],
+                                ),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 35,
+                                      height: 35,
+                                      decoration: BoxDecoration(
+                                        color: answered && (isCorrect || isSelected) ? Colors.white24 : lightGreen.withOpacity(0.1),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Center(
+                                        child: Text(
+                                          String.fromCharCode(65 + index), // A, B, C, D
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 18,
+                                            color: answered && (isCorrect || isSelected) ? Colors.white : lightGreen,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 15),
+                                    Expanded(
+                                      child: Text(
+                                        q["choices"][index],
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                          color: textColor,
+                                        ),
+                                      ),
+                                    ),
+                                    if (trailingIcon != null) trailingIcon,
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
+                        const SizedBox(height: 30),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _handleAnswer(int index, bool isCorrect) {
+    setState(() {
+      selectedIndex = index;
+      answered = true;
+      if (isCorrect) {
+        score += 10;
+      } else {
+        hearts--;
+      }
+    });
+
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      nextQuestion();
+    });
+  }
+
+  void nextQuestion() {
+    if (hearts <= 0) {
+      finishQuiz(failed: true);
+      return;
+    }
+
+    if (current == questions.length - 1) {
+      finishQuiz(failed: false);
+      return;
+    }
+
+    if (mounted) {
+      setState(() {
+        current++;
+        answered = false;
+        selectedIndex = null;
+      });
+    }
+  }
+
+  void finishQuiz({required bool failed}) async {
+    await stopBG();
+
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+      pageBuilder: (context, anim1, anim2) {
+        final themeColor = failed ? dangerRed : safeGreen;
+        
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+          child: Dialog(
+            backgroundColor: Colors.transparent,
+            child: Container(
+              padding: const EdgeInsets.all(30),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF3E0),
+                borderRadius: BorderRadius.circular(40),
+                border: Border.all(color: themeColor, width: 6),
+                boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 20, offset: const Offset(0, 10))],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(color: themeColor.withOpacity(0.2), shape: BoxShape.circle),
+                    child: Icon(failed ? Icons.sentiment_dissatisfied_rounded : Icons.star_rounded,
+                        size: 80, color: themeColor),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(failed ? "QUIZ FAILED" : "QUIZ CLEARED!",
+                      style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: themeColor, letterSpacing: 1.5)),
+                  const SizedBox(height: 15),
+                  const Text("TOTAL SCORE", style: TextStyle(letterSpacing: 2.0, color: Color(0xFF4E342E), fontWeight: FontWeight.bold)),
+                  Text("$score",
+                      style: const TextStyle(fontSize: 60, fontWeight: FontWeight.w900, color: Color(0xFF4E342E))),
+                  const SizedBox(height: 30),
+                  
+                  // 🔴 CONDITIONAL BUTTON ROW
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      // EXIT Button (Appears ONLY if FAILED)
+                      if (failed)
+                        ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.grey[600],
+                              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                            widget.onQuizComplete(passed: false, score: score);
+                            Navigator.of(context).pop();
+                          },
+                          icon: const Icon(Icons.exit_to_app_rounded, color: Colors.white),
+                          label: const Text("EXIT", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                        ),
+
+                      // CONTINUE/RETRY Button (Always appears, but label changes)
+                      ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: themeColor,
+                            padding: EdgeInsets.symmetric(
+                                horizontal: failed ? 15 : 30, // Make button wider if it's the only one
+                                vertical: 12),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                          if (failed) {
+                            setState(() {
+                              current = 0;
+                              score = 0;
+                              hearts = 3;
+                              selectedIndex = null;
+                              answered = false;
+                              shuffleQuestions();
+                            });
+                            playBG();
+                          } else {
+                            widget.onQuizComplete(passed: true, score: score);
+                            Navigator.of(context).pop();
+                          }
+                        },
+                        icon: Icon(failed ? Icons.refresh_rounded : Icons.play_arrow_rounded, color: Colors.white),
+                        label: Text(failed ? "RETRY" : "CONTINUE", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // --- UI Helpers (Mirrored from Sorting Game) ---
+  Widget _buildTopBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _buildCircleButton(Icons.arrow_back_ios_new_rounded, () => Navigator.pop(context)),
+          _buildGlassStat("SCORE: $score", accentGold),
+          _buildHeartRow(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProgressBar(double val) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(color: Colors.white24, width: 2),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: LinearProgressIndicator(
+              value: val,
+              minHeight: 14,
+              backgroundColor: Colors.black45,
+              color: accentGold),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCircleButton(IconData icon, VoidCallback tap) {
+    return GestureDetector(
+      onTap: tap,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+            color: Colors.black45, 
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white30, width: 2)),
+        child: Icon(icon, color: Colors.white, size: 24),
+      ),
+    );
+  }
+
+  Widget _buildGlassStat(String text, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.black45,
+        borderRadius: BorderRadius.circular(25),
+        border: Border.all(color: color.withOpacity(0.5), width: 2),
+      ),
+      child: Text(text,
+          style: const TextStyle(
+              color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: 1.5)),
+    );
+  }
+
+  Widget _buildHeartRow() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+          color: Colors.black45, 
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white30, width: 2)),
+      child: Row(
+        children: List.generate(
+            3,
+            (i) => Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: Icon(
+                    i < hearts ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                    color: dangerRed,
+                    size: 24,
+                  ),
+                )),
+      ),
+    );
+  }
+
+  Widget _buildQuestionCounter() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      decoration: BoxDecoration(
+          color: accentGold.withOpacity(0.9),
+          borderRadius: BorderRadius.circular(15),
+          boxShadow: [BoxShadow(color: Colors.black26, offset: const Offset(0, 3), blurRadius: 5)]),
+      child: Text(
+        "QUESTION ${current + 1} OF ${questions.length}",
+        style: const TextStyle(
+            color: Color(0xFF4E342E), fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: 1.2),
+      ),
+    );
+  }
+}

@@ -265,7 +265,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen(userXP: points, allModulesCompleted: isAllDone)));
             }, 
             style: ElevatedButton.styleFrom(backgroundColor: denrDarkGreen, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))), 
-            child: const Text("SHOP", style: TextStyle(color: Colors.white))
+            child: const Text("REWARDS", style: TextStyle(color: Colors.white))
           ),
         ],
       ),

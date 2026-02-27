@@ -11,11 +11,11 @@ import '../components/unlock_dialog.dart';
 import '../components/header.dart';
 import '../components/dailybonus.dart';
 import '../data/modules_data.dart';
+import '../components/instructions_dialog.dart';
 
 // Lesson Screens
-import '../lesson/lesson1.dart';
-import '../lesson/lesson2Screen.dart';
-import '../lesson/lesson3screen.dart';
+import '../lesson/lesson_screen.dart';
+import '../lesson/lesson_model.dart';
 
 class ModulesScreen extends StatefulWidget {
   final bool isGuest;
@@ -39,6 +39,22 @@ class _ModulesScreenState extends State<ModulesScreen> {
     super.initState();
     if (widget.isGuest) {
       _loadGuestProgress();
+    }
+    // Auto-show instructions once when the app is first opened (persisted).
+    _maybeShowInstructionsAuto();
+  }
+
+  Future<void> _maybeShowInstructionsAuto() async {
+    final prefs = await SharedPreferences.getInstance();
+    // Use a modules-screen-specific key so the dialog appears the first
+    // time the user opens the Modules screen (not tied to app startup).
+    final shown = prefs.getBool('modulescreen_instructions_shown') ?? false;
+    if (!shown) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+        await showInstructionsDialog(context);
+        await prefs.setBool('modulescreen_instructions_shown', true);
+      });
     }
   }
 
@@ -185,7 +201,7 @@ class _ModulesScreenState extends State<ModulesScreen> {
     if (!widget.isGuest && user == null) return const Scaffold(body: Center(child: Text("Please login")));
 
     return Scaffold(
-      backgroundColor: bgLeaf, 
+      backgroundColor: bgLeaf,
       body: StreamBuilder<DocumentSnapshot>(
         stream: widget.isGuest ? null : FirebaseFirestore.instance.collection('users').doc(user!.uid).snapshots(),
         builder: (context, snapshot) {
@@ -225,17 +241,17 @@ class _ModulesScreenState extends State<ModulesScreen> {
             slivers: [
               SliverToBoxAdapter(
                 child: ModernHeader(
-                  name: displayName, 
-                  pts: points, 
-                  streak: streak, 
-                  prog: ((unlockedLevel - 1) / kModules.length).clamp(0.0, 1.0)
+                  name: displayName,
+                  pts: points,
+                  streak: streak,
+                  prog: ((unlockedLevel - 1) / kModules.length).clamp(0.0, 1.0),
                 ),
               ),
 
               if (!widget.isGuest)
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 25, 20, 0),
+                    padding: const EdgeInsets.fromLTRB(24, 25, 24, 0),
                     child: FadeInUp(
                       duration: const Duration(milliseconds: 600),
                       child: DailyBonusSection(
@@ -248,50 +264,97 @@ class _ModulesScreenState extends State<ModulesScreen> {
                   ),
                 ),
 
+              // LEARNING TRAIL HEADER WITH DUOLINGO-STYLE CIRCULAR '!' BUTTON
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(25, 35, 25, 20),
+                padding: const EdgeInsets.fromLTRB(24, 35, 24, 20),
                 sliver: SliverToBoxAdapter(
                   child: FadeIn(
                     duration: const Duration(milliseconds: 800),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
+                        // LEFT SIDE: Title
                         Row(
                           children: [
                             Container(
-                              width: 4,
-                              height: 18,
+                              width: 5,
+                              height: 20,
                               decoration: BoxDecoration(
                                 color: denrPrimaryGreen,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 10),
                             const Text(
                               "LEARNING TRAIL", 
                               style: TextStyle(
-                                fontSize: 13, 
+                                fontSize: 14, 
                                 fontWeight: FontWeight.w900, 
                                 color: denrDarkGreen, 
-                                letterSpacing: 1.5
+                                letterSpacing: 1.2
                               )
                             ),
                           ],
                         ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: denrPrimaryGreen.withOpacity(0.1), 
-                            borderRadius: BorderRadius.circular(12)
-                          ),
-                          child: Text(
-                            "LVL $unlockedLevel", 
-                            style: const TextStyle(
-                              color: denrDarkGreen, 
-                              fontWeight: FontWeight.w800, 
-                              fontSize: 10
-                            )
-                          ),
+                        
+                        // RIGHT SIDE: Level Badge & Circular '!' Button
+                        Row(
+                          children: [
+                            // Level Pill
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: Colors.white, 
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(color: Colors.grey.shade300)
+                              ),
+                              child: Text(
+                                "LVL $unlockedLevel", 
+                                style: const TextStyle(
+                                  color: Colors.blueGrey, 
+                                  fontWeight: FontWeight.w800, 
+                                  fontSize: 10,
+                                  letterSpacing: 0.5,
+                                )
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            
+                            // PERFECT CIRCULAR '!' BUTTON (Learning App Style)
+                            GestureDetector(
+                              onTap: () => showInstructionsDialog(context),
+                              child: Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: Colors.grey.shade300, 
+                                    width: 1.5
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.05),
+                                      blurRadius: 4,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ],
+                                ),
+                                child: const Center(
+                                  child: Text(
+                                    "!",
+                                    style: TextStyle(
+                                      color: denrDarkGreen, // DENR Green color para bumagay
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         )
                       ],
                     ),
@@ -300,7 +363,7 @@ class _ModulesScreenState extends State<ModulesScreen> {
               ),
 
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate((context, index) {
                     final m = kModules[index];
@@ -313,7 +376,6 @@ class _ModulesScreenState extends State<ModulesScreen> {
                         title: m["title"] as String? ?? "Module",
                         description: m["description"] as String? ?? "",
                         time: m["time"] as String? ?? "0 min",
-                        // DAGDAG: Dito ipapasa ang imagePath mula sa data
                         imagePath: m["imagePath"] as String?, 
                         topics: (m["topics"] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? ["Ecosystems", "Nature"],
                         isUnlocked: isUnlocked,
@@ -333,14 +395,25 @@ class _ModulesScreenState extends State<ModulesScreen> {
   }
 
   void _navigateToLesson(int moduleId) {
-    Widget screen;
-    switch (moduleId) {
-      case 1: screen = Lesson1Screen(moduleId: moduleId, isGuest: widget.isGuest, onComplete: completeModule); break;
-      case 2: screen = Lesson2Screen(moduleId: moduleId, isGuest: widget.isGuest, onComplete: completeModule); break;
-      case 3: screen = Lesson3Screen(moduleId: moduleId, isGuest: widget.isGuest, onComplete: completeModule); break;
-      default: screen = Lesson1Screen(moduleId: moduleId, isGuest: widget.isGuest, onComplete: completeModule);
+    // Get the lesson data based on moduleId
+    // moduleId is 1-based, denrLessons is 0-based
+    final lessonIndex = moduleId - 1;
+    if (lessonIndex < 0 || lessonIndex >= denrLessons.length) {
+      _showLockedMessage();
+      return;
     }
-    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+    
+    final lessonData = denrLessons[lessonIndex];
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => LessonScreen(
+          lessonData: lessonData,
+          isGuest: widget.isGuest,
+          onComplete: completeModule,
+        ),
+      ),
+    );
   }
 
   void _showLockedMessage() {
