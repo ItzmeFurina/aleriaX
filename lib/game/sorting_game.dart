@@ -22,12 +22,15 @@ class SortingGameScreen extends StatefulWidget {
 
 class _SortingGameScreenState extends State<SortingGameScreen> {
   final bgPlayer = AudioPlayer();
+  final sfxPlayer = AudioPlayer(); 
+
   int current = 0;
   int score = 0;
   int hearts = 3;
 
   bool _showHappyEndangered = false;
   bool _showHappySafe = false;
+  bool isMusicPlaying = true; // 🎵 Track music state
 
   final Color primaryGreen = const Color(0xFF1B4332);
   final Color accentGold = const Color(0xFFFFB703);
@@ -47,6 +50,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
   void dispose() {
     bgPlayer.stop();
     bgPlayer.dispose();
+    sfxPlayer.dispose(); 
     super.dispose();
   }
 
@@ -62,14 +66,40 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     try {
       await bgPlayer.setAsset("assets/audio/bg1.ogg");
       await bgPlayer.setLoopMode(LoopMode.one);
-      await bgPlayer.play();
+      if (isMusicPlaying) {
+        await bgPlayer.play();
+      }
     } catch (e) {
       debugPrint("Audio Error: $e");
     }
   }
 
+  // 🎵 Function para i-toggle ang music
+  void toggleMusic() {
+    setState(() {
+      isMusicPlaying = !isMusicPlaying;
+      if (isMusicPlaying) {
+        bgPlayer.play();
+      } else {
+        bgPlayer.pause();
+      }
+    });
+  }
+
+  Future<void> playSFX(bool isCorrect) async {
+    try {
+      String audioPath = isCorrect ? "assets/audio/right.ogg" : "assets/audio/wrong.ogg";
+      await sfxPlayer.setAsset(audioPath);
+      await sfxPlayer.play();
+    } catch (e) {
+      debugPrint("SFX Error: $e");
+    }
+  }
+
   void _handleDrop(String category) {
     bool isCorrect = items[current]["type"] == category;
+
+    playSFX(isCorrect);
 
     setState(() {
       if (isCorrect) {
@@ -138,13 +168,18 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
               hearts = 3;
               _loadItems();
             });
-            playBG();
+            if (isMusicPlaying) {
+              playBG();
+            }
           }
         },
         onExit: () {
-          Navigator.pop(context);
-          Navigator.pop(context);
-          widget.onGameComplete(passed: !failed, score: score);
+          Navigator.pop(context); 
+          Navigator.pop(context); 
+          
+          if (!failed) {
+            widget.onGameComplete(passed: true, score: score);
+          }
         },
       ),
     );
@@ -169,7 +204,6 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
           SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
-                // Kuhanin ang available height para sa responsive design
                 double h = constraints.maxHeight;
 
                 return Column(
@@ -179,7 +213,6 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                     SizedBox(height: h * 0.01),
                     _buildBirdCounter(),
                     
-                    // 🟢 GAME AREA (Draggable Card)
                     Expanded(
                       flex: 4, 
                       child: Center(
@@ -194,7 +227,6 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                       ),
                     ),
 
-                    // 🟢 TARGET ZONES (Mascots and Bins)
                     Expanded(
                       flex: 3, 
                       child: Padding(
@@ -214,7 +246,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: h * 0.05), // Space sa ilalim para hindi dikit sa edge
+                    SizedBox(height: h * 0.05),
                   ],
                 );
               }
@@ -226,7 +258,6 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
   }
 
   Widget _buildPremiumCard(String name, double screenHeight, {bool isFeedback = false}) {
-    // 🟢 DYNAMIC SIZING: Ang laki ng card ay nakadepende sa taas ng screen
     double cardSize = screenHeight * 0.28; 
 
     return Material(
@@ -295,7 +326,6 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
 
   Widget _buildZoneWithImage(
       String type, String label, String imagePath, bool isHappy, Color binColor, double h) {
-    // 🟢 DYNAMIC SIZING para sa Mascot at Bin
     double mascotSize = h * 0.18; 
 
     return Column(
@@ -306,21 +336,21 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
           alignment: Alignment.bottomCenter,
           clipBehavior: Clip.none, 
           children: [
-            AnimatedContainer(
+            AnimatedSlide(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeOutBack,
-              transform: isHappy
-                  ? (Matrix4.identity()..translate(0, -mascotSize * 0.4)) 
-                  : Matrix4.identity(),
-              margin: EdgeInsets.only(bottom: mascotSize * 0.35), 
-              child: Image.asset(
-                imagePath,
-                width: mascotSize,  
-                height: mascotSize, 
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  width: 80, height: 80, color: Colors.grey,
-                  child: const Center(child: Text("IMG")),
+              offset: isHappy ? const Offset(0, -0.4) : Offset.zero,
+              child: Padding(
+                padding: EdgeInsets.only(bottom: mascotSize * 0.35),
+                child: Image.asset(
+                  imagePath,
+                  width: mascotSize,  
+                  height: mascotSize, 
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    width: 80, height: 80, color: Colors.grey,
+                    child: const Center(child: Text("IMG")),
+                  ),
                 ),
               ),
             ),
@@ -334,7 +364,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
   Widget _buildChunkyBin(String type, String label, Color color, double h) {
     return Container(
       width: double.infinity, 
-      height: h * 0.12, // 🟢 Responsive height para sa Bin
+      height: h * 0.12,
       decoration: BoxDecoration(
         color: color,
         borderRadius: const BorderRadius.only(
@@ -349,7 +379,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
         ],
       ),
       child: DragTarget<String>(
-        onAccept: (data) => _handleDrop(type),
+        onAcceptWithDetails: (data) => _handleDrop(type),
         builder: (context, candidate, rejected) {
           return Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -381,7 +411,18 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildCircleButton(Icons.arrow_back_ios_new_rounded, () => Navigator.pop(context)),
+          // ✅ FIX: Row para magkatabi yung Back Button at Music Toggle
+          Row(
+            children: [
+              _buildCircleButton(Icons.arrow_back_ios_new_rounded, () => Navigator.pop(context)),
+              const SizedBox(width: 10),
+              // 🎵 Music Toggle Button
+              _buildCircleButton(
+                isMusicPlaying ? Icons.music_note_rounded : Icons.music_off_rounded, 
+                toggleMusic,
+              ),
+            ],
+          ),
           _buildGlassStat("SCORE: $score", accentGold),
           _buildHeartRow(),
         ],
@@ -425,7 +466,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
 
   Widget _buildGlassStat(String text, Color color) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.black45,
         borderRadius: BorderRadius.circular(25),
@@ -494,7 +535,7 @@ class _ResultDialog extends StatelessWidget {
       child: Dialog(
         backgroundColor: Colors.transparent,
         child: Container(
-          padding: const EdgeInsets.all(30),
+          padding: const EdgeInsets.all(25), 
           decoration: BoxDecoration(
             color: const Color(0xFFFFF3E0),
             borderRadius: BorderRadius.circular(40),
@@ -512,7 +553,8 @@ class _ResultDialog extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(failed ? "LEVEL FAILED" : "LEVEL CLEARED!",
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: color, letterSpacing: 1.5)),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: color, letterSpacing: 1.2)),
               const SizedBox(height: 15),
               const Text("TOTAL SCORE", style: TextStyle(letterSpacing: 2.0, color: Color(0xFF4E342E), fontWeight: FontWeight.bold)),
               Text("$score",
@@ -520,16 +562,20 @@ class _ResultDialog extends StatelessWidget {
               const SizedBox(height: 30),
               
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  if (failed)
-                    _buildDialogBtn(Icons.exit_to_app_rounded, "EXIT", Colors.grey[600]!, onExit),
-                  
-                  _buildDialogBtn(
-                      failed ? Icons.refresh_rounded : Icons.play_arrow_rounded, 
-                      failed ? "RETRY" : "CONTINUE", 
-                      color, 
-                      onRetry
+                  if (failed) ...[
+                    Expanded(
+                      child: _buildDialogBtn(Icons.exit_to_app_rounded, "EXIT", Colors.grey[600]!, onExit),
+                    ),
+                    const SizedBox(width: 10),
+                  ],
+                  Expanded(
+                    child: _buildDialogBtn(
+                        failed ? Icons.refresh_rounded : Icons.play_arrow_rounded, 
+                        failed ? "RETRY" : "CONTINUE", 
+                        color, 
+                        onRetry
+                    ),
                   ),
                 ],
               )
@@ -544,12 +590,15 @@ class _ResultDialog extends StatelessWidget {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
           backgroundColor: color,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          padding: const EdgeInsets.symmetric(vertical: 12), 
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
           elevation: 5),
       onPressed: onTap,
-      icon: Icon(icon, color: Colors.white),
-      label: Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
+      icon: Icon(icon, color: Colors.white, size: 20),
+      label: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14)),
+      ),
     );
   }
 }

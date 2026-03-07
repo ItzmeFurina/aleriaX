@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'firebase_options.dart';
 import 'screens/splashscreen.dart';
 import 'screens/welcome_screen.dart';
@@ -18,7 +19,10 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // 2. Offline Map Bundling Logic
+  // 📍 2. Initialize Hive for GPS Trail Persistence (before any Hive operations)
+  await Hive.initFlutter();
+
+  // 3. Offline Map Bundling Logic
   await setupOfflineMap();
 
   // 3. UI Settings

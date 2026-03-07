@@ -9,6 +9,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../game/quizq.dart';
 import 'lesson_model.dart';
 import '../game/sorting_game.dart';
+import 'package:aleriax/game/bird_spotting.dart';
 
 class LessonScreen extends StatefulWidget {
   final LessonData lessonData;
@@ -181,6 +182,16 @@ class _LessonScreenState extends State<LessonScreen>
           moduleId: widget.lessonData.moduleId,
           isGuest: widget.isGuest,
           onGameComplete: handleActivityComplete, 
+        );
+        break;
+        case 3: // 🕊️ Heto ang para sa Module 3
+        nextScreen = BirdSpottingScreen(
+          moduleId: widget.lessonData.moduleId,
+          onComplete: ({required bool passed, required int score}) {
+            // Dahil 'onComplete' ang gamit sa BirdSpottingScreen, 
+            // tatawagin natin ang 'handleActivityComplete' para maging consistent
+            handleActivityComplete(passed: passed, score: score);
+          },
         );
         break;
       default:

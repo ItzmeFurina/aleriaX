@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -7,7 +8,9 @@ import 'package:latlong2/latlong.dart' as L;
 import 'package:path_provider/path_provider.dart';
 import 'package:dio_cache_interceptor_hive_store/dio_cache_interceptor_hive_store.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:flutter_compass/flutter_compass.dart'; // 🧭 Dagdag na package
+import 'package:flutter_compass/flutter_compass.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class BiodiversitySpot {
   final String title;
@@ -40,6 +43,9 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
   String _gpsStatus = "Checking GPS...";
   StreamSubscription<Position>? _positionStreamSubscription;
   StreamSubscription<CompassEvent>? _compassSubscription;
+  
+  // 📍 GPS Trail Persistence Storage
+  Box<Map<String, dynamic>>? _gpsTrailBox;
 
   final List<L.LatLng> _gpsTrack = [];
   BiodiversitySpot? _trackedSpot;
@@ -80,6 +86,7 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _initializeCache();
+    _initializeHiveTrailBox(); // 📍 Initialize trail storage
     _checkGpsStatus();
     _initCompassStream(); // 🧭 Simulan ang compass
   }
@@ -88,6 +95,7 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
   void dispose() {
     _positionStreamSubscription?.cancel();
     _compassSubscription?.cancel(); // 🧭 Itigil ang compass
+    _gpsTrailBox?.close(); // 📍 Close Hive box
     _cacheStore?.close();
     _mapController.dispose();
     WidgetsBinding.instance.removeObserver(this);
@@ -103,6 +111,78 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
         });
       }
     });
+  }
+
+  // 📍 Initialize Hive trail storage box (Hive already initialized in main.dart)
+  Future<void> _initializeHiveTrailBox() async {
+    try {
+      // ✅ Hive.initFlutter() is now called in main() before runApp()
+      // Just open the box here
+      _gpsTrailBox = await Hive.openBox<Map<String, dynamic>>('gps_trail');
+      await _loadSavedTrail(); // Load existing trail on app start
+      print('✅ GPS Trail Hive box initialized');
+    } catch (e) {
+      print('❌ Error initializing Hive box: $e');
+      if (mounted) {
+        setState(() => _gpsStatus = 'Storage error');
+      }
+    }
+  }
+
+  // 📍 Load saved GPS trail from Hive on app restart
+  Future<void> _loadSavedTrail() async {
+    if (_gpsTrailBox == null) return;
+
+    try {
+      final values = _gpsTrailBox!.values.toList();
+      if (values.isNotEmpty) {
+        setState(() {
+          _gpsTrack.clear();
+          for (var item in values) {
+            final lat = item['latitude'] as double?;
+            final lng = item['longitude'] as double?;
+            if (lat != null && lng != null) {
+              _gpsTrack.add(L.LatLng(lat, lng));
+            }
+          }
+        });
+        print('✅ Loaded ${_gpsTrack.length} saved GPS points from Hive');
+      }
+    } catch (e) {
+      print('❌ Error loading trail: $e');
+    }
+  }
+
+  // 📍 Save GPS point to Hive
+  Future<void> _saveGpsPointToHive(double latitude, double longitude) async {
+    if (_gpsTrailBox == null) return;
+
+    try {
+      await _gpsTrailBox!.add({
+        'latitude': latitude,
+        'longitude': longitude,
+        'timestamp': DateTime.now().millisecondsSinceEpoch,
+        'accuracy': _currentPosition?.accuracy ?? 0.0,
+      });
+    } catch (e) {
+      print('⚠️ Error saving GPS point: $e');
+    }
+  }
+
+  // 📍 Clear all saved GPS trail from Hive
+  Future<void> _clearSavedTrail() async {
+    if (_gpsTrailBox == null) return;
+
+    try {
+      await _gpsTrailBox!.clear();
+      setState(() {
+        _gpsTrack.clear();
+        _trackedSpot = null;
+      });
+      print('✅ GPS trail cleared from Hive');
+    } catch (e) {
+      print('❌ Error clearing trail: $e');
+    }
   }
 
   @override
@@ -129,6 +209,7 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
     LocationPermission permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       setState(() => _gpsStatus = "Permission denied");
+      await _requestPermissionAndInit();
       return;
     }
 
@@ -141,18 +222,75 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
     _initLocationStream();
   }
 
+  // ✅ Android 13+ Notification Permission + Android 11+ Background Location Permission Handling
   Future<void> _requestPermissionAndInit() async {
+    // Step 1: On Android 13+, request notification permission FIRST
+    // This is required for the foreground service notification to show up
+    if (Platform.isAndroid) {
+      print('📱 Requesting notification permission (Android 13+)...');
+      final notificationStatus = await Permission.notification.request();
+
+      if (notificationStatus.isDenied) {
+        print('⚠️ Notification permission denied - foreground service notification may not show');
+      } else if (notificationStatus.isPermanentlyDenied) {
+        print('⚠️ Notification permission permanently denied - opening app settings');
+        openAppSettings();
+      } else if (notificationStatus.isGranted) {
+        print('✅ Notification permission granted');
+      }
+    }
+
+    // Step 2: Request location permission
     LocationPermission permission = await Geolocator.requestPermission();
-    if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
-      setState(() => _gpsStatus = "GPS Ready");
-      _initLocationStream();
-    } else {
+
+    if (permission == LocationPermission.denied) {
+      setState(() => _gpsStatus = "Permission denied - cannot track");
+      return;
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      setState(() => _gpsStatus = "Permission permanently denied");
+      // Open app settings to allow user to manually enable
       await Geolocator.openAppSettings();
+      return;
+    }
+
+    // Step 3: User granted "While in use", now prompt for "Allow all the time"
+    if (permission == LocationPermission.whileInUse) {
+      print('⚠️ User granted "While in use" - suggesting "Allow all the time"...');
+
+      // Show snackbar informing user about background tracking
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'For continuous background tracking, go to Settings > Permissions '
+              'and change location to "Allow all the time"',
+            ),
+            duration: Duration(seconds: 5),
+          ),
+        );
+      }
+
+      // Still allow tracking with "While in use" for now
+      setState(() => _gpsStatus = "GPS Ready (Foreground only)");
+      _initLocationStream();
+      return;
+    }
+
+    // Step 4: User granted "Always" (background) permission
+    if (permission == LocationPermission.always) {
+      print('✅ User granted "Allow all the time" - Full background tracking enabled');
+      setState(() => _gpsStatus = "GPS Ready (Background tracking)");
+      _initLocationStream();
+      return;
     }
   }
 
+  // 📍 Initialize Location Stream with Foreground Service (Android)
   Future<void> _initLocationStream() async {
     try {
+      // Get initial position
       Position position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
       );
@@ -162,23 +300,57 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
           _currentPosition = position;
           _gpsTrack.add(L.LatLng(position.latitude, position.longitude));
         });
+        await _saveGpsPointToHive(position.latitude, position.longitude);
       }
 
-      _positionStreamSubscription = Geolocator.getPositionStream(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          distanceFilter: 5, 
+      // 📍 Start continuous location stream with FOREGROUND SERVICE (Android)
+      // ✅ Gagamit na tayo ng AndroidSettings para ma-trigger yung notification
+      final locationSettings = AndroidSettings(
+        accuracy: LocationAccuracy.high,
+        distanceFilter: 5,
+        forceLocationManager: true,
+        foregroundNotificationConfig: const ForegroundNotificationConfig(
+          notificationText: "Tracking your location along the trail.",
+          notificationTitle: "Biodiversity Tracker Active",
+          enableWakeLock: true,
         ),
+      );
+
+      _positionStreamSubscription = Geolocator.getPositionStream(
+        locationSettings: locationSettings, // ✅ TAMA NA ITO
       ).listen((position) {
+        // Filter out inaccurate readings (beyond 35 meters accuracy)
         if (position.accuracy > 35) return;
 
-        setState(() {
-          _currentPosition = position;
-          _gpsTrack.add(L.LatLng(position.latitude, position.longitude));
-        });
+        if (mounted) {
+          final newPoint = L.LatLng(position.latitude, position.longitude);
+          
+          setState(() {
+            _currentPosition = position;
+            // Only add if moved more than 5 meters (distance filter)
+            if (_gpsTrack.isEmpty ||
+                Geolocator.distanceBetween(
+                      _gpsTrack.last.latitude,
+                      _gpsTrack.last.longitude,
+                      newPoint.latitude,
+                      newPoint.longitude,
+                    ) >=
+                    5) {
+              _gpsTrack.add(newPoint);
+            }
+          });
+          
+          // 📍 Persist to Hive immediately (survives app crash/close)
+          _saveGpsPointToHive(position.latitude, position.longitude);
+          
+          print('📍 Position: ${position.latitude}, ${position.longitude}, Accuracy: ${position.accuracy}m');
+        }
       });
-    } catch (_) {
-      setState(() => _gpsStatus = "GPS Error");
+
+      print('✅ Location stream started (Foreground Service active on Android)');
+    } catch (e) {
+      print('❌ Error initializing location stream: $e');
+      setState(() => _gpsStatus = "GPS Error: $e");
     }
   }
 
@@ -289,23 +461,102 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
             ),
           ),
           const SizedBox(height: 12),
+          // 📍 Clear Trail Button
+          if (_gpsTrack.isNotEmpty)
+            FloatingActionButton(
+              heroTag: "clear_trail",
+              mini: true,
+              elevation: 2,
+              backgroundColor: Colors.red.shade600,
+              onPressed: () => _showClearTrailDialog(),
+              tooltip: 'Clear trail',
+              child: const Icon(Icons.delete_outline, color: Colors.white, size: 20),
+            ),
+          if (_gpsTrack.isNotEmpty) const SizedBox(height: 12),
+          // 📍 GPS Center Button with Fallback
           FloatingActionButton(
             heroTag: "gps",
             elevation: 4,
             backgroundColor: _gpsStatus.contains("Ready") ? Colors.blueAccent : Colors.deepOrange,
             onPressed: () async {
-              if (_gpsStatus == "GPS Ready" && _currentPosition != null) {
+              if (_gpsStatus.contains("Ready") && _currentPosition != null) {
+                // Move to current position if already tracking
                 _mapController.move(
                   L.LatLng(_currentPosition!.latitude, _currentPosition!.longitude), 
                   16,
                 );
+              } else if (_gpsStatus.contains("Ready") && _currentPosition == null) {
+                // Fallback: Get position immediately if stream hasn't started yet
+                try {
+                  Position pos = await Geolocator.getCurrentPosition(
+                    desiredAccuracy: LocationAccuracy.high,
+                    timeLimit: const Duration(seconds: 5),
+                  );
+                  setState(() {
+                    _currentPosition = pos;
+                    _gpsTrack.add(L.LatLng(pos.latitude, pos.longitude));
+                  });
+                  await _saveGpsPointToHive(pos.latitude, pos.longitude);
+                  
+                  _mapController.move(
+                    L.LatLng(pos.latitude, pos.longitude), 
+                    16,
+                  );
+                } catch (e) {
+                  print('❌ Fallback position error: $e');
+                  if (mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Failed to get location: $e')),
+                    );
+                  }
+                }
               } else {
+                // Request permission
                 await _requestPermissionAndInit();
               }
             },
+            tooltip: 'Center on current location',
             child: Icon(
               _gpsStatus.contains("Ready") ? Icons.my_location : Icons.gps_off,
               color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // 📍 Show confirmation dialog before clearing trail
+  void _showClearTrailDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Clear Trail?'),
+        content: Text(
+          'This will permanently delete ${_gpsTrack.length} GPS points from your trail. '
+          'This action cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () async {
+              await _clearSavedTrail();
+              if (context.mounted) Navigator.pop(context);
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Trail cleared'),
+                    duration: Duration(seconds: 2),
+                  ),
+                );
+              }
+            },
+            child: const Text(
+              'Clear Trail',
+              style: TextStyle(color: Colors.red),
             ),
           ),
         ],

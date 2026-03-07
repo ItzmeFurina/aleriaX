@@ -279,7 +279,7 @@ class _ShopScreenState extends State<ShopScreen> {
                 backgroundColor: Colors.transparent,
                 elevation: 0,
                 centerTitle: true,
-                title: const Text("ECO SHOP", style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 2, color: denrDarkGreen, fontSize: 20)),
+                title: const Text("ECO REWARDS", style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 2, color: denrDarkGreen, fontSize: 20)),
                 actions: [_buildXPBadge()],
               ),
               SliverPadding(

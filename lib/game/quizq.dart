@@ -28,12 +28,14 @@ class QuizQuestionScreen extends StatefulWidget {
 
 class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
   final bgPlayer = AudioPlayer();
+  final sfxPlayer = AudioPlayer(); // 🎵 Dinagdag para sa sound effects (Tama/Mali)
 
   int current = 0;
   int score = 0;
   int hearts = 3;
   int? selectedIndex;
   bool answered = false;
+  bool isMusicPlaying = true; // 🎵 Track music state
 
   late List<Map<String, dynamic>> questions;
 
@@ -72,7 +74,9 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
     try {
       await bgPlayer.setAsset("assets/audio/bg1.ogg");
       await bgPlayer.setLoopMode(LoopMode.one);
-      await bgPlayer.play();
+      if (isMusicPlaying) {
+        await bgPlayer.play();
+      }
     } catch (e) {
       debugPrint("Audio Error: $e");
     }
@@ -82,9 +86,33 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
     await bgPlayer.stop();
   }
 
+  // 🎵 Function para i-toggle ang music
+  void toggleMusic() {
+    setState(() {
+      isMusicPlaying = !isMusicPlaying;
+      if (isMusicPlaying) {
+        bgPlayer.play();
+      } else {
+        bgPlayer.pause();
+      }
+    });
+  }
+
+  // 🎵 Function para mag-play ng "Ting!" o "Bzzz!"
+  Future<void> playSFX(bool isCorrect) async {
+    try {
+      String audioPath = isCorrect ? "assets/audio/right.ogg" : "assets/audio/wrong.ogg";
+      await sfxPlayer.setAsset(audioPath);
+      await sfxPlayer.play();
+    } catch (e) {
+      debugPrint("SFX Error: $e");
+    }
+  }
+
   @override
   void dispose() {
     bgPlayer.dispose();
+    sfxPlayer.dispose(); 
     super.dispose();
   }
 
@@ -247,6 +275,8 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
   }
 
   void _handleAnswer(int index, bool isCorrect) {
+    playSFX(isCorrect);
+
     setState(() {
       selectedIndex = index;
       answered = true;
@@ -296,7 +326,7 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
           child: Dialog(
             backgroundColor: Colors.transparent,
             child: Container(
-              padding: const EdgeInsets.all(30),
+              padding: const EdgeInsets.all(25), // Binawasan ng onti para kasya sa maliit na screen
               decoration: BoxDecoration(
                 color: const Color(0xFFFFF3E0),
                 borderRadius: BorderRadius.circular(40),
@@ -314,60 +344,69 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                   ),
                   const SizedBox(height: 20),
                   Text(failed ? "QUIZ FAILED" : "QUIZ CLEARED!",
-                      style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: themeColor, letterSpacing: 1.5)),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: themeColor, letterSpacing: 1.2)),
                   const SizedBox(height: 15),
                   const Text("TOTAL SCORE", style: TextStyle(letterSpacing: 2.0, color: Color(0xFF4E342E), fontWeight: FontWeight.bold)),
                   Text("$score",
                       style: const TextStyle(fontSize: 60, fontWeight: FontWeight.w900, color: Color(0xFF4E342E))),
                   const SizedBox(height: 30),
                   
-                  // 🔴 CONDITIONAL BUTTON ROW
+                  // ✅ FIX OVERFLOW SA DIALOG: Gumamit ng Expanded at FittedBox
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      // EXIT Button (Appears ONLY if FAILED)
-                      if (failed)
-                        ElevatedButton.icon(
+                      if (failed) ...[
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.grey[600],
+                                padding: const EdgeInsets.symmetric(vertical: 12),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
+                            onPressed: () {
+                              Navigator.of(context).pop(); 
+                              Navigator.of(context).pop(); 
+                            },
+                            icon: const Icon(Icons.exit_to_app_rounded, color: Colors.white, size: 20),
+                            label: const FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text("EXIT", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                      Expanded(
+                        child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.grey[600],
-                              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                              backgroundColor: themeColor,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
                           onPressed: () {
-                            Navigator.of(context).pop();
-                            widget.onQuizComplete(passed: false, score: score);
-                            Navigator.of(context).pop();
+                            Navigator.of(context).pop(); // Close dialog
+                            if (failed) {
+                              setState(() {
+                                current = 0;
+                                score = 0;
+                                hearts = 3;
+                                selectedIndex = null;
+                                answered = false;
+                                shuffleQuestions();
+                              });
+                              // 🎵 Mag-play ulit kung naka-on ang music
+                              if (isMusicPlaying) {
+                                playBG();
+                              }
+                            } else {
+                              widget.onQuizComplete(passed: true, score: score);
+                              Navigator.of(context).pop();
+                            }
                           },
-                          icon: const Icon(Icons.exit_to_app_rounded, color: Colors.white),
-                          label: const Text("EXIT", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                          icon: Icon(failed ? Icons.refresh_rounded : Icons.play_arrow_rounded, color: Colors.white, size: 20),
+                          label: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(failed ? "RETRY" : "CONTINUE", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                          ),
                         ),
-
-                      // CONTINUE/RETRY Button (Always appears, but label changes)
-                      ElevatedButton.icon(
-                        style: ElevatedButton.styleFrom(
-                            backgroundColor: themeColor,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: failed ? 15 : 30, // Make button wider if it's the only one
-                                vertical: 12),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                          if (failed) {
-                            setState(() {
-                              current = 0;
-                              score = 0;
-                              hearts = 3;
-                              selectedIndex = null;
-                              answered = false;
-                              shuffleQuestions();
-                            });
-                            playBG();
-                          } else {
-                            widget.onQuizComplete(passed: true, score: score);
-                            Navigator.of(context).pop();
-                          }
-                        },
-                        icon: Icon(failed ? Icons.refresh_rounded : Icons.play_arrow_rounded, color: Colors.white),
-                        label: Text(failed ? "RETRY" : "CONTINUE", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                       ),
                     ],
                   )
@@ -380,15 +419,37 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
     );
   }
 
-  // --- UI Helpers (Mirrored from Sorting Game) ---
+  // --- UI Helpers ---
   Widget _buildTopBar() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      // ✅ Binawasan ang outer padding para makahinga ang elements sa maliit na screen
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildCircleButton(Icons.arrow_back_ios_new_rounded, () => Navigator.pop(context)),
-          _buildGlassStat("SCORE: $score", accentGold),
+          // Row para sa Back at Music Buttons
+          Row(
+            mainAxisSize: MainAxisSize.min, // ✅ Iwas overflow
+            children: [
+              _buildCircleButton(Icons.arrow_back_ios_new_rounded, () => Navigator.pop(context)),
+              const SizedBox(width: 6), // Binawasan ng onti ang spacing
+              _buildCircleButton(
+                isMusicPlaying ? Icons.music_note_rounded : Icons.music_off_rounded, 
+                toggleMusic,
+              ),
+            ],
+          ),
+          const SizedBox(width: 6),
+          
+          // ✅ FIX OVERFLOW: Binalot sa Flexible at FittedBox ang Score!
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: _buildGlassStat("SCORE: $score", accentGold),
+            ),
+          ),
+          
+          const SizedBox(width: 6),
           _buildHeartRow(),
         ],
       ),
@@ -419,19 +480,21 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
     return GestureDetector(
       onTap: tap,
       child: Container(
-        padding: const EdgeInsets.all(12),
+        // ✅ Binawasan ang padding at icon size para makatipid sa space
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
             color: Colors.black45, 
             shape: BoxShape.circle,
             border: Border.all(color: Colors.white30, width: 2)),
-        child: Icon(icon, color: Colors.white, size: 24),
+        child: Icon(icon, color: Colors.white, size: 20),
       ),
     );
   }
 
   Widget _buildGlassStat(String text, Color color) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+      // ✅ Binawasan ang horizontal padding
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.black45,
         borderRadius: BorderRadius.circular(25),
@@ -439,18 +502,20 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
       ),
       child: Text(text,
           style: const TextStyle(
-              color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: 1.5)),
+              color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: 1.5)),
     );
   }
 
   Widget _buildHeartRow() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      // ✅ Binawasan ang padding para makatipid sa space
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
           color: Colors.black45, 
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: Colors.white30, width: 2)),
       child: Row(
+        mainAxisSize: MainAxisSize.min, // ✅ Iwas overflow
         children: List.generate(
             3,
             (i) => Padding(
@@ -458,7 +523,7 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                   child: Icon(
                     i < hearts ? Icons.favorite_rounded : Icons.favorite_border_rounded,
                     color: dangerRed,
-                    size: 24,
+                    size: 20, // ✅ Pinaliit from 24 to 20
                   ),
                 )),
       ),
