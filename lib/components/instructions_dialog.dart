@@ -8,7 +8,7 @@ const Color _denrDarkGreen = Color(0xFF1B5E20);
 const Color _denrPrimaryGreen = Color(0xFF2E7D32);
 
 class InstructionsDialog extends StatelessWidget {
-  const InstructionsDialog({Key? key}) : super(key: key);
+  const InstructionsDialog({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -9,7 +9,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../game/quizq.dart';
 import 'lesson_model.dart';
 import '../game/sorting_game.dart';
-import 'package:aleriax/game/bird_spotting.dart';
+import '../game/2dgame/bird_spotting.dart';
 
 class LessonScreen extends StatefulWidget {
   final LessonData lessonData;

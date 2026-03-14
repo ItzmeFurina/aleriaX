@@ -62,14 +62,14 @@ const Map<int, List<Map<String, String>>> sortingDB = {
 // ==========================================
 const Map<int, Map<String, dynamic>> birdSpottingDB = {
   0: {
-    'asset': 'assets/image/x.png', // Malaking image sa dialog
+    'asset': 'assets/cockatoo.png', // Malaking image sa dialog
     'map_asset': 'assets/image/birdmasco1.png', // Small sprite sa mapa
     'accepted_answers': ['cockatoo', 'philippine cockatoo', 'katala'],
     'name': 'Philippine Cockatoo',
     'trivia': 'Nai-spot mo ang Philippine Cockatoo!\n\n💡 Fun Fact: Ang Katala ay critically endangered at madalas makita sa Palawan at ilang bahagi ng Mt. Palay-Palay.',
   },
   1: {
-    'asset': 'assets/image/eagle.png', // Malaking image sa dialog
+    'asset': 'assets/birds/eagle.png', // Malaking image sa dialog
     'map_asset': 'assets/image/birdmasco1.png', // Small sprite sa mapa
     'accepted_answers': ['eagle', 'philippine eagle'],
     'name': 'Philippine Eagle',

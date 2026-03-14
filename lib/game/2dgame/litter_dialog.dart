@@ -18,7 +18,7 @@ class LitterDialog extends StatelessWidget {
   /// Callback when the player answers incorrectly
   final VoidCallback onWrong;
 
-  const LitterDialog({
+  const LitterDialog({super.key, 
     required this.question,
     required this.choices,
     required this.correctAnswerIndex,

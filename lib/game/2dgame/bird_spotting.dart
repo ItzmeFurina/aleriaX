@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 
 import 'game_models.dart';
-import 'gamedata.dart';
+import '../gamedata.dart';
 import 'result_dialog.dart';
 import 'game_joystick.dart';
 import 'bird_dialog.dart';
@@ -35,6 +35,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
   int playerHealth = 3;
   int litterCleaned = 0;
   int birdsSpotted = 0;
+  int score = 0;
   bool isMissionOpen = false;
   WorldObject? nearbyObject; 
 
@@ -52,10 +53,16 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
     _generateMtPalayPalay();
     SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
     
+    // 🔥 NEW: Trigger the start pop-up dialog after the screen renders
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _showStartDialog();
+    });
+
     movementTimer = Timer.periodic(const Duration(milliseconds: 16), (timer) {
       if (playerHealth > 0 && !isMissionOpen) { 
-        if (joystickOffset != Offset.zero) _updateMovement();
-        else if (spriteColumn != 0) setState(() => spriteColumn = 0); 
+        if (joystickOffset != Offset.zero) {
+          _updateMovement();
+        } else if (spriteColumn != 0) setState(() => spriteColumn = 0); 
         _checkProximity();
       }
     });
@@ -100,87 +107,62 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
     for (int p = 0; p < 15; p++) {
       double pw = 500 + random.nextInt(500).toDouble();
       double ph = 500 + random.nextInt(500).toDouble();
-      double px = (random.nextDouble() * (walkableBoundary * 2 - pw)) -
-          walkableBoundary;
-      double py = (random.nextDouble() * (walkableBoundary * 2 - ph)) -
-          walkableBoundary;
-      dirtPockets.add(FloorPatch(
-        position: math.Point(px, py),
-        width: pw,
-        height: ph,
-      ));
+      double px = (random.nextDouble() * (walkableBoundary * 2 - pw)) - walkableBoundary;
+      double py = (random.nextDouble() * (walkableBoundary * 2 - ph)) - walkableBoundary;
+      dirtPockets.add(FloorPatch(position: math.Point(px, py), width: pw, height: ph));
     }
 
     // Generate static objects (trees, bushes, stones)
     for (int i = 0; i < 250; i++) {
-      double rx =
-          (random.nextDouble() * walkableBoundary * 2) - walkableBoundary;
-      double ry =
-          (random.nextDouble() * walkableBoundary * 2) - walkableBoundary;
+      double rx = (random.nextDouble() * walkableBoundary * 2) - walkableBoundary;
+      double ry = (random.nextDouble() * walkableBoundary * 2) - walkableBoundary;
       math.Point<double> pos = math.Point(rx, ry);
       double picker = random.nextDouble();
 
       if (picker < 0.60) {
         depthSortedObjects.add(WorldObject(
-          position: pos,
-          asset: 'assets/Tiles/trees.png',
-          size: 180 + random.nextInt(60).toDouble(),
-          type: ObjType.tree,
-          spriteType: random.nextInt(2),
+          position: pos, asset: 'assets/Tiles/trees.png', size: 180 + random.nextInt(60).toDouble(),
+          type: ObjType.tree, spriteType: random.nextInt(2),
         ));
       } else if (picker < 0.85) {
         depthSortedObjects.add(WorldObject(
-          position: pos,
-          asset: 'assets/Tiles/bushes.png',
-          size: 90 + random.nextInt(30).toDouble(),
+          position: pos, asset: 'assets/Tiles/bushes.png', size: 90 + random.nextInt(30).toDouble(),
           type: ObjType.bush,
         ));
       } else {
         depthSortedObjects.add(WorldObject(
-          position: pos,
-          asset: 'assets/Tiles/stones.png',
-          size: 50 + random.nextInt(20).toDouble(),
+          position: pos, asset: 'assets/Tiles/stones.png', size: 50 + random.nextInt(20).toDouble(),
           type: ObjType.stone,
         ));
       }
     }
 
-    // Generate litter objects - dynamically based on litterTriviaDB length
+    // Generate litter objects
     final totalLitter = getTotalLitterTrivia();
     final numLitterToSpawn = math.min(totalLitter, 10);
 
     for (int i = 0; i < numLitterToSpawn; i++) {
-      double rx = (random.nextDouble() * walkableBoundary * 1.5) -
-          walkableBoundary * 0.75;
-      double ry = (random.nextDouble() * walkableBoundary * 1.5) -
-          walkableBoundary * 0.75;
+      double rx = (random.nextDouble() * walkableBoundary * 1.5) - walkableBoundary * 0.75;
+      double ry = (random.nextDouble() * walkableBoundary * 1.5) - walkableBoundary * 0.75;
       depthSortedObjects.add(WorldObject(
-        position: math.Point(rx, ry),
-        asset: 'litter',
-        size: 40,
-        type: ObjType.litter,
-        dbIndex: i % totalLitter, // Cycle through available litter questions
+        position: math.Point(rx, ry), asset: 'litter', size: 40,
+        type: ObjType.litter, dbIndex: i % totalLitter,
       ));
     }
 
-    // Generate bird objects - dynamically based on birdSpottingDB length
+    // Generate bird objects
     final totalBirds = getTotalBirds();
     final numBirdsToSpawn = math.min(totalBirds, 5);
 
     for (int i = 0; i < numBirdsToSpawn; i++) {
-      double rx = (random.nextDouble() * walkableBoundary * 1.8) -
-          walkableBoundary * 0.9;
-      double ry = (random.nextDouble() * walkableBoundary * 1.8) -
-          walkableBoundary * 0.9;
+      double rx = (random.nextDouble() * walkableBoundary * 1.8) - walkableBoundary * 0.9;
+      double ry = (random.nextDouble() * walkableBoundary * 1.8) - walkableBoundary * 0.9;
 
       final birdData = getBirdData(i);
       if (birdData != null) {
         depthSortedObjects.add(WorldObject(
-          position: math.Point(rx, ry),
-          asset: birdData['map_asset'] as String,
-          size: 60,
-          type: ObjType.bird,
-          dbIndex: i,
+          position: math.Point(rx, ry), asset: birdData['map_asset'] as String, size: 60,
+          type: ObjType.bird, dbIndex: i,
         ));
       }
     }
@@ -190,7 +172,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
 
   void _updateMovement() {
     setState(() {
-      double baseSpeed = 8.0; 
+      double baseSpeed = 4.0; 
       double analogMultiplier = joystickOffset.distance.clamp(0.0, 1.0); 
       
       Offset dir = joystickOffset;
@@ -199,8 +181,9 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
       playerX -= dir.dx * baseSpeed * analogMultiplier;
       playerY -= dir.dy * baseSpeed * analogMultiplier;
 
-      if (joystickOffset.dy > 0.4) spriteRow = 0; 
-      else if (joystickOffset.dy < -0.4) spriteRow = 1; 
+      if (joystickOffset.dy > 0.4) {
+        spriteRow = 0;
+      } else if (joystickOffset.dy < -0.4) spriteRow = 1; 
       else if (joystickOffset.dx < -0.3) spriteRow = 2; 
       else if (joystickOffset.dx > 0.3) spriteRow = 3; 
 
@@ -256,32 +239,34 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
   void _showGameOver() async {
     await bgPlayer.stop();
     if (!mounted) return;
-    showGeneralDialog(
-      context: context,
-      barrierDismissible: false,
-      pageBuilder: (context, anim1, anim2) => ResultDialog(
-        failed: true,
-        score: (litterCleaned * 5) + (birdsSpotted * 10),
-        onRetry: () {
-          Navigator.pop(context);
-          setState(() {
-            playerHealth = 3;
-            litterCleaned = 0;
-            birdsSpotted = 0;
-            depthSortedObjects.clear();
-            dirtPockets.clear();
-            _generateMtPalayPalay();
-          });
-          if (isMusicPlaying) _initAudio();
-        },
-        onExit: () {
-          Navigator.pop(context);
-          Navigator.pop(context);
-        },
-      ),
-    );
+      showGeneralDialog(
+        context: context,
+        barrierDismissible: false,
+        pageBuilder: (context, anim1, anim2) => ResultDialog(
+          failed: true,
+          score: score,
+          onRetry: () {
+            Navigator.pop(context);
+            setState(() {
+              playerHealth = 3;
+              litterCleaned = 0;
+              birdsSpotted = 0;
+              score = 0;
+              depthSortedObjects.clear();
+              dirtPockets.clear();
+              _generateMtPalayPalay();
+            });
+            if (isMusicPlaying) _initAudio();
+          },
+          onExit: () {
+            Navigator.pop(context);
+            Navigator.pop(context);
+          },
+        ),
+      );
   }
 
+  // 🔥 UPDATED: Dynamic Scoring for Winning
   void _checkWin() async {
     final totalLitterRequired = getTotalLitterTrivia();
     final totalBirdsRequired = getTotalBirds();
@@ -293,18 +278,69 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
         barrierDismissible: false,
         pageBuilder: (context, anim1, anim2) => ResultDialog(
           failed: false,
-          score: 100,
+          score: score,
           onRetry: () {
             Navigator.pop(context);
-            widget.onComplete(passed: true, score: 100);
+            widget.onComplete(passed: true, score: score);
           },
           onExit: () {
             Navigator.pop(context);
-            widget.onComplete(passed: true, score: 100);
+            widget.onComplete(passed: true, score: score);
           },
         ),
       );
     }
+  }
+
+  // 🔥 NEW: Start-Up Tutorial/Mission Dialog Method
+  void _showStartDialog() {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+      pageBuilder: (context, anim1, anim2) {
+        return Center(
+          child: Material(
+            color: Colors.transparent,
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 40),
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF3E0),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: const Color(0xFF4E342E), width: 4),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text("📋 RANGER MISSION", 
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF4E342E))),
+                  Divider(color: Colors.brown.shade300, thickness: 2),
+                  const SizedBox(height: 10),
+                  const Text(
+                    "Welcome to Mt. Palay-Palay!\n\n"
+                    "• Identify all the local birds 📸\n"
+                    "• Answer litter trivia questions 🗑️\n"
+                    "• Watch your health! Wrong answers will cost you a ❤️.",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
+                  ),
+                  const SizedBox(height: 20),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF388E3C),
+                      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                    ),
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text("START MISSION", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                  )
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 
   void _openBirdIdentification(WorldObject bird) {
@@ -335,6 +371,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
           setState(() {
             bird.isActive = false;
             birdsSpotted++;
+            score += 10;
             nearbyObject = null;
           });
           _checkWin();
@@ -373,6 +410,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
           setState(() {
             litter.isActive = false;
             litterCleaned++;
+            score += 5;
             nearbyObject = null;
           });
           _checkWin();
@@ -411,12 +449,14 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
         child: _buildWorldObjectWidget(obj),
       );
 
-      if (obj.position.y < playerWorldY) behindObjects.add(w); 
-      else inFrontObjects.add(w); 
+      if (obj.position.y < playerWorldY) {
+        behindObjects.add(w);
+      } else {
+        inFrontObjects.add(w);
+      } 
     }
 
     return Scaffold(
-      // 🔥 FIX PARA HINDI PUMUTOK ANG SCREEN KAPAG LUMABAS ANG KEYBOARD
       resizeToAvoidBottomInset: false, 
       backgroundColor: const Color(0xFF001F3F), 
       body: Stack(
@@ -526,6 +566,12 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
                 ),
               )),
             ),
+          ),
+          const SizedBox(width: 15),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(color: Colors.black45, borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.white30, width: 2)),
+            child: Text("SCORE: $score", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
