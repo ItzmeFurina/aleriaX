@@ -172,7 +172,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
 
   void _updateMovement() {
     setState(() {
-      double baseSpeed = 4.0; 
+      double baseSpeed = 5.0; 
       double analogMultiplier = joystickOffset.distance.clamp(0.0, 1.0); 
       
       Offset dir = joystickOffset;
