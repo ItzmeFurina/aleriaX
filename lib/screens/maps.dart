@@ -49,6 +49,7 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
 
   final List<L.LatLng> _gpsTrack = [];
   BiodiversitySpot? _trackedSpot;
+  bool _isAcquiringGps = false;
 
   final List<BiodiversitySpot> spots = const [
     BiodiversitySpot(
@@ -400,6 +401,26 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
           if (_trackedSpot != null && _currentPosition != null)
             _buildTrackingInfoOverlay(),
           _buildGpsStatusPanel(),
+          if (_isAcquiringGps)
+            Positioned.fill(
+              child: Container(
+                color: Colors.black.withOpacity(0.5),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const CircularProgressIndicator(color: Colors.white),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'Acquiring satellite signal, please stay under open sky...',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -487,14 +508,16 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
                 );
               } else if (_gpsStatus.contains("Ready") && _currentPosition == null) {
                 // Fallback: Get position immediately if stream hasn't started yet
+                setState(() => _isAcquiringGps = true);
                 try {
                   Position pos = await Geolocator.getCurrentPosition(
                     desiredAccuracy: LocationAccuracy.high,
-                    timeLimit: const Duration(seconds: 5),
+                    timeLimit: const Duration(seconds: 60),
                   );
                   setState(() {
                     _currentPosition = pos;
                     _gpsTrack.add(L.LatLng(pos.latitude, pos.longitude));
+                    _isAcquiringGps = false;
                   });
                   await _saveGpsPointToHive(pos.latitude, pos.longitude);
                   
@@ -504,6 +527,7 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
                   );
                 } catch (e) {
                   print('❌ Fallback position error: $e');
+                  setState(() => _isAcquiringGps = false);
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text('Failed to get location: $e')),
