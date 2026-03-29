@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:just_audio/just_audio.dart';
 import 'gamedata.dart';
 
@@ -58,7 +59,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     var rawItems = sortingDB[widget.moduleId];
     items = (rawItems != null && rawItems.isNotEmpty)
         ? List<Map<String, String>>.from(rawItems)
-        : [{"name": "No Data Found", "type": "Safe"}];
+        : [{"name": tr('no_data_found'), "type": "Safe"}];
     items.shuffle(Random());
   }
 
@@ -104,7 +105,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     setState(() {
       if (isCorrect) {
         score += 10;
-        _triggerSnackBar("✨ PERFECT!", Colors.green);
+        _triggerSnackBar(tr('sorting_perfect'), Colors.green);
 
         if (category == "Endangered") {
           _showHappyEndangered = true;
@@ -117,7 +118,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
         }
       } else {
         hearts--;
-        _triggerSnackBar("❌ OOPS! Try again!", dangerRed);
+        _triggerSnackBar(tr('sorting_try_again'), dangerRed);
       }
 
       if (hearts <= 0) {
@@ -236,11 +237,11 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Expanded(
-                              child: _buildZoneWithImage("Endangered", "ENDANGERED", "assets/image/birdmasco1.png", _showHappyEndangered, dangerRed, h),
+                              child: _buildZoneWithImage("Endangered", tr('sort_category_endangered'), "assets/image/birdmasco1.png", _showHappyEndangered, dangerRed, h),
                             ),
                             const SizedBox(width: 15), 
                             Expanded(
-                              child: _buildZoneWithImage("Safe", "LEAST CONCERN\n(Safe)", "assets/image/birdmasco2.png", _showHappySafe, safeGreen, h),
+                              child: _buildZoneWithImage("Safe", tr('sort_category_safe'), "assets/image/birdmasco2.png", _showHappySafe, safeGreen, h),
                             ),
                           ],
                         ),
@@ -349,7 +350,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) => Container(
                     width: 80, height: 80, color: Colors.grey,
-                    child: const Center(child: Text("IMG")),
+                    child: Center(child: Text(tr('image_error'))),
                   ),
                 ),
               ),
@@ -423,7 +424,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
               ),
             ],
           ),
-          _buildGlassStat("SCORE: $score", accentGold),
+          _buildGlassStat(tr('score_label', namedArgs: {'score': score.toString()}), accentGold),
           _buildHeartRow(),
         ],
       ),
@@ -508,7 +509,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
           borderRadius: BorderRadius.circular(15),
           boxShadow: [BoxShadow(color: Colors.black26, offset: const Offset(0, 3), blurRadius: 5)]),
       child: Text(
-        "SPECIES ${current + 1} OF ${items.length}",
+        tr('sorting_species_counter', namedArgs: {'current': '${current + 1}', 'total': '${items.length}'}),
         style: const TextStyle(
             color: Color(0xFF4E342E), fontWeight: FontWeight.w900, fontSize: 12, letterSpacing: 1.2),
       ),
@@ -552,11 +553,11 @@ class _ResultDialog extends StatelessWidget {
                     size: 80, color: color),
               ),
               const SizedBox(height: 20),
-              Text(failed ? "LEVEL FAILED" : "LEVEL CLEARED!",
+              Text(failed ? tr('sorting_level_failed') : tr('sorting_level_cleared'),
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: color, letterSpacing: 1.2)),
               const SizedBox(height: 15),
-              const Text("TOTAL SCORE", style: TextStyle(letterSpacing: 2.0, color: Color(0xFF4E342E), fontWeight: FontWeight.bold)),
+              Text(tr('total_score'), style: const TextStyle(letterSpacing: 2.0, color: Color(0xFF4E342E), fontWeight: FontWeight.bold)),
               Text("$score",
                   style: const TextStyle(fontSize: 60, fontWeight: FontWeight.w900, color: Color(0xFF4E342E))),
               const SizedBox(height: 30),
@@ -565,14 +566,14 @@ class _ResultDialog extends StatelessWidget {
                 children: [
                   if (failed) ...[
                     Expanded(
-                      child: _buildDialogBtn(Icons.exit_to_app_rounded, "EXIT", Colors.grey[600]!, onExit),
+                      child: _buildDialogBtn(Icons.exit_to_app_rounded, tr('exit'), Colors.grey[600]!, onExit),
                     ),
                     const SizedBox(width: 10),
                   ],
                   Expanded(
                     child: _buildDialogBtn(
                         failed ? Icons.refresh_rounded : Icons.play_arrow_rounded, 
-                        failed ? "RETRY" : "CONTINUE", 
+                        failed ? tr('retry') : tr('continue'), 
                         color, 
                         onRetry
                     ),

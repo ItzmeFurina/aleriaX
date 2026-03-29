@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'screens/splashscreen.dart';
 import 'screens/welcome_screen.dart';
@@ -13,6 +15,7 @@ import 'screens/maps.dart'; // Siguraduhin na tama ang path ng maps screen mo
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
 
   // 1. Initialize Firebase
   await Firebase.initializeApp(
@@ -25,7 +28,7 @@ void main() async {
   // 3. Offline Map Bundling Logic
   await setupOfflineMap();
 
-  // 3. UI Settings
+  // 4. UI Settings
   SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.manual,
     overlays: [],
@@ -36,7 +39,19 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  runApp(const AvianApp());
+  final prefs = await SharedPreferences.getInstance();
+  final savedLocale = prefs.getString('selected_locale') ?? 'en';
+
+  runApp(
+    EasyLocalization(
+      supportedLocales: const [Locale('en'), Locale('tl')],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      startLocale: Locale(savedLocale),
+      saveLocale: true,
+      child: const AvianApp(),
+    ),
+  );
 }
 
 Future<void> setupOfflineMap() async {
@@ -65,6 +80,9 @@ class AvianApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      locale: context.locale,
+      supportedLocales: context.supportedLocales,
+      localizationsDelegates: context.localizationDelegates,
       initialRoute: '/splash',
       routes: {
         '/splash': (_) => const SplashScreen(),

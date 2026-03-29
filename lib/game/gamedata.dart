@@ -7,27 +7,227 @@ Map<int, Map<String, List<Map<String, dynamic>>>> quizDB = {
   1: {
     "Easy": [
       {
-        "question": "What is biodiversity?",
-        "choices": ["Variety of life", "Water pollution", "Only plants", "Only animals"],
+        "question": "quiz_1_easy_q1_question",
+        "choices": [
+          "quiz_1_easy_q1_choice_1",
+          "quiz_1_easy_q1_choice_2",
+          "quiz_1_easy_q1_choice_3",
+          "quiz_1_easy_q1_choice_4"
+        ],
         "answer": 0
       },
       {
-        "question": "Which helps protect species?",
-        "choices": ["Deforestation", "Habitat conservation", "Pollution", "Hunting"],
+        "question": "quiz_1_easy_q2_question",
+        "choices": [
+          "quiz_1_easy_q2_choice_1",
+          "quiz_1_easy_q2_choice_2",
+          "quiz_1_easy_q2_choice_3",
+          "quiz_1_easy_q2_choice_4"
+        ],
         "answer": 1
       },
+      {
+        "question": "quiz_1_easy_q3_question",
+        "choices": [
+          "quiz_1_easy_q3_choice_1",
+          "quiz_1_easy_q3_choice_2",
+          "quiz_1_easy_q3_choice_3",
+          "quiz_1_easy_q3_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q4_question",
+        "choices": [
+          "quiz_1_easy_q4_choice_1",
+          "quiz_1_easy_q4_choice_2",
+          "quiz_1_easy_q4_choice_3",
+          "quiz_1_easy_q4_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q5_question",
+        "choices": [
+          "quiz_1_easy_q5_choice_1",
+          "quiz_1_easy_q5_choice_2",
+          "quiz_1_easy_q5_choice_3",
+          "quiz_1_easy_q5_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q6_question",
+        "choices": [
+          "quiz_1_easy_q6_choice_1",
+          "quiz_1_easy_q6_choice_2",
+          "quiz_1_easy_q6_choice_3",
+          "quiz_1_easy_q6_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q7_question",
+        "choices": [
+          "quiz_1_easy_q7_choice_1",
+          "quiz_1_easy_q7_choice_2",
+          "quiz_1_easy_q7_choice_3",
+          "quiz_1_easy_q7_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q8_question",
+        "choices": [
+          "quiz_1_easy_q8_choice_1",
+          "quiz_1_easy_q8_choice_2",
+          "quiz_1_easy_q8_choice_3",
+          "quiz_1_easy_q8_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q9_question",
+        "choices": [
+          "quiz_1_easy_q9_choice_1",
+          "quiz_1_easy_q9_choice_2",
+          "quiz_1_easy_q9_choice_3",
+          "quiz_1_easy_q9_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q10_question",
+        "choices": [
+          "quiz_1_easy_q10_choice_1",
+          "quiz_1_easy_q10_choice_2",
+          "quiz_1_easy_q10_choice_3",
+          "quiz_1_easy_q10_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q11_question",
+        "choices": [
+          "quiz_1_easy_q11_choice_1",
+          "quiz_1_easy_q11_choice_2",
+          "quiz_1_easy_q11_choice_3",
+          "quiz_1_easy_q11_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q12_question",
+        "choices": [
+          "quiz_1_easy_q12_choice_1",
+          "quiz_1_easy_q12_choice_2",
+          "quiz_1_easy_q12_choice_3",
+          "quiz_1_easy_q12_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q13_question",
+        "choices": [
+          "quiz_1_easy_q13_choice_1",
+          "quiz_1_easy_q13_choice_2",
+          "quiz_1_easy_q13_choice_3",
+          "quiz_1_easy_q13_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q14_question",
+        "choices": [
+          "quiz_1_easy_q14_choice_1",
+          "quiz_1_easy_q14_choice_2",
+          "quiz_1_easy_q14_choice_3",
+          "quiz_1_easy_q14_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q15_question",
+        "choices": [
+          "quiz_1_easy_q15_choice_1",
+          "quiz_1_easy_q15_choice_2",
+          "quiz_1_easy_q15_choice_3",
+          "quiz_1_easy_q15_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q16_question",
+        "choices": [
+          "quiz_1_easy_q16_choice_1",
+          "quiz_1_easy_q16_choice_2",
+          "quiz_1_easy_q16_choice_3",
+          "quiz_1_easy_q16_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q17_question",
+        "choices": [
+          "quiz_1_easy_q17_choice_1",
+          "quiz_1_easy_q17_choice_2",
+          "quiz_1_easy_q17_choice_3",
+          "quiz_1_easy_q17_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q18_question",
+        "choices": [
+          "quiz_1_easy_q18_choice_1",
+          "quiz_1_easy_q18_choice_2",
+          "quiz_1_easy_q18_choice_3",
+          "quiz_1_easy_q18_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q19_question",
+        "choices": [
+          "quiz_1_easy_q19_choice_1",
+          "quiz_1_easy_q19_choice_2",
+          "quiz_1_easy_q19_choice_3",
+          "quiz_1_easy_q19_choice_4"
+        ],
+        "answer": 0
+      },
+      {
+        "question": "quiz_1_easy_q20_question",
+        "choices": [
+          "quiz_1_easy_q20_choice_1",
+          "quiz_1_easy_q20_choice_2",
+          "quiz_1_easy_q20_choice_3",
+          "quiz_1_easy_q20_choice_4"
+        ],
+        "answer": 0
+      }
     ],
     "Medium": [
       {
-        "question": "Why are rainforests biodiverse?",
-        "choices": ["Many species live there", "Only rocks", "Few plants", "Frozen climate"],
+        "question": "quiz_1_medium_q1_question",
+        "choices": [
+          "quiz_1_medium_q1_choice_1",
+          "quiz_1_medium_q1_choice_2",
+          "quiz_1_medium_q1_choice_3",
+          "quiz_1_medium_q1_choice_4"
+        ],
         "answer": 0
       }
     ],
     "Hard": [
       {
-        "question": "Genetic biodiversity is…",
-        "choices": ["Gene variation in species", "Species color", "Plant height", "Water levels"],
+        "question": "quiz_1_hard_q1_question",
+        "choices": [
+          "quiz_1_hard_q1_choice_1",
+          "quiz_1_hard_q1_choice_2",
+          "quiz_1_hard_q1_choice_3",
+          "quiz_1_hard_q1_choice_4"
+        ],
         "answer": 0
       }
     ]
@@ -35,8 +235,13 @@ Map<int, Map<String, List<Map<String, dynamic>>>> quizDB = {
   2: {
     "Easy": [
       {
-        "question": "Which bird is known for its colorful feathers?",
-        "choices": ["Parrot", "Crow", "Owl", "Pigeon"],
+        "question": "quiz_2_easy_q1_question",
+        "choices": [
+          "quiz_2_easy_q1_choice_1",
+          "quiz_2_easy_q1_choice_2",
+          "quiz_2_easy_q1_choice_3",
+          "quiz_2_easy_q1_choice_4"
+        ],
         "answer": 0
       }
     ]
@@ -66,14 +271,14 @@ const Map<int, Map<String, dynamic>> birdSpottingDB = {
     'map_asset': 'assets/image/birdmasco1.png', // Small sprite sa mapa
     'accepted_answers': ['cockatoo', 'philippine cockatoo', 'katala'],
     'name': 'Philippine Cockatoo',
-    'trivia': 'Nai-spot mo ang Philippine Cockatoo!\n\n💡 Fun Fact: Ang Katala ay critically endangered at madalas makita sa Palawan at ilang bahagi ng Mt. Palay-Palay.',
+    'trivia': 'bird_0_trivia',
   },
   1: {
     'asset': 'assets/birds/eagle.png', // Malaking image sa dialog
     'map_asset': 'assets/image/birdmasco1.png', // Small sprite sa mapa
     'accepted_answers': ['eagle', 'philippine eagle'],
     'name': 'Philippine Eagle',
-    'trivia': 'Great job! 🦅\n\n💡 Fun Fact: Ang Philippine Eagle ay isa sa pinakaendangered na ibon sa mundo at simbolo ng pag-aalaga sa kalikasan.',
+    'trivia': 'bird_1_trivia',
   },
   // Magdagdag ka pa dito at awtomatiko itong idadagdag sa laro!
 };
@@ -83,28 +288,28 @@ const Map<int, Map<String, dynamic>> birdSpottingDB = {
 // ==========================================
 const Map<int, Map<String, dynamic>> litterTriviaDB = {
   0: {
-    'question': 'Gaano katagal bago matunaw ang isang plastic bottle sa kalikasan?',
-    'choices': ['1 Taon', '400+ Taon'],
+    'question': 'litter_q0_question',
+    'choices': ['litter_q0_choice_0', 'litter_q0_choice_1'],
     'correct_answer': 1,
   },
   1: {
-    'question': 'Ilan ang taon na tumatagal bago mabigyan ng form ang isang aluminum can?',
-    'choices': ['50 Taon', '200+ Taon'],
+    'question': 'litter_q1_question',
+    'choices': ['litter_q1_choice_0', 'litter_q1_choice_1'],
     'correct_answer': 1,
   },
   2: {
-    'question': 'Paano ko maiiwanan ang aking plastic bag para sa kalikasan?',
-    'choices': ['Ibukas sa dagat', 'Iwanan sa basurahan'],
+    'question': 'litter_q2_question',
+    'choices': ['litter_q2_choice_0', 'litter_q2_choice_1'],
     'correct_answer': 1,
   },
   3: {
-    'question': 'Gaano katagal bago nabubulot ang papel?',
-    'choices': ['3-6 na buwan', '10 taon'],
+    'question': 'litter_q3_question',
+    'choices': ['litter_q3_choice_0', 'litter_q3_choice_1'],
     'correct_answer': 0,
   },
   4: {
-    'question': 'Ilang percent ng ocean pollution ay nanggagaling sa plastic?',
-    'choices': ['5-10%', '80%'],
+    'question': 'litter_q4_question',
+    'choices': ['litter_q4_choice_0', 'litter_q4_choice_1'],
     'correct_answer': 1,
   },
 };

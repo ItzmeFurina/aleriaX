@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_flutter/lucide_flutter.dart';
 import 'package:animate_do/animate_do.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:video_player/video_player.dart';
 import 'package:chewie/chewie.dart';
 
@@ -18,6 +19,8 @@ class VideosScreen extends StatelessWidget {
     final List<Map<String, dynamic>> videos = [
       {
         "id": 1,
+        "titleKey": "video_1_title",
+        "descKey": "video_1_desc",
         "title": "Bird Watching Basics",
         "thumbnail": "assets/image/birdwatch.jpg",
         "desc": "Master the art of spotting avian species with professional gear.",
@@ -26,6 +29,8 @@ class VideosScreen extends StatelessWidget {
       },
       {
         "id": 2,
+        "titleKey": "video_2_title",
+        "descKey": "video_2_desc",
         "title": "Endemic Birds of Cavite",
         "thumbnail": "assets/image/endemicBird.jpg",
         "desc": "An exclusive look at the unique birds found in the heart of Cavite.",
@@ -34,6 +39,8 @@ class VideosScreen extends StatelessWidget {
       },
       {
         "id": 3,
+        "titleKey": "video_3_title",
+        "descKey": "video_3_desc",
         "title": "Conservation Techniques",
         "thumbnail": "assets/image/ConservationTechnique.jpg",
         "desc": "How we protect the biodiversity of Mt. Palay-Palay.",
@@ -61,9 +68,9 @@ class VideosScreen extends StatelessWidget {
                     children: [
                       const Icon(LucideIcons.leaf, color: denrPrimaryGreen, size: 26),
                       const SizedBox(width: 10),
-                      const Text(
-                        "Video Library",
-                        style: TextStyle(
+                      Text(
+                        tr('video_library'),
+                        style: const TextStyle(
                           color: denrDarkGreen,
                           fontWeight: FontWeight.w900,
                           fontSize: 22,
@@ -101,9 +108,9 @@ class VideosScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Text(
-                        "LEARNING VIDEOS",
-                        style: TextStyle(
+                      Text(
+                        tr('learning_videos'),
+                        style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 1.5,
@@ -160,9 +167,9 @@ class VideosScreen extends StatelessWidget {
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text(
-                  "EDUCATIONAL HUB",
-                  style: TextStyle(
+                child: Text(
+                  tr('educational_hub'),
+                  style: const TextStyle(
                       color: Colors.white,
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
@@ -170,9 +177,9 @@ class VideosScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 15),
-              const Text(
-                "Watch & Protect\nBiodiversity",
-                style: TextStyle(
+              Text(
+                tr('watch_protect_biodiversity'),
+                style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w900,
                   color: Colors.white,
@@ -180,9 +187,9 @@ class VideosScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              const Text(
-                "Essential guides for forest conservationists.",
-                style: TextStyle(fontSize: 12, color: Colors.white70),
+              Text(
+                tr('essential_guides'),
+                style: const TextStyle(fontSize: 12, color: Colors.white70),
               ),
             ],
           ),
@@ -284,7 +291,7 @@ class VideosScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    video["title"],
+                    video["titleKey"] != null ? tr(video["titleKey"] as String) : video["title"],
                     style: const TextStyle(
                       fontSize: 18, 
                       fontWeight: FontWeight.w800, 
@@ -293,7 +300,7 @@ class VideosScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    video["desc"],
+                    video["descKey"] != null ? tr(video["descKey"] as String) : video["desc"],
                     style: TextStyle(
                       fontSize: 12, 
                       color: Colors.blueGrey.shade600, 
@@ -303,19 +310,19 @@ class VideosScreen extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 15),
-                  const Row(
+                  Row(
                     children: [
                       Text(
-                        "WATCH NOW",
-                        style: TextStyle(
+                        tr('watch_now'),
+                        style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w900,
                           color: denrAccentGreen,
                           letterSpacing: 1,
                         ),
                       ),
-                      SizedBox(width: 5),
-                      Icon(LucideIcons.arrowRight, size: 14, color: denrAccentGreen),
+                      const SizedBox(width: 5),
+                      const Icon(LucideIcons.arrowRight, size: 14, color: denrAccentGreen),
                     ],
                   )
                 ],

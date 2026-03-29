@@ -2,6 +2,8 @@
 const List<Map<String, dynamic>> kModules = [
   {
     "id": 1,
+    "titleKey": "module_1_title",
+    "descriptionKey": "module_1_description",
     "title": "Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape",
     "description": "Learn about this important area in Cavite and Batangas.",
     "time": "25 min",
@@ -10,6 +12,8 @@ const List<Map<String, dynamic>> kModules = [
   },
   {
     "id": 2,
+    "titleKey": "module_2_title",
+    "descriptionKey": "module_2_description",
     "title": "Introduction to Avian Biodiversity",
     "description": "Learn about the importance of birds in ecosystems.",
     "time": "15 min",
@@ -18,6 +22,8 @@ const List<Map<String, dynamic>> kModules = [
   },
   {
     "id": 3,
+    "titleKey": "module_3_title",
+    "descriptionKey": "module_3_description",
     "title": "Bird Identification Basics",
     "description": "Master the fundamentals of identifying species.",
     "time": "20 min",

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 /// Dialog for litter trivia challenge
 /// Shows a question about environmental facts with multiple choice answers
@@ -38,16 +39,16 @@ class LitterDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      title: const Text(
-        "♻️ Clean-Up Quiz",
+      title: Text(
+        tr('clean_up_quiz_title'),
         textAlign: TextAlign.center,
-        style: TextStyle(
+        style: const TextStyle(
           fontWeight: FontWeight.bold,
           color: Colors.brown,
         ),
       ),
       content: Text(
-        question,
+        tr(question),
         style: const TextStyle(fontSize: 16),
         textAlign: TextAlign.center,
       ),
@@ -65,7 +66,7 @@ class LitterDialog extends StatelessWidget {
                       : Colors.redAccent,
             ),
             child: Text(
-              choices[i],
+              tr(choices[i]),
               style: const TextStyle(color: Colors.white),
             ),
           ),

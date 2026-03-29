@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:just_audio/just_audio.dart';
 import 'gamedata.dart';
 
@@ -46,6 +47,8 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
   final Color dangerRed = const Color(0xFFD32F2F);
   final Color safeGreen = const Color(0xFF388E3C);
 
+  static const int questionLimit = 10;
+
   @override
   void initState() {
     super.initState();
@@ -54,14 +57,16 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
   }
 
   void loadQuestions() {
-    questions = List<Map<String, dynamic>>.from(
+    final allQuestions = List<Map<String, dynamic>>.from(
       quizDB[widget.moduleId]![widget.difficulty]!,
     );
+
+    allQuestions.shuffle(Random());
+    questions = allQuestions.take(questionLimit).toList();
     shuffleQuestions();
   }
 
   void shuffleQuestions() {
-    questions.shuffle(Random());
     for (var q in questions) {
       List choices = q["choices"];
       String correct = choices[q["answer"]];
@@ -166,7 +171,7 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                             border: Border.all(color: accentGold, width: 3),
                           ),
                           child: Text(
-                            q["question"],
+                            tr(q["question"] as String),
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 22,
@@ -246,7 +251,7 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                                     const SizedBox(width: 15),
                                     Expanded(
                                       child: Text(
-                                        q["choices"][index],
+                                        tr(q["choices"][index] as String),
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
@@ -343,11 +348,11 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                         size: 80, color: themeColor),
                   ),
                   const SizedBox(height: 20),
-                  Text(failed ? "QUIZ FAILED" : "QUIZ CLEARED!",
+                  Text(failed ? tr('quiz_failed') : tr('quiz_cleared'),
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: themeColor, letterSpacing: 1.2)),
                   const SizedBox(height: 15),
-                  const Text("TOTAL SCORE", style: TextStyle(letterSpacing: 2.0, color: Color(0xFF4E342E), fontWeight: FontWeight.bold)),
+                  Text(tr('total_score'), style: const TextStyle(letterSpacing: 2.0, color: Color(0xFF4E342E), fontWeight: FontWeight.bold)),
                   Text("$score",
                       style: const TextStyle(fontSize: 60, fontWeight: FontWeight.w900, color: Color(0xFF4E342E))),
                   const SizedBox(height: 30),
@@ -367,9 +372,9 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                               Navigator.of(context).pop(); 
                             },
                             icon: const Icon(Icons.exit_to_app_rounded, color: Colors.white, size: 20),
-                            label: const FittedBox(
+                            label: FittedBox(
                               fit: BoxFit.scaleDown,
-                              child: Text("EXIT", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                              child: Text(tr('exit'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                             ),
                           ),
                         ),
@@ -404,7 +409,7 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                           icon: Icon(failed ? Icons.refresh_rounded : Icons.play_arrow_rounded, color: Colors.white, size: 20),
                           label: FittedBox(
                             fit: BoxFit.scaleDown,
-                            child: Text(failed ? "RETRY" : "CONTINUE", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                            child: Text(failed ? tr('retry') : tr('continue'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                           ),
                         ),
                       ),

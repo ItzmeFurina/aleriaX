@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:animate_do/animate_do.dart'; // Ginamit natin ito!
+import 'package:easy_localization/easy_localization.dart';
 
 class BirdDetailScreen extends StatefulWidget {
   final Map<String, dynamic> bird;
@@ -122,7 +123,7 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        b["name"]?.toUpperCase() ?? "UNKNOWN BIRD",
+                                        b["name"]?.toUpperCase() ?? tr('unknown_bird'),
                                         style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: denrDarkGreen),
                                       ),
                                       Text(
@@ -140,7 +141,7 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                           const SizedBox(height: 20),
                           FadeInLeft(
                             delay: const Duration(milliseconds: 200),
-                            child: _buildStatusChip(b["status"] ?? "Unknown"),
+                            child: _buildStatusChip(tr((b["status"] ?? "unknown").toString().toLowerCase())),
                           ),
                           
                           const SizedBox(height: 30),
@@ -150,9 +151,9 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                             delay: const Duration(milliseconds: 300),
                             child: Row(
                               children: [
-                                Expanded(child: _factBox("Family", b["family"] ?? "N/A", Icons.account_tree)),
+                                Expanded(child: _factBox(tr('family'), b["family"] ?? "N/A", Icons.account_tree)),
                                 const SizedBox(width: 12),
-                                Expanded(child: _factBox("Order", "Psittaciformes", Icons.auto_awesome_motion)),
+                                Expanded(child: _factBox(tr('order'), "Psittaciformes", Icons.auto_awesome_motion)),
                               ],
                             ),
                           ),
@@ -160,9 +161,11 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                           const SizedBox(height: 35),
 
                           // Sections with FadeInUp
-                          _animatedInfoSection(1, "The Story & Origin", b["about"], Icons.auto_stories),
-                          _animatedInfoSection(2, "Natural Habitat", b["habitat"], Icons.landscape),
-                          _animatedInfoSection(3, "Physical Characteristics", b["description"], Icons.visibility),
+                          _animatedInfoSection(1, tr('story_origin'), b["about"], Icons.auto_stories),
+                          _animatedInfoSection(2, tr('natural_habitat'), b["habitat"], Icons.landscape),
+                          _animatedInfoSection(3, tr('physical_characteristics'), b["description"], Icons.visibility),
+                          if (b.containsKey("cultural"))
+                            _animatedInfoSection(4, tr('cultural_significance'), b["cultural"], Icons.auto_stories),
                           
                           // Behavior & Diet Highlight Card
                           if (b.containsKey("behavior") || b.containsKey("diet"))
@@ -264,7 +267,7 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
           try {
             await _audioPlayer.play(AssetSource(soundPath));
           } catch (e) {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Sound file missing")));
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('sound_file_missing'))));
           }
         }
       },
@@ -282,6 +285,7 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
 
   Widget _infoSection(String title, String? content, IconData icon) {
     if (content == null || content.isEmpty) return const SizedBox.shrink();
+    final display = tr(content);
     return Padding(
       padding: const EdgeInsets.only(bottom: 32),
       child: Column(
@@ -296,7 +300,7 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          Text(content,
+          Text(display,
             style: TextStyle(fontSize: 16, height: 1.7, color: Colors.blueGrey[900]),
             textAlign: TextAlign.justify),
         ],
@@ -317,27 +321,27 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (b.containsKey("behavior")) ...[
-            const Row(
+            Row(
               children: [
-                Icon(Icons.tips_and_updates, color: learningGold, size: 20),
-                SizedBox(width: 10),
-                Text("BEHAVIOR", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                const Icon(Icons.tips_and_updates, color: learningGold, size: 20),
+                const SizedBox(width: 10),
+                Text(tr('behavior'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
               ],
             ),
             const SizedBox(height: 10),
-            Text(b["behavior"], style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.5)),
+            Text(tr(b["behavior"] ?? ""), style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.5)),
           ],
           if (b.containsKey("diet")) ...[
             const SizedBox(height: 20),
-            const Row(
+            Row(
               children: [
-                Icon(Icons.restaurant, color: learningGold, size: 20),
-                SizedBox(width: 10),
-                Text("DIET", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                const Icon(Icons.restaurant, color: learningGold, size: 20),
+                const SizedBox(width: 10),
+                Text(tr('diet'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
               ],
             ),
             const SizedBox(height: 10),
-            Text(b["diet"], style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.5)),
+            Text(tr(b["diet"] ?? ""), style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.5)),
           ],
         ],
       ),

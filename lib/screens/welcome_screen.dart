@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'rootscreen.dart';
 
 class WelcomeScreen extends StatefulWidget {
@@ -40,18 +41,18 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   final List<WelcomePageData> pages = [
     WelcomePageData(
-      title: 'Our E-learning\nPlatform',
-      description: 'Our mission is to nurture the next generation of conservationists by providing the tools and knowledge needed to protect the avian treasures of Mt. Palay-Palay.',
+      title: 'our_elearning_platform',
+      description: 'our_mission',
       imagePath: 'assets/birds/mission_bird.png',
     ),
     WelcomePageData(
-      title: 'Learn Anywhere',
-      description: 'Access our complete bird education content from any device, anytime, anywhere. Your learning journey has no limits.',
+      title: 'learn_anywhere',
+      description: 'learn_anywhere_desc',
       imagePath: 'assets/birds/learn_bird.png',
     ),
     WelcomePageData(
-      title: 'Master Bird Identification',
-      description: 'Interactive lessons, quizzes, and maps to help you become an expert in bird identification and observation.',
+      title: 'master_identification',
+      description: 'master_identification_desc',
       imagePath: 'assets/birds/master_bird.png',
     ),
   ];
@@ -75,7 +76,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  "Welcome, $firstName",
+                  tr('welcome', namedArgs: {'name': firstName}),
                   style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w900,
@@ -129,7 +130,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            _currentPage == pages.length - 1 ? "GET STARTED" : "NEXT",
+                            tr(_currentPage == pages.length - 1 ? 'get_started' : 'next'),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 18,
@@ -190,7 +191,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 30),
                     child: Text(
-                      page.title,
+                      tr(page.title),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 28, // Inadjust para mag-fit
@@ -204,7 +205,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 45),
                     child: Text(
-                      page.description,
+                      tr(page.description),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 15,

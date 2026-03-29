@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import 'game_models.dart';
 import '../gamedata.dart';
@@ -312,17 +313,14 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text("📋 RANGER MISSION", 
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF4E342E))),
+                  Text(tr('ranger_mission_title'), 
+                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF4E342E))),
                   Divider(color: Colors.brown.shade300, thickness: 2),
                   const SizedBox(height: 10),
-                  const Text(
-                    "Welcome to Mt. Palay-Palay!\n\n"
-                    "• Identify all the local birds 📸\n"
-                    "• Answer litter trivia questions 🗑️\n"
-                    "• Watch your health! Wrong answers will cost you a ❤️.",
+                  Text(
+                    tr('ranger_mission_description'),
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton(
@@ -332,7 +330,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                     ),
                     onPressed: () => Navigator.pop(context),
-                    child: const Text("START MISSION", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                    child: Text(tr('ranger_start_mission'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                   )
                 ],
               ),
@@ -571,7 +569,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(color: Colors.black45, borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.white30, width: 2)),
-            child: Text("SCORE: $score", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            child: Text(tr('score_label', namedArgs: {'score': score.toString()}), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -636,7 +634,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const Text("📋 RANGER MISSIONS", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 24, color: Color(0xFF4E342E), letterSpacing: 1.5)),
+                          Text(tr('ranger_missions_title'), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 24, color: Color(0xFF4E342E), letterSpacing: 1.5)),
                           Divider(color: Colors.brown.shade300, thickness: 2),
                           const SizedBox(height: 15),
                           
@@ -645,7 +643,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
                             children: [
                               Icon(Icons.delete_sweep, size: 35, color: litterCleaned >= totalLitterRequired ? const Color(0xFF388E3C) : Colors.brown),
                               const SizedBox(width: 10),
-                              Flexible(child: Text("Clean Up Litter: $litterCleaned / $totalLitterRequired", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: litterCleaned >= totalLitterRequired ? const Color(0xFF388E3C) : const Color(0xFF4E342E)))),
+                              Flexible(child: Text(tr('mission_clean_up_litter', namedArgs: {'cleaned': '$litterCleaned', 'total': '$totalLitterRequired'}), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: litterCleaned >= totalLitterRequired ? const Color(0xFF388E3C) : const Color(0xFF4E342E)))),
                             ],
                           ),
                           const SizedBox(height: 20),
@@ -655,11 +653,11 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
                             children: [
                               Icon(Icons.camera_alt, size: 35, color: birdsSpotted >= totalBirdsRequired ? const Color(0xFF388E3C) : Colors.blue.shade700),
                               const SizedBox(width: 10),
-                              Flexible(child: Text("Spot Birds: $birdsSpotted / $totalBirdsRequired", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: birdsSpotted >= totalBirdsRequired ? const Color(0xFF388E3C) : const Color(0xFF4E342E)))),
+                              Flexible(child: Text(tr('mission_spot_birds', namedArgs: {'spotted': '$birdsSpotted', 'total': '$totalBirdsRequired'}), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: birdsSpotted >= totalBirdsRequired ? const Color(0xFF388E3C) : const Color(0xFF4E342E)))),
                             ],
                           ),
                           const SizedBox(height: 30),
-                          const Text("💡 Galugarin ang Mt. Palay-Palay para makumpleto ang misyon.", style: TextStyle(fontSize: 14, fontStyle: FontStyle.italic, color: Colors.black54), textAlign: TextAlign.center),
+                          Text(tr('mission_note'), style: const TextStyle(fontSize: 14, fontStyle: FontStyle.italic, color: Colors.black54), textAlign: TextAlign.center),
                         ],
                       ),
                     ),
@@ -703,7 +701,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
             children: [
               Icon(isBird ? Icons.camera_alt : Icons.pan_tool, color: Colors.white),
               const SizedBox(width: 10),
-              Text(isBird ? "IDENTIFY" : "CLEAN UP", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
+              Text(isBird ? tr('identify_button') : tr('clean_up_button'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
             ],
           ),
         ),

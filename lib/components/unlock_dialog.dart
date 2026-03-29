@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:lottie/lottie.dart';
 
 class UnlockSuccessDialog extends StatelessWidget {
@@ -12,25 +13,29 @@ class UnlockSuccessDialog extends StatelessWidget {
   });
 
   // Dito natin ilalagay ang dynamic messages
-  String _getHeaderText() {
+  String _getHeaderTextKey() {
     switch (completedId) {
-      case 1: return "Nice Job!";
-      case 2: return "Great Job!";
-      case 3: return "Wow, Amazing!";
-      default: return "Awesome!";
+      case 1:
+        return 'unlock_header_1';
+      case 2:
+        return 'unlock_header_2';
+      case 3:
+        return 'unlock_header_3';
+      default:
+        return 'unlock_header_default';
     }
   }
 
-  String _getSubMessage() {
+  String _getSubMessageKey() {
     switch (completedId) {
       case 1:
-        return "You've completed the first module. You're getting more knowledgeable already!";
+        return 'unlock_submessage_1';
       case 2:
-        return "I didn't expect you to be this fast! You're becoming a real bird expert!";
+        return 'unlock_submessage_2';
       case 3:
-        return "Look at you go! You've mastered the basics. I'm so proud of your progress!";
+        return 'unlock_submessage_3';
       default:
-        return "You're on fire! Keep up the fantastic work, Explorer!";
+        return 'unlock_submessage_default';
     }
   }
 
@@ -55,7 +60,7 @@ class UnlockSuccessDialog extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              _getHeaderText(), // TATAWAGIN ANG DYNAMIC HEADER
+              tr(_getHeaderTextKey()), // TATAWAGIN ANG DYNAMIC HEADER
               style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -64,7 +69,7 @@ class UnlockSuccessDialog extends StatelessWidget {
             ),
             const SizedBox(height: 15),
             Text(
-              _getSubMessage(), // TATAWAGIN ANG DYNAMIC MESSAGE
+              tr(_getSubMessageKey()), // TATAWAGIN ANG DYNAMIC MESSAGE
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 16, height: 1.4),
             ),
@@ -76,7 +81,7 @@ class UnlockSuccessDialog extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
-                "Module $unlockedId is now Unlocked! 🔓",
+                tr('module_unlocked', namedArgs: {'id': unlockedId.toString()}),
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
@@ -94,9 +99,9 @@ class UnlockSuccessDialog extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 15),
                 ),
                 onPressed: () => Navigator.pop(context),
-                child: const Text(
-                  "CONTINUE THE JOURNEY",
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                child: Text(
+                  tr('continue_journey'),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                 ),
               ),
             ),

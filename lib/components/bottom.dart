@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_flutter/lucide_flutter.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class BottomNav extends StatelessWidget {
   final int activeIndex;
@@ -14,11 +15,11 @@ class BottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final navItems = [
-      {"icon": LucideIcons.bookOpen, "label": "Modules"},
-      {"icon": LucideIcons.video, "label": "Videos"},
-      {"icon": LucideIcons.image, "label": "Images"},
-      {"icon": LucideIcons.map, "label": "Maps"},
-      {"icon": LucideIcons.user, "label": "Profile"},
+      {"icon": LucideIcons.bookOpen, "label": "modules"},
+      {"icon": LucideIcons.video, "label": "videos"},
+      {"icon": LucideIcons.image, "label": "images"},
+      {"icon": LucideIcons.map, "label": "maps"},
+      {"icon": LucideIcons.user, "label": "profile"},
     ];
 
     return Container(
@@ -44,7 +45,7 @@ class BottomNav extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  navItems[index]["label"] as String,
+                  tr(navItems[index]["label"] as String),
                   style: TextStyle(
                     color: isActive ? const Color(0xFF2d7a4f) : Colors.grey,
                     fontSize: 11,

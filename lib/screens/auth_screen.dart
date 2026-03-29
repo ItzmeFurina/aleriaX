@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:easy_localization/easy_localization.dart';
 
+import '../components/language_selector.dart';
 import '../services/auth_service.dart';
 import 'forgot_password.dart';
 import 'welcome_screen.dart';
@@ -93,7 +95,7 @@ class _AuthScreenState extends State<AuthScreen> {
   /// 🔹 RESEND VERIFICATION EMAIL
   Future<void> resendVerificationEmail() async {
     if (!await hasInternetConnection()) {
-      _showSnackBar("No internet connection", Colors.red);
+      _showSnackBar(tr('no_internet'), Colors.red);
       return;
     }
 
@@ -106,7 +108,7 @@ class _AuthScreenState extends State<AuthScreen> {
         email: signUpEmailController.text.trim(),
         password: signUpPasswordController.text,
       );
-      _showSnackBar("Verification email resent! Check your inbox or spam folder.", Colors.green);
+      _showSnackBar(tr('verification_sent'), Colors.green);
 
       // Start cooldown: 60 seconds before allowing resend again
       setState(() {
@@ -164,7 +166,7 @@ class _AuthScreenState extends State<AuthScreen> {
 
       if (!mounted) return;
       
-      _showSnackBar("Email Verified! Registred Successfully...", Colors.green);
+      _showSnackBar(tr('email_verified'), Colors.green);
 
       Navigator.pushReplacement(
         context,
@@ -202,7 +204,7 @@ class _AuthScreenState extends State<AuthScreen> {
   /// 🔹 OPTIMIZED LOGIN LOGIC
   Future<void> login() async {
     if (!await hasInternetConnection()) {
-      _showSnackBar("No internet connection", Colors.red);
+      _showSnackBar(tr('no_internet'), Colors.red);
       return;
     }
 
@@ -217,7 +219,7 @@ class _AuthScreenState extends State<AuthScreen> {
       if (!mounted) return;
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const WelcomeScreen()));
     } on FirebaseAuthException catch (e) {
-      _showSnackBar(e.message ?? "Login failed", Colors.orangeAccent);
+      _showSnackBar(e.message ?? tr('login_failed'), Colors.orangeAccent);
     } catch (e) {
       _showSnackBar(e.toString().replaceAll('Exception: ', ''), Colors.orangeAccent);
     } finally {
@@ -228,7 +230,7 @@ class _AuthScreenState extends State<AuthScreen> {
   /// 🔹 OPTIMIZED REGISTER LOGIC (with Email Verification)
   Future<void> register() async {
     if (!await hasInternetConnection()) {
-      _showSnackBar("No internet connection", Colors.red);
+      _showSnackBar(tr('no_internet'), Colors.red);
       return;
     }
 
@@ -254,12 +256,12 @@ class _AuthScreenState extends State<AuthScreen> {
         isLoading = false;
       });
 
-      _showSnackBar("Verification link sent! Check your email.", Colors.green);
+      _showSnackBar(tr('verification_sent'), Colors.green);
 
       timer = Timer.periodic(const Duration(seconds: 3), (_) => checkEmailVerified());
 
     } on FirebaseAuthException catch (e) {
-      _showSnackBar(e.message ?? "Registration failed", Colors.orangeAccent);
+      _showSnackBar(e.message ?? tr('registration_failed'), Colors.orangeAccent);
       setState(() => isLoading = false);
     } catch (e) {
       _showSnackBar(e.toString().replaceAll('Exception: ', ''), Colors.red);
@@ -277,177 +279,268 @@ class _AuthScreenState extends State<AuthScreen> {
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const RootScreen(isGuest: true)));
   }
 
+
   @override
   Widget build(BuildContext context) {
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       backgroundColor: const Color(0xFFE8F5E9),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 40),
-        child: Column(
-          children: [
-            Column(
+        padding: const EdgeInsets.fromLTRB(25, 30, 25, 22),
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: EdgeInsets.only(bottom: bottomInset),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Image.asset("assets/cockatoo.png", height: 100),
-                const SizedBox(height: 15),
-                Text(
-                  "AleriaX",
-                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF006400)),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  isLogin ? "Log In" : (isVerifying ? "Verify Your Account" : "Create Your Account"),
-                  style: TextStyle(fontSize: 18, color: Colors.grey[700])
-                ),
-              ],
-            ),
-            const SizedBox(height: 30),
-            Card(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
-              elevation: 12,
-              child: Padding(
-                padding: const EdgeInsets.all(25),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
+                Container(
+                  width: double.infinity,
+                  height: 200,
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Stack(
+                    alignment: Alignment.center,
                     children: [
-                      if (!isVerifying)
-                        Row(
-                          children: [
-                            _buildTabToggle("Login", true),
-                            const SizedBox(width: 10),
-                            _buildTabToggle("Sign Up", false),
-                          ],
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: LanguageSelector(key: ValueKey(context.locale.languageCode)),
                         ),
-                      const SizedBox(height: 25),
-
-                      if (isVerifying)
-                        Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.mark_email_unread_rounded, size: 80, color: Color(0xFF006400)),
-                              const SizedBox(height: 20),
-                              const Text(
-                                "Verify your email to finish.\nWe sent a link to your inbox.",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-                              ),
-                              const SizedBox(height: 20),
-                              const CircularProgressIndicator(color: Color(0xFF006400)),
-                              const SizedBox(height: 25),
-                              // Resend Email Button with Cooldown
-                              ElevatedButton(
-                                onPressed: (_canResendEmail && !_isResending) ? resendVerificationEmail : null,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.blue,
-                                  disabledBackgroundColor: Colors.grey,
-                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                                ),
-                                child: _isResending
-                                  ? const SizedBox(height: 16, width: 16, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                                  : Text(
-                                      _canResendEmail
-                                        ? "Resend Email"
-                                        : "Resend in ${_resendCooldown}s",
-                                      style: const TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold),
-                                    ),
-                              ),
-                              const SizedBox(height: 15),
-                              TextButton(
-                                onPressed: cancelRegistration,
-                                child: const Text("Cancel & Change Details", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
-                              ),
-                            ],
-                          ),
-                        )
-                      else ...[
-                        if (!isLogin) ...[
-                          _buildTextField(signUpUsernameController, "Username", Icons.account_circle),
-                          const SizedBox(height: 15),
-                          _buildTextField(signUpFirstNameController, "First Name", Icons.person),
-                          const SizedBox(height: 15),
-                          _buildTextField(signUpLastNameController, "Last Name", Icons.person),
-                          const SizedBox(height: 15),
-                        ],
-                        _buildTextField(
-                          isLogin ? loginEmailController : signUpEmailController,
-                          isLogin ? "Email or Username" : "Email",
-                          Icons.email
-                        ),
-                        const SizedBox(height: 15),
-                        _buildPasswordField(),
-                      ],
-                      const SizedBox(height: 30),
-
-                      if (!isVerifying)
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton(
-                            onPressed: isLoading ? null : () {
-                              if (_formKey.currentState!.validate()) {
-                                isLogin ? login() : register();
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF006400),
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                      ),
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Image.asset("assets/cockatoo.png", height: 96),
+                          const SizedBox(height: 10),
+                          const Text(
+                            "AleriaX",
+                            style: TextStyle(
+                              fontSize: 34,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF006400),
                             ),
-                            child: isLoading
-                              ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                              : Text(isLogin ? "Sign In" : "Sign Up", style: const TextStyle(fontSize: 20, color: Colors.white, fontWeight: FontWeight.bold)),
                           ),
-                        ),
+                          const SizedBox(height: 8),
+                          Text(
+                            isLogin
+                                ? tr('login_title')
+                                : (isVerifying
+                                    ? tr('verify_account')
+                                    : tr('create_account')),
+                            style: TextStyle(fontSize: 18, color: Colors.grey[700]),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            if (isLogin && !isVerifying)
-              TextButton(
-                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ForgotPassword())),
-                child: const Text("Forgot Password?", style: TextStyle(fontSize: 16, color: Colors.grey)),
-              ),
-            if (!isVerifying) ...[
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(child: Divider(thickness: 1, color: Colors.grey[400])),
-                  const Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: Text("OR")),
-                  Expanded(child: Divider(thickness: 1, color: Colors.grey[400])),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Center(
-                child: SizedBox(
-                  width: 180,
-                  height: 40,
-                  child: ElevatedButton(
-                    onPressed: guestLogin,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.teal[400],
-                      foregroundColor: Colors.white,
-                      elevation: 3,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
+                const SizedBox(height: 30),
+                Card(
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(25)),
+                  elevation: 12,
+                  child: Padding(
+                    padding: const EdgeInsets.all(25),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        children: [
+                          if (!isVerifying)
+                            Row(
+                              children: [
+                                _buildTabToggle(tr('login'), true),
+                                const SizedBox(width: 10),
+                                _buildTabToggle(tr('signup'), false),
+                              ],
+                            ),
+                          const SizedBox(height: 25),
+                          if (isVerifying)
+                            Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.mark_email_unread_rounded,
+                                      size: 80, color: Color(0xFF006400)),
+                                  const SizedBox(height: 20),
+                                  Text(
+                                    tr('verify_email_message'),
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w500),
+                                  ),
+                                  const SizedBox(height: 20),
+                                  const CircularProgressIndicator(
+                                      color: Color(0xFF006400)),
+                                  const SizedBox(height: 25),
+                                  ElevatedButton(
+                                    onPressed: (_canResendEmail && !_isResending)
+                                        ? resendVerificationEmail
+                                        : null,
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.blue,
+                                      disabledBackgroundColor: Colors.grey,
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 20, vertical: 12),
+                                    ),
+                                    child: _isResending
+                                        ? const SizedBox(
+                                            height: 16,
+                                            width: 16,
+                                            child: CircularProgressIndicator(
+                                                color: Colors.white,
+                                                strokeWidth: 2),
+                                          )
+                                        : Text(
+                                            _canResendEmail
+                                                ? tr('resend_email')
+                                                : tr('resend_in',
+                                                    namedArgs: {
+                                                      'seconds': '$_resendCooldown'
+                                                    }),
+                                            style: const TextStyle(
+                                                fontSize: 16,
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.bold),
+                                          ),
+                                  ),
+                                  const SizedBox(height: 15),
+                                  TextButton(
+                                    onPressed: cancelRegistration,
+                                    child: Text(
+                                      tr('cancel_change_details'),
+                                      style: const TextStyle(
+                                          color: Colors.red,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          else ...[
+                            if (!isLogin) ...[
+                              _buildTextField(signUpUsernameController,
+                                  tr('username'), Icons.account_circle),
+                              const SizedBox(height: 15),
+                              _buildTextField(signUpFirstNameController,
+                                  tr('first_name'), Icons.person),
+                              const SizedBox(height: 15),
+                              _buildTextField(signUpLastNameController,
+                                  tr('last_name'), Icons.person),
+                              const SizedBox(height: 15),
+                            ],
+                            _buildTextField(
+                              isLogin ? loginEmailController : signUpEmailController,
+                              isLogin ? tr('email_or_username') : tr('email'),
+                              Icons.email,
+                            ),
+                            const SizedBox(height: 15),
+                            _buildPasswordField(),
+                          ],
+                          const SizedBox(height: 30),
+                          if (!isVerifying)
+                            SizedBox(
+                              width: double.infinity,
+                              child: ElevatedButton(
+                                onPressed: isLoading
+                                    ? null
+                                    : () {
+                                        if (_formKey.currentState!.validate()) {
+                                          isLogin ? login() : register();
+                                        }
+                                      },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xFF006400),
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 16),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.circular(30)),
+                                ),
+                                child: isLoading
+                                    ? const SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(
+                                            color: Colors.white,
+                                            strokeWidth: 2),
+                                      )
+                                    : Text(
+                                        isLogin ? tr('sign_in') : tr('sign_up'),
+                                        style: const TextStyle(
+                                            fontSize: 20,
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                              ),
+                            ),
+                        ],
                       ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.person_outline, size: 16, color: Colors.white),
-                        const SizedBox(width: 6),
-                        const Text("Continue as Guest", 
-                          style: TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.w600)),
-                      ],
                     ),
                   ),
                 ),
-              ),
-            ],
-          ],
+                const SizedBox(height: 10),
+                if (isLogin && !isVerifying)
+                  TextButton(
+                    onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const ForgotPassword())),
+                    child: Text(tr('forgot_password'),
+                        style: const TextStyle(
+                            fontSize: 16, color: Colors.grey)),
+                  ),
+                if (!isVerifying) ...[
+                  const SizedBox(height: 20),
+                  Divider(thickness: 1, color: Colors.grey[400]),
+                  const SizedBox(height: 20),
+                  Center(
+                    child: ConstrainedBox(
+                      constraints:
+                          const BoxConstraints(minWidth: 180, maxWidth: 260),
+                      child: SizedBox(
+                        height: 44,
+                        child: ElevatedButton(
+                          onPressed: guestLogin,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.teal[400],
+                            foregroundColor: Colors.white,
+                            elevation: 3,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.person_outline,
+                                  size: 16, color: Colors.white),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  tr('continue_as_guest'),
+                                  textAlign: TextAlign.center,
+                                  softWrap: true,
+                                  style: const TextStyle(
+                                      fontSize: 13,
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -471,6 +564,7 @@ class _AuthScreenState extends State<AuthScreen> {
     );
   }
 
+
   Widget _buildTextField(TextEditingController controller, String hint, IconData icon) {
     return TextFormField(
       controller: controller,
@@ -478,7 +572,7 @@ class _AuthScreenState extends State<AuthScreen> {
         hintText: hint, prefixIcon: Icon(icon), filled: true, fillColor: Colors.grey[100],
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none),
       ),
-      validator: (v) => v!.isEmpty ? "Required field" : null,
+      validator: (v) => v!.isEmpty ? tr('required_field') : null,
     );
   }
 
@@ -488,7 +582,7 @@ class _AuthScreenState extends State<AuthScreen> {
       controller: isLogin ? loginPasswordController : signUpPasswordController,
       obscureText: !visible,
       decoration: InputDecoration(
-        hintText: "Password", prefixIcon: const Icon(Icons.lock), filled: true, fillColor: Colors.grey[100],
+        hintText: tr('password'), prefixIcon: const Icon(Icons.lock), filled: true, fillColor: Colors.grey[100],
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none),
         suffixIcon: IconButton(
           icon: Icon(visible ? Icons.visibility : Icons.visibility_off),
@@ -501,7 +595,7 @@ class _AuthScreenState extends State<AuthScreen> {
           }),
         ),
       ),
-      validator: (v) => v!.length < 6 ? "Minimum 6 characters" : null,
+      validator: (v) => v!.length < 6 ? tr('minimum_6_chars') : null,
     );
   }
 }

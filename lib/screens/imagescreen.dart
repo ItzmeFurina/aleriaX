@@ -1,6 +1,7 @@
 import 'package:aleriax/screens/BirdDetailScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../data/birds_data.dart';
 
 class BirdGalleryScreen extends StatefulWidget {
@@ -72,9 +73,9 @@ class _BirdGalleryScreenState extends State<BirdGalleryScreen> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Text(
-                        "Mt-Palay-palay Avian Species",
-                        style: TextStyle(
+                      Text(
+                        tr('gallery_section_title'),
+                        style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 1.5,
@@ -290,9 +291,9 @@ class _BirdGalleryScreenState extends State<BirdGalleryScreen> {
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text(
-                  "ALERIAX GALLERY",
-                  style: TextStyle(
+                child: Text(
+                  tr('gallery_banner_title'),
+                  style: const TextStyle(
                       color: Colors.white,
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
@@ -300,9 +301,9 @@ class _BirdGalleryScreenState extends State<BirdGalleryScreen> {
                 ),
               ),
               const SizedBox(height: 15),
-              const Text(
-                "Mt-Palay-Palay Avian\nBiodiversity",
-                style: TextStyle(
+              Text(
+                tr('gallery_banner_subtitle'),
+                style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w900,
                   color: Colors.white,
@@ -310,9 +311,9 @@ class _BirdGalleryScreenState extends State<BirdGalleryScreen> {
                 ),
               ),
               const SizedBox(height: 10),
-              const Text(
-                "Protect our wings, preserve our future.",
-                style: TextStyle(fontSize: 12, color: Colors.white70),
+              Text(
+                tr('gallery_banner_caption'),
+                style: const TextStyle(fontSize: 12, color: Colors.white70),
               ),
             ],
           ),

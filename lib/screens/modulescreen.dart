@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -177,7 +178,9 @@ class _ModulesScreenState extends State<ModulesScreen> {
           if (!progress.any((m) => m['id'] == moduleId)) {
             newlyUnlocked = true;
             final moduleMap = kModules.firstWhere((m) => m["id"] == moduleId);
-            final title = moduleMap["title"] as String;
+            final title = moduleMap["titleKey"] != null
+                ? tr(moduleMap["titleKey"] as String)
+                : moduleMap["title"] as String;
             await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
               'progress': FieldValue.arrayUnion([{'id': moduleId, 'title': title, 'completed': true}]),
               'points': FieldValue.increment(points),
@@ -286,9 +289,9 @@ class _ModulesScreenState extends State<ModulesScreen> {
                               ),
                             ),
                             const SizedBox(width: 10),
-                            const Text(
-                              "LEARNING TRAIL", 
-                              style: TextStyle(
+                            Text(
+                              tr('learning_trail'), 
+                              style: const TextStyle(
                                 fontSize: 14, 
                                 fontWeight: FontWeight.w900, 
                                 color: denrDarkGreen, 
@@ -373,8 +376,8 @@ class _ModulesScreenState extends State<ModulesScreen> {
                     return FadeInUp(
                       delay: Duration(milliseconds: 100 * index),
                       child: ModuleCard(
-                        title: m["title"] as String? ?? "Module",
-                        description: m["description"] as String? ?? "",
+                        title: m["titleKey"] != null ? tr(m["titleKey"] as String) : m["title"] as String? ?? "Module",
+                        description: m["descriptionKey"] != null ? tr(m["descriptionKey"] as String) : m["description"] as String? ?? "",
                         time: m["time"] as String? ?? "0 min",
                         imagePath: m["imagePath"] as String?, 
                         topics: (m["topics"] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? ["Ecosystems", "Nature"],

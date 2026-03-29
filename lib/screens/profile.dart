@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'auth_screen.dart';
 import 'shopScreen.dart'; 
 import 'inventoryScreen.dart'; // 🔥 Siguraduhin na gagawin mo itong file na ito
+import '../components/language_selector.dart';
 import '../data/modules_data.dart';
 import '../data/achievementsdata.dart'; 
 import '../components/achievementsBadge.dart'; 
@@ -91,26 +93,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       
                       // 🔥 NEW: INVENTORY / MY REWARDS BUTTON 🔥
                       _buildInventoryButton(context),
-                      
                       const SizedBox(height: 24),
                       Row(
                         children: [
-                          _buildModernStatCard("Modules Done", "$modulesDone/${kModules.length}", Icons.auto_stories, Colors.blue),
+                          _buildModernStatCard(tr('modules_done'), "$modulesDone/${kModules.length}", Icons.auto_stories, Colors.blue),
                           const SizedBox(width: 15),
-                          _buildModernStatCard("Rank", calculatedRank, Icons.workspace_premium, denrAccentGold),
+                          _buildModernStatCard(tr('rank'), calculatedRank, Icons.workspace_premium, denrAccentGold),
                         ],
                       ),
                       const SizedBox(height: 30),
                       _buildSectionHeader(
                         context,
-                        title: "ACHIEVEMENTS",
-                        buttonLabel: "VIEW ALL",
+                        title: tr('achievements'),
+                        buttonLabel: tr('view_all'),
                         onPressed: () => _showAchievementsModal(context, modulesDone, progress),
                       ),
                       const SizedBox(height: 12),
                       _buildAchievementHorizontalList(modulesDone, progress),
                       const SizedBox(height: 30),
-                      _buildSectionHeader(context, title: "LEARNING PROGRESS"),
+                      _buildSectionHeader(context, title: tr('learning_progress')),
                       const SizedBox(height: 12),
                       _buildModuleList(progress),
                       const SizedBox(height: 40),
@@ -137,7 +138,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const InventoryScreen()));
         },
         icon: const Icon(Icons.qr_code_scanner, color: Colors.white),
-        label: const Text("MY REWARDS & QR CODES", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        label: Text(tr('my_rewards_qr_codes'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         style: ElevatedButton.styleFrom(
           backgroundColor: denrAccentGold,
           padding: const EdgeInsets.symmetric(vertical: 12),
@@ -146,6 +147,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
+
 
   void _showAchievementsModal(BuildContext context, int modulesDone, List progress) {
     showModalBottomSheet(
@@ -230,6 +232,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Stack(
             children: [
               const Positioned(right: -30, top: -20, child: Icon(Icons.eco, size: 200, color: Colors.white10)),
+              Positioned(
+                right: 20,
+                top: 18,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.95),
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 8, offset: const Offset(0, 3))],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: LanguageSelector(key: ValueKey(context.locale.languageCode)),
+                  ),
+                ),
+              ),
               Padding(
                 padding: const EdgeInsets.only(left: 24, bottom: 30),
                 child: Column(
@@ -257,7 +274,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text("AVAILABLE XP WALLET", style: TextStyle(color: Colors.grey, fontSize: 10, fontWeight: FontWeight.w800)),
+            Text(tr('available_xp_wallet'), style: const TextStyle(color: Colors.grey, fontSize: 10, fontWeight: FontWeight.w800)),
             Text("⚡ $points", style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
           ]),
           ElevatedButton(
@@ -265,7 +282,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen(userXP: points, allModulesCompleted: isAllDone)));
             }, 
             style: ElevatedButton.styleFrom(backgroundColor: denrDarkGreen, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))), 
-            child: const Text("REWARDS", style: TextStyle(color: Colors.white))
+            child: Text(tr('rewards'), style: const TextStyle(color: Colors.white))
           ),
         ],
       ),
@@ -310,7 +327,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Row(children: [
             Icon(isDone ? Icons.check_circle : Icons.lock_outline, color: isDone ? Colors.green : Colors.grey),
             const SizedBox(width: 12),
-            Expanded(child: Text(m['title'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+            Expanded(child: Text(
+              m['titleKey'] != null ? tr(m['titleKey'] as String) : (m['title'] as String),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+            )),
             if (isDone) const Icon(Icons.check, color: Colors.green),
           ]),
         );
@@ -327,7 +347,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           if (context.mounted) Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const AuthScreen()));
         },
         icon: const Icon(Icons.logout, color: Colors.red),
-        label: const Text("SIGN OUT", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+        label: Text(tr('sign_out'), style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
       ),
     );
   }
@@ -339,7 +359,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           const Icon(Icons.person_off, size: 70, color: Colors.grey),
           const SizedBox(height: 20),
-          ElevatedButton(onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const AuthScreen())), child: const Text("LOGIN")),
+          ElevatedButton(onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const AuthScreen())), child: Text(tr('login'))),
         ]),
       ),
     );

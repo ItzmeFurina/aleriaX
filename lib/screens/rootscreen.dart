@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../components/bottom.dart';
 
 // Import ang mga Screens mo
@@ -81,6 +82,7 @@ class _RootScreenState extends State<RootScreen> {
       bottomNavigationBar: FadeInUp(
         duration: const Duration(milliseconds: 600),
         child: BottomNav(
+          key: ValueKey(context.locale.languageCode),
           activeIndex: activeIndex,
           onTap: (index) {
             setState(() {
