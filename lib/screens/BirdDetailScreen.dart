@@ -1,8 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:audioplayers/audioplayers.dart';
 import 'package:animate_do/animate_do.dart'; // Ginamit natin ito!
 import 'package:easy_localization/easy_localization.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class BirdDetailScreen extends StatefulWidget {
   final Map<String, dynamic> bird;
@@ -13,10 +13,8 @@ class BirdDetailScreen extends StatefulWidget {
 }
 
 class _BirdDetailScreenState extends State<BirdDetailScreen> {
-  final AudioPlayer _audioPlayer = AudioPlayer();
   final PageController _pageController = PageController();
   int _currentPage = 0;
-  bool _isPlaying = false;
 
   static const Color denrDarkGreen = Color(0xFF1B5E20);
   static const Color denrPrimaryGreen = Color(0xFF2E7D32);
@@ -26,14 +24,10 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
   @override
   void initState() {
     super.initState();
-    _audioPlayer.onPlayerStateChanged.listen((state) {
-      if (mounted) setState(() => _isPlaying = state == PlayerState.playing);
-    });
   }
 
   @override
   void dispose() {
-    _audioPlayer.dispose();
     _pageController.dispose();
     super.dispose();
   }
@@ -41,17 +35,16 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final b = widget.bird;
-    final List<String> imageList = b["images"] is List 
-        ? List<String>.from(b["images"]) 
+    final List<String> imageList = b["images"] is List
+        ? List<String>.from(b["images"])
         : (b["image"] != null ? [b["image"].toString()] : []);
 
     return Scaffold(
       backgroundColor: Colors.white,
       body: ScrollConfiguration(
-        behavior: const ScrollBehavior().copyWith(dragDevices: {
-          PointerDeviceKind.touch,
-          PointerDeviceKind.mouse,
-        }),
+        behavior: const ScrollBehavior().copyWith(
+          dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse},
+        ),
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
           slivers: [
@@ -61,7 +54,7 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
               pinned: true,
               stretch: true,
               elevation: 0,
-              backgroundColor: Colors.black, 
+              backgroundColor: Colors.black,
               leading: _buildCircleBackButton(),
               flexibleSpace: FlexibleSpaceBar(
                 stretchModes: const [StretchMode.zoomBackground],
@@ -72,12 +65,13 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                     PageView.builder(
                       controller: _pageController,
                       itemCount: imageList.length,
-                      onPageChanged: (index) => setState(() => _currentPage = index),
+                      onPageChanged: (index) =>
+                          setState(() => _currentPage = index),
                       itemBuilder: (context, index) {
                         return Center(
                           child: Image.asset(
-                            imageList[index], 
-                            fit: BoxFit.contain, 
+                            imageList[index],
+                            fit: BoxFit.contain,
                             width: double.infinity,
                           ),
                         );
@@ -98,7 +92,7 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
             // --- MODERN CONTENT SECTION WITH ANIMATIONS ---
             SliverToBoxAdapter(
               child: Container(
-                transform: Matrix4.translationValues(0, -30, 0), 
+                transform: Matrix4.translationValues(0, -30, 0),
                 decoration: const BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(35)),
@@ -108,7 +102,10 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                     const SizedBox(height: 15),
                     _buildHandle(),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24.0,
+                        vertical: 20.0,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -120,40 +117,67 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                               children: [
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        b["name"]?.toUpperCase() ?? tr('unknown_bird'),
-                                        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: denrDarkGreen),
+                                        b["name"]?.toUpperCase() ??
+                                            tr('unknown_bird'),
+                                        style: const TextStyle(
+                                          fontSize: 28,
+                                          fontWeight: FontWeight.w900,
+                                          color: denrDarkGreen,
+                                        ),
                                       ),
                                       Text(
                                         b["scientific"] ?? "",
-                                        style: TextStyle(fontSize: 18, fontStyle: FontStyle.italic, color: Colors.grey[600]),
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontStyle: FontStyle.italic,
+                                          color: Colors.grey[600],
+                                        ),
                                       ),
                                     ],
                                   ),
                                 ),
-                                ZoomIn(child: _buildAudioButton(b["sound"])),
                               ],
                             ),
                           ),
-                          
+
                           const SizedBox(height: 20),
                           FadeInLeft(
                             delay: const Duration(milliseconds: 200),
-                            child: _buildStatusChip(tr((b["status"] ?? "unknown").toString().toLowerCase())),
+                            child: _buildStatusChip(
+                              tr(
+                                (b["status"] ?? "unknown")
+                                    .toString()
+                                    .toLowerCase(),
+                              ),
+                            ),
                           ),
-                          
+
                           const SizedBox(height: 30),
-                          
+
                           // Quick Facts Grid with Staggered Animation
                           FadeInUp(
                             delay: const Duration(milliseconds: 300),
                             child: Row(
                               children: [
-                                Expanded(child: _factBox(tr('family'), b["family"] ?? "N/A", Icons.account_tree)),
+                                Expanded(
+                                  child: _factBox(
+                                    tr('family'),
+                                    b["family"] ?? "N/A",
+                                    Icons.account_tree,
+                                  ),
+                                ),
                                 const SizedBox(width: 12),
-                                Expanded(child: _factBox(tr('order'), "Psittaciformes", Icons.auto_awesome_motion)),
+                                Expanded(
+                                  child: _factBox(
+                                    tr('order'),
+                                    "Psittaciformes",
+                                    Icons.auto_awesome_motion,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -161,16 +185,45 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                           const SizedBox(height: 35),
 
                           // Sections with FadeInUp
-                          _animatedInfoSection(1, tr('story_origin'), b["about"], Icons.auto_stories),
-                          _animatedInfoSection(2, tr('natural_habitat'), b["habitat"], Icons.landscape),
-                          _animatedInfoSection(3, tr('physical_characteristics'), b["description"], Icons.visibility),
+                          _animatedInfoSection(
+                            1,
+                            tr('story_origin'),
+                            b["about"],
+                            Icons.auto_stories,
+                          ),
+                          _animatedInfoSection(
+                            2,
+                            tr('natural_habitat'),
+                            b["habitat"],
+                            Icons.landscape,
+                          ),
+                          _animatedInfoSection(
+                            3,
+                            tr('physical_characteristics'),
+                            b["description"],
+                            Icons.visibility,
+                          ),
                           if (b.containsKey("cultural"))
-                            _animatedInfoSection(4, tr('cultural_significance'), b["cultural"], Icons.auto_stories),
-                          
+                            _animatedInfoSection(
+                              4,
+                              tr('cultural_significance'),
+                              b["cultural"],
+                              Icons.auto_stories,
+                            ),
+
                           // Behavior & Diet Highlight Card
-                          if (b.containsKey("behavior") || b.containsKey("diet"))
+                          const SizedBox(height: 30),
+                          FadeInUp(
+                            delay: const Duration(milliseconds: 800),
+                            child: _buildAdditionalInfo(b),
+                          ),
+
+                          const SizedBox(height: 40),
+
+                          if (b.containsKey("behavior") ||
+                              b.containsKey("diet"))
                             FadeInUp(
-                              delay: const Duration(milliseconds: 800),
+                              delay: const Duration(milliseconds: 900),
                               child: _buildHighlightCard(b),
                             ),
 
@@ -189,7 +242,12 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
   }
 
   // --- HELPER PARA SA ANIMATED SECTIONS ---
-  Widget _animatedInfoSection(int index, String title, String? content, IconData icon) {
+  Widget _animatedInfoSection(
+    int index,
+    String title,
+    String? content,
+    IconData icon,
+  ) {
     return FadeInUp(
       delay: Duration(milliseconds: 400 + (index * 100)),
       child: _infoSection(title, content, icon),
@@ -205,7 +263,11 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
         child: CircleAvatar(
           backgroundColor: Colors.black38,
           child: IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 18),
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              color: Colors.white,
+              size: 18,
+            ),
             onPressed: () => Navigator.pop(context),
           ),
         ),
@@ -244,8 +306,14 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
         children: [
           const Icon(Icons.verified_user, size: 16, color: denrPrimaryGreen),
           const SizedBox(width: 8),
-          Text(status.toUpperCase(),
-            style: const TextStyle(color: denrPrimaryGreen, fontWeight: FontWeight.w800, fontSize: 11)),
+          Text(
+            status.toUpperCase(),
+            style: const TextStyle(
+              color: denrPrimaryGreen,
+              fontWeight: FontWeight.w800,
+              fontSize: 11,
+            ),
+          ),
         ],
       ),
     );
@@ -253,34 +321,198 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
 
   Widget _buildHandle() {
     return Container(
-      height: 5, width: 50,
-      decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(10)),
+      height: 5,
+      width: 50,
+      decoration: BoxDecoration(
+        color: Colors.grey[300],
+        borderRadius: BorderRadius.circular(10),
+      ),
     );
   }
 
-  Widget _buildAudioButton(String? soundPath) {
-    return GestureDetector(
-      onTap: () async {
-        if (_isPlaying) {
-          await _audioPlayer.stop();
-        } else if (soundPath != null) {
-          try {
-            await _audioPlayer.play(AssetSource(soundPath));
-          } catch (e) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('sound_file_missing'))));
+  Widget _buildAdditionalInfo(Map<String, dynamic> b) {
+    final String? rawConservation = b['conservation']?.toString().trim();
+    String? infoText;
+    if (rawConservation != null && rawConservation.isNotEmpty) {
+      final translated = tr(rawConservation);
+      if (translated != rawConservation) {
+        infoText = translated;
+      }
+    }
+
+    final List<Map<String, String>> links = [];
+    final rawLink = b['link'];
+    if (rawLink is String && rawLink.trim().isNotEmpty) {
+      links.add({'label': 'Learn More', 'url': rawLink.trim()});
+    } else if (rawLink is List) {
+      for (final item in rawLink) {
+        if (item is String && item.trim().isNotEmpty) {
+          links.add({'label': 'Learn More', 'url': item.trim()});
+        } else if (item is Map) {
+          final String label = item['label']?.toString().trim() ?? '';
+          final String? url = item['url']?.toString().trim();
+          if (url != null && url.isNotEmpty) {
+            links.add({
+              'label': label.isNotEmpty ? label : 'Learn More',
+              'url': url,
+            });
           }
         }
-      },
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [denrPrimaryGreen, denrDarkGreen]),
-          shape: BoxShape.circle,
-          boxShadow: [BoxShadow(color: denrPrimaryGreen.withOpacity(0.4), blurRadius: 15, offset: const Offset(0, 8))]
-        ),
-        child: Icon(_isPlaying ? Icons.pause : Icons.volume_up, color: Colors.white, size: 28),
+      }
+    }
+
+    if (b['links'] is List) {
+      for (final item in List.from(b['links'])) {
+        if (item is String && item.trim().isNotEmpty) {
+          links.add({'label': 'Learn More', 'url': item.trim()});
+        } else if (item is Map) {
+          final String label = item['label']?.toString().trim() ?? '';
+          final String? url = item['url']?.toString().trim();
+          if (url != null && url.isNotEmpty) {
+            links.add({
+              'label': label.isNotEmpty ? label : 'Learn More',
+              'url': url,
+            });
+          }
+        }
+      }
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      margin: const EdgeInsets.symmetric(horizontal: 4),
+      decoration: BoxDecoration(
+        color: accentSage.withOpacity(0.16),
+        borderRadius: BorderRadius.circular(25),
+        border: Border.all(color: denrPrimaryGreen.withOpacity(0.12)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 18,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: denrPrimaryGreen.withOpacity(0.12),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.info_outline,
+                  size: 20,
+                  color: denrPrimaryGreen,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                'Additional Information',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: denrDarkGreen,
+                ),
+              ),
+            ],
+          ),
+          if (infoText != null || links.isNotEmpty) const SizedBox(height: 14),
+          if (infoText != null) ...[
+            Text(
+              infoText,
+              style: const TextStyle(
+                fontSize: 14,
+                color: Colors.black87,
+                height: 1.7,
+              ),
+              textAlign: TextAlign.justify,
+            ),
+          ],
+          if (links.isNotEmpty) ...[
+            if (infoText != null) const SizedBox(height: 14),
+            Text(
+              'Click a button below to learn more about this bird.',
+              style: const TextStyle(
+                fontSize: 14,
+                color: Colors.black54,
+                height: 1.6,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: links.map((linkItem) {
+                return _buildLinkButton(
+                  linkItem['label'] ?? 'Learn More',
+                  linkItem['url']!,
+                );
+              }).toList(),
+            ),
+          ],
+        ],
       ),
     );
+  }
+
+  Widget _buildLinkButton(String label, String url) {
+    final bool isPdf = url.toLowerCase().endsWith('.pdf');
+    final icon = isPdf ? Icons.picture_as_pdf : Icons.link;
+    final displayLabel = isPdf && label == 'Learn More' ? 'Open PDF' : label;
+
+    return Material(
+      color: denrPrimaryGreen,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => _openExternalLink(url),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: Colors.white, size: 18),
+              const SizedBox(width: 8),
+              Text(
+                displayLabel,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openExternalLink(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Invalid link')));
+      }
+      return;
+    }
+
+    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Unable to open link')));
+      }
+    }
   }
 
   Widget _infoSection(String title, String? content, IconData icon) {
@@ -295,14 +527,27 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
             children: [
               Icon(icon, size: 20, color: denrPrimaryGreen),
               const SizedBox(width: 12),
-              Text(title.toUpperCase(), 
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: denrDarkGreen, letterSpacing: 1.0)),
+              Text(
+                title.toUpperCase(),
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                  color: denrDarkGreen,
+                  letterSpacing: 1.0,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
-          Text(display,
-            style: TextStyle(fontSize: 16, height: 1.7, color: Colors.blueGrey[900]),
-            textAlign: TextAlign.justify),
+          Text(
+            display,
+            style: TextStyle(
+              fontSize: 16,
+              height: 1.7,
+              color: Colors.blueGrey[900],
+            ),
+            textAlign: TextAlign.justify,
+          ),
         ],
       ),
     );
@@ -315,7 +560,13 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
       decoration: BoxDecoration(
         color: denrDarkGreen,
         borderRadius: BorderRadius.circular(25),
-        boxShadow: [BoxShadow(color: denrDarkGreen.withOpacity(0.3), blurRadius: 20, offset: const Offset(0, 10))]
+        boxShadow: [
+          BoxShadow(
+            color: denrDarkGreen.withOpacity(0.3),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -323,13 +574,30 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
           if (b.containsKey("behavior")) ...[
             Row(
               children: [
-                const Icon(Icons.tips_and_updates, color: learningGold, size: 20),
+                const Icon(
+                  Icons.tips_and_updates,
+                  color: learningGold,
+                  size: 20,
+                ),
                 const SizedBox(width: 10),
-                Text(tr('behavior'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                Text(
+                  tr('behavior'),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 10),
-            Text(tr(b["behavior"] ?? ""), style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.5)),
+            Text(
+              tr(b["behavior"] ?? ""),
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 15,
+                height: 1.5,
+              ),
+            ),
           ],
           if (b.containsKey("diet")) ...[
             const SizedBox(height: 20),
@@ -337,11 +605,24 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
               children: [
                 const Icon(Icons.restaurant, color: learningGold, size: 20),
                 const SizedBox(width: 10),
-                Text(tr('diet'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                Text(
+                  tr('diet'),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 10),
-            Text(tr(b["diet"] ?? ""), style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.5)),
+            Text(
+              tr(b["diet"] ?? ""),
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 15,
+                height: 1.5,
+              ),
+            ),
           ],
         ],
       ),
@@ -355,15 +636,35 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.grey.shade100),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 10, offset: const Offset(0, 4))]
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, color: denrPrimaryGreen, size: 22),
           const SizedBox(height: 12),
-          Text(label, style: const TextStyle(fontSize: 11, color: Colors.black54, fontWeight: FontWeight.w600)),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.bold, color: denrDarkGreen, fontSize: 14)),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 11,
+              color: Colors.black54,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            value,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              color: denrDarkGreen,
+              fontSize: 14,
+            ),
+          ),
         ],
       ),
     );
