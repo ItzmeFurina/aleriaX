@@ -306,7 +306,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       Align(
                         alignment: Alignment.topRight,
                         child: Padding(
-                          padding: const EdgeInsets.only(right: 8),
+                          padding: const EdgeInsets.only(right: 18, top: 14),
                           child: LanguageSelector(key: ValueKey(context.locale.languageCode)),
                         ),
                       ),

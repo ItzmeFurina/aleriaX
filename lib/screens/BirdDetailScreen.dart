@@ -4,6 +4,40 @@ import 'package:animate_do/animate_do.dart'; // Ginamit natin ito!
 import 'package:easy_localization/easy_localization.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+class BirdImageSource {
+  final String author;
+  final String platform;
+  final String license;
+  final String url;
+
+  const BirdImageSource({
+    required this.author,
+    required this.platform,
+    required this.license,
+    required this.url,
+  });
+
+  bool get hasUrl => url.isNotEmpty;
+
+  static BirdImageSource? fromMap(Map<dynamic, dynamic> data) {
+    final author = data['author']?.toString().trim() ?? '';
+    final platform = data['platform']?.toString().trim() ?? '';
+    final license = data['license']?.toString().trim() ?? '';
+    final url = data['url']?.toString().trim() ?? '';
+
+    if (author.isEmpty && platform.isEmpty && license.isEmpty && url.isEmpty) {
+      return null;
+    }
+
+    return BirdImageSource(
+      author: author,
+      platform: platform,
+      license: license,
+      url: url,
+    );
+  }
+}
+
 class BirdDetailScreen extends StatefulWidget {
   final Map<String, dynamic> bird;
   const BirdDetailScreen({super.key, required this.bird});
@@ -68,12 +102,52 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                       onPageChanged: (index) =>
                           setState(() => _currentPage = index),
                       itemBuilder: (context, index) {
-                        return Center(
-                          child: Image.asset(
-                            imageList[index],
-                            fit: BoxFit.contain,
-                            width: double.infinity,
-                          ),
+                        final imageSource = _imageSourceForIndex(b, index);
+                        return Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Center(
+                              child: Image.asset(
+                                imageList[index],
+                                fit: BoxFit.contain,
+                                width: double.infinity,
+                              ),
+                            ),
+                            if (imageSource != null)
+                              Positioned(
+                                right: 16,
+                                bottom: 80,
+                                child: Tooltip(
+                                  message: 'Image source',
+                                  child: OutlinedButton.icon(
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: Colors.white,
+                                      side: const BorderSide(
+                                        color: Colors.white70,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 8,
+                                      ),
+                                      backgroundColor: Colors.black45,
+                                    ),
+                                    icon: const Icon(
+                                      Icons.open_in_new,
+                                      size: 16,
+                                    ),
+                                    label: const Text(
+                                      'Source',
+                                      style: TextStyle(fontSize: 12),
+                                    ),
+                                    onPressed: () =>
+                                        _showImageSourceDetails(imageSource),
+                                  ),
+                                ),
+                              ),
+                          ],
                         );
                       },
                     ),
@@ -290,6 +364,118 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
           ),
         );
       }),
+    );
+  }
+
+  BirdImageSource? _imageSourceForIndex(Map<String, dynamic> bird, int index) {
+    final rawSource = bird['imageSource'];
+    if (rawSource == null) return null;
+
+    if (rawSource is Map) {
+      return BirdImageSource.fromMap(rawSource);
+    }
+
+    if (rawSource is List) {
+      if (index >= 0 && index < rawSource.length) {
+        final item = rawSource[index];
+        if (item is Map) {
+          return BirdImageSource.fromMap(item);
+        }
+      }
+      if (rawSource.isNotEmpty && rawSource.first is Map) {
+        return BirdImageSource.fromMap(rawSource.first as Map);
+      }
+    }
+    return null;
+  }
+
+  Future<void> _showImageSourceDetails(BirdImageSource source) async {
+    if (!mounted) return;
+
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      backgroundColor: Colors.white,
+      builder: (context) {
+        return Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(24),
+              topRight: Radius.circular(24),
+            ),
+          ),
+          padding: const EdgeInsets.fromLTRB(24, 18, 24, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 40,
+                height: 4,
+                margin: const EdgeInsets.only(bottom: 18),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              Text(
+                'Image Source',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: denrDarkGreen,
+                ),
+              ),
+              const SizedBox(height: 16),
+              RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey[800],
+                    height: 1.4,
+                  ),
+                  children: [
+                    TextSpan(
+                      text: 'Photo by: ',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: Colors.grey[850],
+                      ),
+                    ),
+                    TextSpan(
+                      text:
+                          "${source.author.isNotEmpty ? source.author : 'Unknown'} · ${source.platform.isNotEmpty ? source.platform : 'Unknown'}",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.grey[900],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                source.license.isNotEmpty
+                    ? (source.license.contains('4.0')
+                        ? source.license
+                        : '${source.license} 4.0')
+                    : 'Unknown License',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey[700],
+                  fontWeight: FontWeight.w600,
+                  height: 1.5,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 

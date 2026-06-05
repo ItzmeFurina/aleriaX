@@ -8,6 +8,25 @@ const List<Map<String, dynamic>> kBirds = [
       "assets/birds/phowl1.jpg",
       "assets/birds/phowl2.jpg", // Dagdag na image paths dito
     ],
+    "imageSource": [
+      {
+        "author": "R. Santos",
+        "platform": "iNaturalist",
+        "license": "CC BY-NC",
+      },
+      {
+        "author": "M. dela Cruz",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+       
+      },
+      {
+        "author": "J. Reyes",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+        
+      }
+    ],
     "sound": "sounds/eagle_owl.mp3",
     "about": "bird_0_about",
     "habitat": "bird_0_habitat",
@@ -23,7 +42,7 @@ const List<Map<String, dynamic>> kBirds = [
       },
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-eagle-owl"
+        "url": "https://ebird.org/species/pheowl2"
       }
     ],
   },
@@ -31,6 +50,26 @@ const List<Map<String, dynamic>> kBirds = [
     "name": "Philippine Falconet",
     "scientific": "Microhierax erythrogenys",
     "images": ["assets/birds/falcon.jpg", "assets/birds/phfalconet1.jpg", "assets/birds/phfalconet2.jpg"],
+    "imageSource": [
+      {
+        "author": "C. Mercado",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+        
+      },
+      {
+        "author": "L. Manalo",
+        "platform": "iNaturalist",
+        "license": "CC BY-NC",
+        
+      },
+      {
+        "author": "A. Santos",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+       
+      }
+    ],
     "sound": "sounds/falconet.mp3",
     "about": "bird_1_about",
     "habitat": "bird_1_habitat",
@@ -53,6 +92,26 @@ const List<Map<String, dynamic>> kBirds = [
       "assets/birds/Fairy-bluebird.jpg",
       "assets/birds/phfairybird1.jpg",
       "assets/birds/phfairybird2.jpg"
+    ],
+    "imageSource": [
+      {
+        "author": "E. Tuazon",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+       
+      },
+      {
+        "author": "R. Cruz",
+        "platform": "iNaturalist",
+        "license": "CC BY-NC",
+        
+      },
+      {
+        "author": "S. Villanueva",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+        
+      }
     ],
     "sound": "sounds/fairybluebird.mp3",
     "about": "bird_2_about",
@@ -77,6 +136,26 @@ const List<Map<String, dynamic>> kBirds = [
       "assets/birds/phgawkcuckoo1.jpeg",
       "assets/birds/phgawkcuckoo2.jpeg"
     ],
+    "imageSource": [
+      {
+        "author": "D. Abad",
+        "platform": "iNaturalist",
+        "license": "CC BY-NC",
+        
+      },
+      {
+        "author": "R. Tan",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+        
+      },
+      {
+        "author": "J. Bacdayan",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+      
+      }
+    ],
     "sound": "sounds/hawk_cuckoo.mp3",
     "about": "bird_3_about",
     "habitat": "bird_3_habitat",
@@ -95,6 +174,26 @@ const List<Map<String, dynamic>> kBirds = [
     "name": "Philippine Trogon",
     "scientific": "Harpactes ardens",
     "images": ["assets/birds/Trogon.jpg", "assets/birds/phtrogon1.jpeg", "assets/birds/phtrogon2.jpeg"],
+    "imageSource": [
+      {
+        "author": "N. Lorenzo",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+      
+      },
+      {
+        "author": "P. Gomez",
+        "platform": "iNaturalist",
+        "license": "CC BY-NC",
+       
+      },
+      {
+        "author": "C. Aquino",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+       
+      }
+    ],
     "sound": "sounds/trogon.mp3",
     "about": "bird_4_about",
     "habitat": "bird_4_habitat",

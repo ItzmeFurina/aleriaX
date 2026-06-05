@@ -39,25 +39,46 @@ class _LanguageSelectorState extends State<LanguageSelector> {
   @override
   Widget build(BuildContext context) {
     final currentLocale = context.locale.languageCode;
+    final String langCode = currentLocale == 'tl' ? 'TL' : 'EN';
+    
     return PopupMenuButton<Locale>(
       tooltip: tr('language'),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       onSelected: (locale) async {
         await _changeLanguage(locale);
       },
       itemBuilder: (context) => [
-        PopupMenuItem(value: const Locale('en'), child: Text(tr('english'))),
-        PopupMenuItem(value: const Locale('tl'), child: Text(tr('tagalog'))),
+        PopupMenuItem(
+          value: const Locale('en'),
+          child: Row(
+            children: [
+              const Icon(Icons.language, size: 18, color: Color(0xFF006400)),
+              const SizedBox(width: 10),
+              Text(tr('english')),
+            ],
+          ),
+        ),
+        PopupMenuItem(
+          value: const Locale('tl'),
+          child: Row(
+            children: [
+              const Icon(Icons.language, size: 18, color: Color(0xFF006400)),
+              const SizedBox(width: 10),
+              Text(tr('tagalog')),
+            ],
+          ),
+        ),
       ],
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color.fromARGB(255, 255, 255, 255), width: 1.5),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 10,
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 12,
               offset: const Offset(0, 2),
             ),
           ],
@@ -65,13 +86,15 @@ class _LanguageSelectorState extends State<LanguageSelector> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.language, color: Color(0xFF006400), size: 20),
-            const SizedBox(width: 8),
+            const Icon(Icons.language, color: Color(0xFF006400), size: 16),
+            const SizedBox(width: 6),
             Text(
-              currentLocale == 'tl' ? tr('tagalog') : tr('english'),
+              langCode,
               style: const TextStyle(
                 color: Color(0xFF006400),
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
+                fontSize: 12,
+                letterSpacing: 0.5,
               ),
             ),
           ],

@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:video_player/video_player.dart';
 import 'package:chewie/chewie.dart';
 
+
 class VideosScreen extends StatelessWidget {
   const VideosScreen({super.key});
 
@@ -23,9 +24,9 @@ class VideosScreen extends StatelessWidget {
         "descKey": "video_1_desc",
         "title": "Bird Watching Basics",
         "thumbnail": "assets/image/birdwatch.jpg",
-        "desc": "Master the art of spotting avian species with professional gear.",
-        "duration": "00:04",
-        "videoUrl": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+        "desc": "Master the art of spotting avian species.",
+        "duration": "3:43",
+        "videoUrl": "assets/mp4/birdwatching.mp4", // <-- Palitan mo ng totoong file name mo
       },
       {
         "id": 2,
