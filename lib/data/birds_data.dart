@@ -58,15 +58,15 @@ const List<Map<String, dynamic>> kBirds = [
         
       },
       {
-        "author": "L. Manalo",
+        "author": "Forest Botial-Jarvis",
         "platform": "iNaturalist",
-        "license": "CC BY-NC",
+        "license": "CC BY 4.0",
         
       },
       {
-        "author": "A. Santos",
+        "author": "Pauline Carmel Joy Eje",
         "platform": "iNaturalist",
-        "license": "CC BY",
+        "license": "CC BY 4.0",
        
       }
     ],
@@ -101,15 +101,15 @@ const List<Map<String, dynamic>> kBirds = [
        
       },
       {
-        "author": "R. Cruz",
+        "author": "Forest Botial-Jarvis",
         "platform": "iNaturalist",
-        "license": "CC BY-NC",
+        "license": "CC BY 4.0",
         
       },
       {
-        "author": "S. Villanueva",
+        "author": "Forest Botial-Jarvis",
         "platform": "iNaturalist",
-        "license": "CC BY",
+        "license": "CC BY 4.0",
         
       }
     ],
@@ -188,9 +188,9 @@ const List<Map<String, dynamic>> kBirds = [
        
       },
       {
-        "author": "C. Aquino",
+        "author": "Forest Botial-Jarvis",
         "platform": "iNaturalist",
-        "license": "CC BY",
+        "license": "CC BY 4.0",
        
       }
     ],
@@ -212,6 +212,26 @@ const List<Map<String, dynamic>> kBirds = [
     "name": "Philippine Pygmy Woodpecker",
     "scientific": "Yungipicus maculatus",
     "images": ["assets/birds/woodpecker.jpg", "assets/birds/phwoodpecker1.jpg", "assets/birds/phwoodpecker2.jpg"],
+    "imageSource": [
+      {
+        "author": "N. Lorenzo",
+        "platform": "iNaturalist",
+        "license": "CC BY",
+      
+      },
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+       
+      },
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+       
+      }
+    ],
     "sound": "sounds/woodpecker.mp3",
     "about": "bird_5_about",
     "habitat": "bird_5_habitat",
