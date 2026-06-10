@@ -1,29 +1,29 @@
 // Centralized bird data for BirdGalleryScreen and BirdDetailScreen
 const List<Map<String, dynamic>> kBirds = [
   {
-    "name": "Philippine Eagle-Owl",
-    "scientific": "Ketupa philippensis",
+    "name": "Philippine Drongo-cuckoo",
+    "scientific": "Surniculus	veluntinus chalybaeus",
     "images": [
-      "assets/birds/phOwl.jpg",
-      "assets/birds/phowl1.jpg",
-      "assets/birds/phowl2.jpg", // Dagdag na image paths dito
+      "assets/birds/Philippine_Drongo-Cuckoo2.jpg",
+      "assets/birds/Philippine_Drongo-Cuckoo.jpg",
+      "assets/birds/Philippine_Drongo-Cuckoo-1.jpg", // Dagdag na image paths dito
     ],
     "imageSource": [
       {
-        "author": "R. Santos",
-        "platform": "iNaturalist",
-        "license": "CC BY-NC",
+        "author": "Francesco Veronesi",
+        "platform": "Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
       },
       {
-        "author": "M. dela Cruz",
+        "author": "Forest Botial-Jarvis",
         "platform": "iNaturalist",
-        "license": "CC BY",
+        "license": "CC BY 4.0",
        
       },
       {
-        "author": "J. Reyes",
+        "author": "Forest Botial-Jarvis",
         "platform": "iNaturalist",
-        "license": "CC BY",
+        "license": "CC BY 4.0",
         
       }
     ],
@@ -33,13 +33,10 @@ const List<Map<String, dynamic>> kBirds = [
     "description": "bird_0_description",
     "behavior": "bird_0_behavior",
     "conservation": "bird_0_conservation",
-    "status": "Vulnerable",
-    "family": "Strigidae",
+    "status": "Least Concern",
+    "recencyStatus": "Endemic",
+    "family": "Cuculidae",
     "links": [
-      {
-        "label": "Watch Video",
-        "url": "https://youtube.com/shorts/t4RwVBoiIOY?si=NenMyEJv6dste68b"
-      },
       {
         "label": "More Info",
         "url": "https://ebird.org/species/pheowl2"
@@ -77,6 +74,7 @@ const List<Map<String, dynamic>> kBirds = [
     "behavior": "bird_1_behavior",
     "diet": "bird_1_diet",
     "status": "Least Concern",
+    "recencyStatus": "Resident",
     "family": "Falconidae",
     "links": [
       {
@@ -120,6 +118,7 @@ const List<Map<String, dynamic>> kBirds = [
     "behavior": "bird_2_behavior",
     "cultural": "bird_2_cultural",
     "status": "Near Threatened",
+    "recencyStatus": "Resident",
     "family": "Irenidae",
     "links": [
       {
@@ -162,6 +161,7 @@ const List<Map<String, dynamic>> kBirds = [
     "description": "bird_3_description",
     "behavior": "bird_3_behavior",
     "status": "Least Concern",
+    "recencyStatus": "Resident",
     "family": "Cuculidae",
     "links": [
       {
@@ -173,18 +173,18 @@ const List<Map<String, dynamic>> kBirds = [
   {
     "name": "Philippine Trogon",
     "scientific": "Harpactes ardens",
-    "images": ["assets/birds/Trogon.jpg", "assets/birds/phtrogon1.jpeg", "assets/birds/phtrogon2.jpeg"],
+    "images": ["assets/birds/Philippine_Trogon_1.jpg", "assets/birds/phtrogon1.jpeg", "assets/birds/phtrogon2.jpeg"],
     "imageSource": [
       {
-        "author": "N. Lorenzo",
+        "author": "Ben Costamagna",
         "platform": "iNaturalist",
-        "license": "CC BY",
+        "license": "CC BY 4.0",
       
       },
       {
-        "author": "P. Gomez",
+        "author": "Forest Botial-Jarvis",
         "platform": "iNaturalist",
-        "license": "CC BY-NC",
+        "license": "CC BY 4.0",
        
       },
       {
@@ -200,6 +200,7 @@ const List<Map<String, dynamic>> kBirds = [
     "description": "bird_4_description",
     "behavior": "bird_4_behavior",
     "status": "Least Concern",
+    "recencyStatus": "Endemic",
     "family": "Trogonidae",
     "links": [
       {
@@ -210,13 +211,13 @@ const List<Map<String, dynamic>> kBirds = [
   },
   {
     "name": "Philippine Pygmy Woodpecker",
-    "scientific": "Yungipicus maculatus",
-    "images": ["assets/birds/woodpecker.jpg", "assets/birds/phwoodpecker1.jpg", "assets/birds/phwoodpecker2.jpg"],
+    "scientific": "Dendrocopos maculatus",
+    "images": ["assets/birds/Philippine_Pygmy_Woodpecker1.jpeg", "assets/birds/phwoodpecker1.jpg", "assets/birds/phwoodpecker2.jpg"],
     "imageSource": [
       {
-        "author": "N. Lorenzo",
+        "author": "Pauline Carmel Joy Eje",
         "platform": "iNaturalist",
-        "license": "CC BY",
+        "license": "CC BY 4.0",
       
       },
       {
@@ -238,6 +239,7 @@ const List<Map<String, dynamic>> kBirds = [
     "description": "bird_5_description",
     "behavior": "bird_5_behavior",
     "status": "Least Concern",
+    "recencyStatus": "Endemic",
     "family": "Picidae",
     "links": [
       {

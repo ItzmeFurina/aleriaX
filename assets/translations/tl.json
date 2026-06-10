@@ -294,7 +294,7 @@
   "gallery_banner_caption": "Protektahan ang aming mga pakpak, pangalagaan ang aming kinabukasan.",
   "gallery_section_title": "Mt-Palay-Palay Avian Species",
   "unknown_bird": "UNKNOWN BIRD",
-  "story_origin": "Ang Kuwento at Pinagmulan",
+  "story_origin": "Impormasyon sa Ibon",
   "natural_habitat": "Tirahan ng Kalikasan",
   "physical_characteristics": "Mga Pisikal na Katangian",
   "cultural_significance": "Kultural na Kahalagahan",
@@ -307,10 +307,13 @@
   "least concern": "Least Concern",
   "near threatened": "Near Threatened",
   "critically endangered": "Critically Endangered",
-  "bird_0_about": "Ang Philippine eagle-owl (Ketupa philippensis) ang pinakamalaking kuwago sa Pilipinas at itinuturing na vulnerable. Ito ay endemic sa bansa at matatagpuan sa mga lowland na kagubatan sa Luzon, Samar, Bohol, Leyte, at Mindanao.",
-  "bird_0_habitat": "Ang Philippine eagle-owl ay naninirahan sa gilid ng kagubatan malapit sa mga sapa. Kadalasang nagpapahinga sa puno sa araw at nangingaso ng maliliit na vertebrate sa dapithapon. Kahit pinakamalaki sa Pilipinas, kabilang ito sa pinakamaliit sa genus na Ketupa.",
-  "bird_0_description": "Ang kuwago ay may mainit na kayumangging balahibo na may mas madilim na marka at mas magaang tiyan. May dilaw na mata at may mga tuka na parang tainga, kahawig ng buffy fish-owl. Bahagyang mas malaki ang mga babae kaysa sa lalaki.",
-  "bird_0_behavior": "Kakaunti lamang ang nalalaman dahil sa pagiging lihim nito. Ipinapakita ng malalakas nitong paa na pinapakain nito ang maliliit na mammal at ibon. Naglalatag ito ng isang itlog bawat pako, na may incubation period na humigit-kumulang 35 araw.",
+  "bird_0_about": "Isang katamtamang-liit na ibong-gubat na endemic sa Pilipinas, na kilala sa purong itim at makintab na balahibo at medyo nakabukang buntot. Kahit kamukha nito ang Balicassiao at Hair-crested Drongo, mas maliit ito at may mas manipis at pababang kurbang tuka. Sikat din ito sa kanyang natatanging paakyat na huni at sa kakaibang papel nito sa kalikasan bilang isang nest parasite.",
+  
+  "bird_0_habitat": "Nakatira ang uri ng ibong ito sa mga lowland forest at sa mga gilid ng gubat, kung saan madalas silang makita sa canopy (itaas na bahagi ng mga puno) at sa gitnang bahagi ng kagubatan. Matatagpuan sila sa parehong primary at secondary forests sa iba't ibang panig ng Pilipinas, kabilang ang Luzon, Mindoro, at Mindanao.",
+  
+  "bird_0_description": "Isang balingkinitang ibon na may tila pelus na asul-itim (velvety blue-black) na ilalim na bahagi ng katawan, at makintab na asul-itim na mga pakpak at buntot. May katamtamang-liit itong build at bahagyang may hati o nakabukang buntot, pero wala itong malalim na hati na katangian ng mga totoong drongo. Ang tuka nito ay itim, manipis, at medyo nakakurba pababa, habang ang mga mata naman nito ay kulay dark brown.",
+  
+  "bird_0_behavior": "Naghahanap ito ng mga insekto sa forest canopy. Madalas itong mapag-isa at tago sa paningin kahit na medyo madaling mapansin ang huni nito. Kilala ito bilang isang nest parasite, ibig sabihin ay nangingitlog ito sa pugad ng ibang uri ng ibon sa halip na gumawa ng sarili nitong pugad. Ang huni nito ay serye ng mga paakyat na sipol, na madalas binubuo ng 5 hanggang 9 na matitinis na nota depende sa partikular na isla o rehiyon nito.",
   
   "bird_1_about": "Ang Philippine Falconet ay isa sa pinakamaliit na ibon ng prey sa mundo. Makikita lamang ito sa Pilipinas, karaniwang sa gilid ng kagubatan kung saan nangingaso ito ng mga lumilipad na insekto. Nagnininggis ito sa lumang butas ng woodpecker.",
   "bird_1_habitat": "Ang Philippine Falconet ay nabubuhay sa tropikal na lowland na kagubatan. Makikita ito sa Luzon, Mindoro, Negros, Bohol, Catanduanes, Samar, Leyte, at Mindanao. Madalas itong nauupo sa matataas na sanga.",
@@ -326,12 +329,15 @@
   "bird_3_habitat": "Mga kagubatan at gilid ng tirahan. Madalas naririnig ngunit mahirap makita dahil sa camouflage.",
   "bird_3_description": "May kulay abo-kayumangging itaas na bahagi at bahagyang marka sa dibdib na kahawig ng mga maliliit na lawin.",
   "bird_3_behavior": "Lihim at nag-iisa na mga ibon na karamihan ng oras ay nakatagong sa mga dahon. Napakahusay na mga imitador ng tawag ng lawin, na tumutulong sa kanila na maiwasan ang mga predador. Aktibo sa umaga at gabi, kumakain sila ng mga insekto at maliliit na reptilya. Ang kanilang mataas na tunog na parang lawin ay ang pinakakilalang feature, madalas naririnig kaysa makita.",
-  "bird_4_about": "Isa sa pinakamakulay na ibon sa Pilipinas. Madalas itong inuugnay sa mitikal na Ibong Adarna.",
-  "bird_4_habitat": "Malalalim na pangunahing kagubatan. Mahiyain ang mga ibon na ito at kadalasang nakaupo nang tahimik nang matagal.",
-  "bird_4_description": "Ang mga lalaki ay may matingkad na rosas-pulang dibdib at pink na ulo. Karamihan sa mga babae ay kayumanggi na may dilaw-orensyang tiyan.",
-  "bird_4_behavior": "Mahiyain at nakatagong mga ibon na mas gusto na manatiling tahimik sa malalim na kagubatan. Nanghuhuli sila ng mga insekto sa pamamagitan ng pagtanggal mula sa mga dahon at sanga. Karaniwang nag-iisa o magkasapi, kumakain sila ng insekto, caterpillar, at minsan maliit na prutas. Mas maraming naririnig kaysa makita, na gumagawa ng liriko na tawag.",
-  "bird_5_about": "Napakaliit na woodpecker na endemic sa Pilipinas. Madalas itong nakikita sa mga mixed-species feeding flock.",
-  "bird_5_habitat": "Matatagpuan sa mga kagubatan, plantasyon, at kahit sa mga hardin na may sapat na puno.",
-  "bird_5_description": "Maliit na ibon na may itim at puting guhit sa likod. May maliit na pulang tuldok sa likod ng ulo ang mga lalaki.",
-  "bird_5_behavior": "Aktibo at energetic na mga naghahanap ng pagkain na umakyat ng mabilis sa mga puno at sanga na naghahanap ng mga insekto sa sulok ng balat. Madalas makita sa mixed-species feeding flocks na gumagalaw sa kinabukasan ng puno. Tumutok at sumusubok sa balat ngunit hindi tumutunog tulad ng mas malaking woodpecker. Ang mga social na ibon na nakikipag-ugnayan sa pamamagit ng malambot na tawag habang patuloy na naghahanap."
+"bird_4_about": "Isang katamtamang laki na ibon na may mahabang buntot na madaling makilala. Ito ang nag-iisang trogon species na matatagpuan sa Pilipinas.",
+"bird_4_habitat": "Nakatira sa mababang gubat at kabundukan, pati sa mga gubat na muling tumutubo pagkatapos masira o putulin. Mas madalas silang nasa mas mababang bahagi ng gubat na may lilim, kadalasang nakadapo sa baging o sanga mga 5 hanggang 10 metro mula sa lupa.",
+"bird_4_description": "Parehong lalaki at babae ay may brown na likod, may guhit na pakpak, puti sa ilalim ng buntot, dilaw na tuka, at asul na balat sa paligid ng mata. Mas makulay ang lalaki na may itim na ulo, pink na dibdib, at pulang tiyan. Ang babae naman ay mas simple ang kulay, olive-brown ang ulo at dilaw-berde ang katawan.",
+"bird_4_behavior": "Karaniwang nag-iisa o pares kung makita. Mahilig silang manatiling tahimik sa mga baging o sanga sa lilim bago biglang lumipad para kumuha ng prutas sa kalapit na puno. Ang huni nila ay malambing na pababang tunog na bumibilis sa simula at bumabagal sa dulo.",
+  "bird_5_about": "Ang pinakamaliit na woodpecker sa Pilipinas na madaling makilala dahil walang ibang katulad na kasing-laki nito sa kanyang teritoryo. Isa itong endemic na ibon na madalas makikitang sumasama sa mga mixed-species feeding flocks.",
+  
+  "bird_5_habitat": "Matatagpuan sa mga lowland, foothill, at montane forest, pati na rin sa mga gilid ng gubat at mga bukas na kakahuyan. Aktibo nitong ginagalawan ang iba't ibang bahagi ng gubat mula sa understory hanggang sa itaas na bahagi ng canopy.",
+  
+  "bird_5_description": "Isang maliit na woodpecker na may katangiang madilim na kulay-tsokolate (dark brown) sa itaas na bahagi na may mga puting guhit sa likod at puting banda sa ulo. Mayroon itong puti at may batik-batik (speckled) na ilalim na bahagi na umaabot sa tila bigoteng guhit sa mukha. Ang mga lalaki ay may natatanging pulang marka sa likod ng ulo.",
+  
+  "bird_5_behavior": "Isang ibon na umaakyat sa mga puno at sanga para maghanap ng pagkain, at madalas na sumasama sa grupo ng iba pang uri ng ibon. Nakikipag-ugnayan ito gamit ang isang matalas at solong tunog na 'pilt', o isang mabilis at papuputol-putol na huni na tumatagal ng mga 2.3 segundo at medyo pababa ang tono. Gaya ng ibang mga woodpecker, nakikipag-ugnayan din ito sa pamamagitan ng pagda-drum sa mga puno."
 }

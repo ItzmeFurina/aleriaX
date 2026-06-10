@@ -10,6 +10,11 @@ class BirdImageSource {
   final String license;
   final String url;
 
+  static String displayLicense(String license) {
+    final normalized = license.trim();
+    return normalized.isNotEmpty ? normalized : 'Unknown License';
+  }
+
   const BirdImageSource({
     required this.author,
     required this.platform,
@@ -247,8 +252,9 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: _factBox(
-                                    tr('order'),
-                                    "Psittaciformes",
+                                    'Residency Status',
+                                    (b['recencyStatus'] ?? b['status'] ?? 'N/A')
+                                        .toString(),
                                     Icons.auto_awesome_motion,
                                   ),
                                 ),
@@ -460,11 +466,7 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                source.license.isNotEmpty
-                    ? (source.license.contains('4.0')
-                        ? source.license
-                        : '${source.license} 4.0')
-                    : 'Unknown License',
+                BirdImageSource.displayLicense(source.license),
                 style: TextStyle(
                   fontSize: 14,
                   color: Colors.grey[700],

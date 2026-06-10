@@ -293,7 +293,7 @@
   "gallery_banner_caption": "Protect our wings, preserve our future.",
   "gallery_section_title": "Mt-Palay-Palay Avian Species",
   "unknown_bird": "UNKNOWN BIRD",
-  "story_origin": "The Story & Origin",
+  "story_origin": "About the Bird",
   "natural_habitat": "Natural Habitat",
   "physical_characteristics": "Physical Characteristics",
   "cultural_significance": "Cultural Significance",
@@ -306,10 +306,15 @@
   "least concern": "Least Concern",
   "near threatened": "Near Threatened",
   "critically endangered": "Critically Endangered",
-  "bird_0_about": "The Philippine eagle-owl (Ketupa philippensis) is the largest owl in the Philippines and is considered a vulnerable species. It is endemic to the country and is found in lowland forests across Luzon, Samar, Bohol, Leyte, and Mindanao.",
-  "bird_0_habitat": "The Philippine eagle-owl inhabits forest edges near streams. It usually rests in trees during the day and hunts small vertebrates at dusk. Although the largest owl in the Philippines, it is among the smallest in the genus Ketupa.",
-  "bird_0_description": "This owl has warm brown feathers with darker markings and a lighter belly. It has yellow eyes and tufted ears, closely resembling the buffy fish-owl. Females are slightly larger than males.",
-  "bird_0_behavior": "Little is known due to its secretive nature. Its strong feet suggest that it feeds on small mammals and birds. It lays one egg per clutch, with an incubation period of about 35 days.",
+ 
+  "bird_0_about": "A medium-small forest bird endemic to the Philippines, characterized by its entirely black, glossy plumage and slightly flared tail. While it closely resembles the Balicassiao and Hair-crested Drongo, it is smaller with a thinner, decurved bill. It is recognized by its distinctive rising whistled song and its interesting ecological role as a nest parasite.",
+  
+  "bird_0_habitat": "This species inhabits lowland forests and forest edges, typically found within the canopy and middle story. It is found in primary and secondary forest growth across various regions in the Philippines, including Luzon, Mindoro, and Mindanao.",
+  
+  "bird_0_description": "A slender bird with velvety blue-black underparts and glossy bluish-black wings and tail. It features a medium-small build and a slightly forked or flared tail, lacking the deep fork typical of true drongos. The bill is black, slender, and slightly decurved, while the eyes are dark brown.",
+  
+  "bird_0_behavior": "It forages for insects within the forest canopy and is usually solitary and secretive despite having a conspicuous call. It is a known nest parasite, meaning it lays its eggs in the nests of other bird species rather than building its own. Its vocalization is a series of ascending whistled notes, often consisting of 5 to 9 shrill notes depending on the specific island race.",
+
   
   "bird_1_about": "The Philippine Falconet is one of the smallest birds of prey in the world. It is found only in the Philippines, usually near forest edges where it hunts flying insects. It nests in old woodpecker holes.",
   "bird_1_habitat": "The Philippine Falconet lives in tropical lowland forests. It can be found in Luzon, Mindoro, Negros, Bohol, Catanduanes, Samar, Leyte, and Mindanao. It often perches on tall branches.",
@@ -325,12 +330,12 @@
   "bird_3_habitat": "Forests and edge habitats. Often heard but difficult to see due to its camouflage.",
   "bird_3_description": "Greyish-brown upperparts with a streaked breast that resembles the pattern of small hawks.",
   "bird_3_behavior": "Secretive and solitary birds that spend most of their time hidden in foliage. They are excellent mimics of hawk calls, which helps them avoid predators. Active at dusk and dawn, they feed on insects and small reptiles. Their high-pitched, hawk-like calls are their most recognizable feature, often heard more than they are seen.",
-  "bird_4_about": "One of the most colorful birds in the Philippines. It is often associated with the mythical Ibong Adarna.",
-  "bird_4_habitat": "Deep primary forests. They are shy birds that sit motionless for long periods.",
-  "bird_4_description": "Males have a brilliant rose-red breast and pink head. Females are mostly brown with a yellow-orange belly.",
-  "bird_4_behavior": "Shy and elusive birds that prefer to remain still and quiet in dense forest canopy. They hunt for insects by gleaning from leaves and branches. Typically solitary or in pairs, they feed on insects, caterpillars, and occasionally small fruits. They are more often heard than seen, producing soft melodious calls.",
-  "bird_5_about": "A very small woodpecker endemic to the Philippines. It is frequently seen in mixed-species feeding flocks.",
-  "bird_5_habitat": "Found in forests, plantations, and even gardens with enough trees.",
-  "bird_5_description": "Small bird with black and white barred back. Males have a tiny red spot on the back of the head.",
-  "bird_5_behavior": "Active and energetic foragers that climb rapidly up tree trunks and branches seeking insects in bark crevices. Often seen in mixed-species feeding flocks moving through the canopy. They tap and probe at bark but do not drum like larger woodpeckers. Social birds that communicate with soft call notes while foraging continuously."
+  "bird_4_about": "A fairly large, long-tailed bird that is unmistakable to spot. It holds a unique status as the only species of trogon found in the Philippines.",
+  "bird_4_habitat": "Commonly found in lowland forests, lower mountain forests, and forests that have grown back after being cleared or damaged. They prefer to stay in the lower, shaded levels of the forest beneath the tall treetops, usually resting on vines or branches about 5 to 10 meters above the ground.",
+  "bird_4_description": "Both sexes share a brown back, barred wings, a white undertail, a yellow bill, and blue skin around the eyes. The spectacular male stands out with a black head, a pink chest, and a red belly. The female, on the other hand, has an olive-brown head and mustard-yellow underparts.",
+  "bird_4_behavior": "Usually seen alone or in pairs, they like to sit quietly on vines or branches in the shadows before flying out to grab fruit from nearby trees. Their unique song is a soft, descending series of notes that speeds up at first, then gradually slows down toward the end.",
+  "bird_5_about": "The smallest Philippine woodpecker, which is completely unmistakable as no other woodpecker of a similar size occurs within its range. It is an endemic bird that is frequently seen joining mixed-species feeding flocks.",
+  "bird_5_habitat": "Found in lowland, foothill, and montane forests, forest edges, and more open wooded areas. It actively utilizes the forest layers from the understory all the way up to the canopy.",
+  "bird_5_description": "A small woodpecker characterized by dark brown upperparts cut by white barring on the back and white bands on the head. It features white, speckled underparts that reach a dotted moustache stripe on the face. Males are distinguished by a red mark on the back of the head.",
+  "bird_5_behavior": "An active bird that climbs up tree trunks and branches to look for food, often traveling in groups with other bird species. It communicates using a sharp, single 'pilt' call or a fast, stuttering trill that lasts about 2.3 seconds and slightly drops in pitch. Like other woodpeckers, it also communicates by drumming on trees."
 }
