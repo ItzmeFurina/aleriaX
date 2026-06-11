@@ -315,20 +315,31 @@
   
   "bird_0_behavior": "Naghahanap ito ng mga insekto sa forest canopy. Madalas itong mapag-isa at tago sa paningin kahit na medyo madaling mapansin ang huni nito. Kilala ito bilang isang nest parasite, ibig sabihin ay nangingitlog ito sa pugad ng ibang uri ng ibon sa halip na gumawa ng sarili nitong pugad. Ang huni nito ay serye ng mga paakyat na sipol, na madalas binubuo ng 5 hanggang 9 na matitinis na nota depende sa partikular na isla o rehiyon nito.",
   
-  "bird_1_about": "Ang Philippine Falconet ay isa sa pinakamaliit na ibon ng prey sa mundo. Makikita lamang ito sa Pilipinas, karaniwang sa gilid ng kagubatan kung saan nangingaso ito ng mga lumilipad na insekto. Nagnininggis ito sa lumang butas ng woodpecker.",
-  "bird_1_habitat": "Ang Philippine Falconet ay nabubuhay sa tropikal na lowland na kagubatan. Makikita ito sa Luzon, Mindoro, Negros, Bohol, Catanduanes, Samar, Leyte, at Mindanao. Madalas itong nauupo sa matataas na sanga.",
-  "bird_1_description": "Itim ang itaas na bahagi ng katawan at puti ang mukha at leeg. Ang tiyan ay mapusyaw na buff. Mas malalaki ang mga babae at may buong itim na ilalim ng pakpak.",
-  "bird_1_behavior": "Napakabisang mga mangingisda na may kahanga-hangang agility sa paglipad. Sinusundan nila ang mga insekto gamit ang mabilis at matatalas na galaw. Kilala sila sa kanilang malakas na territorial behavior at madalas makita sa liwanag na sangitan naghihintay para sa pagdaan ng prey. Nakikipag-ugnayan sila sa pamamagitan ng mataas na tinig na tawag.",
-  "bird_1_diet": "Karamihan sa mga insekto tulad ng dragonfly, bubuyog, paru-paro, salagubang, at kumbento. Nanghuhuli sa pamamagitan ng paghabol sa mabilis na paglipad ng biktima.",
-  "bird_2_about": "Endemic na ibon na kilala bilang 'tigmamanukan' sa mitolohiyang Tagalog. Pinaniniwalaan itong mensahero ni Bathala, ang kataas-taasang diyos ng nilikha.",
-  "bird_2_habitat": "Matatagpuan sa tropikal na mamasa-masang lowland at montane na kagubatan, hanggang 1,500 metro sa taas ng dagat. Mas gusto ang primary at secondary na kagubatan.",
-  "bird_2_description": "Katamtaman hanggang medyo malaki ang ibon. Itim ang mukha, dibdib, at gilid ng pakpak, na may itim-asul na katawan, mapusyaw na asul na stripe sa bungo, patch sa pakpak, ikog, at panlabas na buntot. Maliwanag na pulang mata.",
-  "bird_2_behavior": "Ang Philippine Fairy-Bluebird ay lubhang social at vocal, karaniwang makikita sa maliit na grupo ng hanggang anim na ibon. Sila ay kumakain pangunahin ng mistletoe berry at iba pang prutas, kadalasan na nakabaliktad habang naghahanap ng pagkain. Ang mga ibon na ito ay aktibo sa itaas ng canopy, gumagawa ng mabilis na acrobatic movement sa mga puno. Ang mga ito ay umuugnayan sa panahon ng breeding, na binubuo ng maliit na cup nest sa mataas na puno ng kagubatan. Kilala sa kanilang melodious at natatanging tawag, sila ay palaging nakikipag-ugnayan sa loob ng kanilang flock. Sila ay pangunahing frugivorous ngunit pinapasalo ang kanilang diet ng mga insekto. Ang mga ibon na ito ay may kagustuhan para sa primary at secondary na kagubatan.",
-  "bird_2_cultural": "Sinasabing ginagabayan nito ang mga tao, nag-uutos kung dapat magpatuloy o huminto sa isang paglalakbay ayon sa direksyon ng paglipad. Itinuturing itong sagrado sa mga Tagalog.",
-  "bird_3_about": "Isang ibon na malapit na ginagaya ang hitsura ng lawin upang maiwasan ang mga mandaragit. Kilala ito sa matinis na tawag.",
-  "bird_3_habitat": "Mga kagubatan at gilid ng tirahan. Madalas naririnig ngunit mahirap makita dahil sa camouflage.",
-  "bird_3_description": "May kulay abo-kayumangging itaas na bahagi at bahagyang marka sa dibdib na kahawig ng mga maliliit na lawin.",
-  "bird_3_behavior": "Lihim at nag-iisa na mga ibon na karamihan ng oras ay nakatagong sa mga dahon. Napakahusay na mga imitador ng tawag ng lawin, na tumutulong sa kanila na maiwasan ang mga predador. Aktibo sa umaga at gabi, kumakain sila ng mga insekto at maliliit na reptilya. Ang kanilang mataas na tunog na parang lawin ay ang pinakakilalang feature, madalas naririnig kaysa makita.",
+  "bird_1_about": "Ang Philippine Bulbul (Hypsipetes philippinus) ay isang katamtamang laki na ibon na makikita sa kagubatan, forest edges, at mga lugar na may bagong tubo ng mga puno. Karaniwan ito at maingay, kaya madalas itong mapansin. Matatagpuan ito mula lowlands hanggang sa mahigit 2000 meters. Madalas itong makita mag-isa, maliit na grupo, o kasama sa ibang ibon sa mixed flocks.",
+
+"bird_1_habitat": "Nakatira ang Philippine Bulbul sa forest edges, secondary growth, at parehong lowland at montane forests. Maaari rin itong makita sa mas bukas na kakahuyan. Malawak ang presensya nito sa Pilipinas lalo na sa Luzon, at madalas nasa puno habang naghahanap ng pagkain kasama ang ibang ibon.",
+
+"bird_1_description": "Isang katamtamang laki na ibon na may olive-brown hanggang dark brown na kulay sa itaas at mas maputlang tiyan. May orange-brown na lalamunan at dibdib na may maliliit na guhit, dark na ulo na may bahagyang gray streaks, at medyo mahabang itim na tuka. Naiiba ito sa ibang bulbul dahil wala itong dilaw na kulay sa ilalim at mas maikli ang tuka kumpara sa iba.",
+
+"bird_1_behavior": "Ang Philippine Bulbul ay aktibo, sosyal, at maingay. Madalas itong makita mag-isa pero mas madalas sa grupo o kasama ang ibang ibon. Kumakain ito habang gumagalaw sa mga puno. Ang huni nito ay musical na may maiikling whistle na parang metal ang tunog, at minsan ay may squeals at chattering na tunog.",
+
+
+"bird_2_about": "Ang Luzon Hornbill (Penelopides manillae) ay isang karaniwang ibon sa kagubatan ng Luzon at kalapit na isla. Nakikita ito sa lowland at foothill forests hanggang mga 1500 meters. Madalas itong nasa maliliit na grupo at aktibo sa canopy ng mga puno.",
+
+"bird_2_habitat": "Nakatira ito sa lowland at foothill tropical forests, pati na rin sa forest edges at secondary growth. Madalas itong makita sa tuktok ng mga puno kung saan ito kumakain at gumagalaw.",
+
+"bird_2_description": "Isang katamtaman hanggang medyo malaking ibon pero isa sa pinakamaliit na hornbill sa Pilipinas. May itim na pakpak, buntot, at rump na may puting guhit sa buntot. Ang tuka ay maikli at may itim na marka. May asul na balat sa paligid ng mata at baba. Ang lalaki ay may maputlang ilalim at itim na pisngi, habang ang babae ay halos buong madilim ang kulay.",
+
+"bird_2_behavior": "Ang Luzon Hornbill ay sosyal at madalas makita sa maliliit na grupo. Mabilis itong lumipad na parang biglang sumisibat sa canopy ng gubat. Madalas itong nakadapo sa bukas na sanga o tuyong puno. Ang tunog nito ay matinis at ilong na parang laruan o maliit na trumpeta.",
+
+
+"bird_3_about": "Ang Philippine Coucal (Centropus viridis) ay isang malaking ibon na may mahabang buntot na nakatira sa damuhan, forest edges, at mga lugar na may kaguluhan o gubat na nabago. Madalas itong mag-isa o magkapareha at mahiyain kaya bihirang makita.",
+
+"bird_3_habitat": "Nakatira ito sa open areas, damuhan, forest edges, at mga lugar mula lowlands hanggang bundok. Madalas itong naririnig kaysa nakikita dahil mahilig itong magtago sa damuhan at halaman.",
+
+"bird_3_description": "Isang malaking ibon na halos buong itim ang katawan at may mapula o brown na pakpak. Mahaba ang buntot nito at mas malaki kumpara sa ibang coucal species. Sanay itong gumalaw sa damuhan at mababang halaman.",
+
+"bird_3_behavior": "Ang Philippine Coucal ay mahiyain at kadalasang mag-isa o pares. Kumakain ito sa lupa ng insekto at maliliit na hayop tulad ng butiki. Aktibo ito sa umaga at hapon. Ang huni nito ay malakas at paulit-ulit na parang 'wok-wok-wok' at minsan ay biglang tunog na 'jek-wok-wok'. Madalas itong marinig bago makita.",
 "bird_4_about": "Isang katamtamang laki na ibon na may mahabang buntot na madaling makilala. Ito ang nag-iisang trogon species na matatagpuan sa Pilipinas.",
 "bird_4_habitat": "Nakatira sa mababang gubat at kabundukan, pati sa mga gubat na muling tumutubo pagkatapos masira o putulin. Mas madalas silang nasa mas mababang bahagi ng gubat na may lilim, kadalasang nakadapo sa baging o sanga mga 5 hanggang 10 metro mula sa lupa.",
 "bird_4_description": "Parehong lalaki at babae ay may brown na likod, may guhit na pakpak, puti sa ilalim ng buntot, dilaw na tuka, at asul na balat sa paligid ng mata. Mas makulay ang lalaki na may itim na ulo, pink na dibdib, at pulang tiyan. Ang babae naman ay mas simple ang kulay, olive-brown ang ulo at dilaw-berde ang katawan.",
@@ -339,5 +350,33 @@
   
   "bird_5_description": "Isang maliit na woodpecker na may katangiang madilim na kulay-tsokolate (dark brown) sa itaas na bahagi na may mga puting guhit sa likod at puting banda sa ulo. Mayroon itong puti at may batik-batik (speckled) na ilalim na bahagi na umaabot sa tila bigoteng guhit sa mukha. Ang mga lalaki ay may natatanging pulang marka sa likod ng ulo.",
   
-  "bird_5_behavior": "Isang ibon na umaakyat sa mga puno at sanga para maghanap ng pagkain, at madalas na sumasama sa grupo ng iba pang uri ng ibon. Nakikipag-ugnayan ito gamit ang isang matalas at solong tunog na 'pilt', o isang mabilis at papuputol-putol na huni na tumatagal ng mga 2.3 segundo at medyo pababa ang tono. Gaya ng ibang mga woodpecker, nakikipag-ugnayan din ito sa pamamagitan ng pagda-drum sa mga puno."
+  "bird_5_behavior": "Isang ibon na umaakyat sa mga puno at sanga para maghanap ng pagkain, at madalas na sumasama sa grupo ng iba pang uri ng ibon. Nakikipag-ugnayan ito gamit ang isang matalas at solong tunog na 'pilt', o isang mabilis at papuputol-putol na huni na tumatagal ng mga 2.3 segundo at medyo pababa ang tono. Gaya ng ibang mga woodpecker, nakikipag-ugnayan din ito sa pamamagitan ng pagda-drum sa mga puno.",
+  "bird_6_about": "Ang Philippine Jungle Crow (Corvus macrorhynchos philippinus) ay isang malaking uwak na endemic sa Pilipinas. Ito ay kilala sa pagiging matalino at matapang. Maaari itong makita sa kagubatan, sakahan, at maging sa mga urban na lugar. Mayroon itong buong itim na katawan na may bahagyang makintab na balahibo at mahabang tuka na parang punyal na bahagyang kurbado sa itaas.",
+
+  "bird_6_habitat": "Nakatira ito sa iba’t ibang uri ng lugar tulad ng kagubatan, bukas na damuhan, agricultural areas, scrub forests, at urban environments. Kaya nitong mabuhay sa natural at gawa ng tao na kapaligiran basta may sapat na pagkain.",
+
+  "bird_6_description": "Isang malaking itim na ibon na may makintab na balahibo na minsan ay kumikislap sa liwanag. May mahabang matibay na tuka na parang punyal at bahagyang kurbado sa itaas. Mas malaki ito kumpara sa ibang uri ng uwak sa ilang bahagi ng Pilipinas.",
+
+  "bird_6_behavior": "Ang Philippine Jungle Crow ay isang scavenger at opportunistic feeder. Kumakain ito ng patay na hayop, tira-tirang pagkain ng tao, at minsan ay nagnanakaw ng pagkain mula sa ibang ibon. Ito ay matalino at maaaring maging agresibo lalo na kapag nagpoprotekta ng pagkain o teritoryo. Minsan ay nagsasama-sama rin sila upang habulin ang ibang ibon, lalo na ang mga raptor. Ang huni nito ay paos at parang karaniwang tunog ng uwak.",
+  "bird_7_about": "Ang Mountain Shrike (Lanius validirostris) ay isang hindi gaanong karaniwang ibon na matatagpuan sa mga kabundukan ng Luzon. Mas madalas itong makita sa mga bukas na lugar tulad ng clearings at forest edges kaysa sa loob ng makakapal na kagubatan. Karaniwan itong nag-iisa o magkapares at nakatira sa matataas na lugar na higit 1000 meters above sea level.",
+
+"bird_7_habitat": "Matatagpuan sa montane forests ng Luzon, lalo na sa mga clearing, shrubland, at forest edges sa matataas na lugar na higit 1000 meters.",
+
+"bird_7_description": "Isang medium-sized na shrike na may mahabang buntot at hooked na tuka. May kulay gray sa itaas na bahagi ng katawan, mas madidilim na pakpak at buntot, puti sa ilalim, orange sa gilid ng katawan, at itim na maskara sa mata. Naiiba ito sa ibang shrike dahil sa uniform gray na likod at makapal na itim na tuka.",
+
+"bird_7_behavior": "Karaniwang nakikita mag-isa o magkapares sa mga bukas na lugar sa bundok. Gumagawa ito ng maikling 'chit!' na tunog at paulit-ulit na magaspang na alarm call tulad ng 'krr-krr-krr-krr-krr'. Ang pangunahing huni nito ay serye ng malalakas at matatalim na whistle gaya ng 'piaaoo' o 'chaaoo', na inuulit nang humigit-kumulang dalawang beses kada segundo sa loob ng 4–5 segundo.",
+"bird_8_about": "Ang Luzon Flameback (Chrysocolaptes haematribon) ay isang malaking woodpecker na matatagpuan sa lowland at foothill forests ng Luzon at kalapit na isla. Isa ito sa mga ibon na madaling makilala dahil sa matingkad at kapansin-pansing kulay at pattern nito.",
+
+"bird_8_habitat": "Nakatira ito sa lowland at foothill wooded areas, kabilang ang forests at forest edges sa Luzon at kalapit na isla. Madalas itong makita sa mga puno kung saan ito naghahanap ng pagkain sa pamamagitan ng pagkapit sa balat ng kahoy.",
+
+"bird_8_description": "Isang malaking woodpecker na may matingkad na pulang likod, madilaw-dilaw na tiyan na may bahagyang marka, at itim sa buntot, pakpak, leeg, at dibdib. May malinaw na puting spots sa dibdib, leeg, at linya sa likod ng mata. Ang crest ay pula sa lalaki at itim na may puting spots sa babae.",
+
+"bird_8_behavior": "Aktibo ito sa mga puno kung saan ito kumakapit at naghahanap ng insekto. Karaniwan itong nakikita mag-isa o magkapares. Ang huni nito ay serye ng maiikling tunog na parang 'ki-ki-ki-ki-ki!'. Naiiba ito sa ibang woodpecker dahil sa itsura nito, at sa parehong range, ang Northern Sooty-Woodpecker ay kapansin-pansing mas madilim at halos buong itim.",
+"bird_9_about": "Ang Luzon Bleeding-heart (Gallicolumba luzonica) ay isang medium-sized na ground dove na endemic sa Luzon. Karaniwan itong makikita sa sahig ng kagubatan sa lowland hanggang lower montane forests. Ito ay mahiyain at palihim, kadalasang naglalakad mag-isa o magkapares.",
+
+"bird_9_habitat": "Nakatira ito sa lowland at lower montane forests ng Luzon, kadalasan sa ilalim ng 1000 meters. Mas gusto nito ang forest floor na may maraming takip at bihirang makita sa bukas na lugar.",
+
+"bird_9_description": "Isang ground-dwelling na kalapati na may bluish-gray na ulo at likod, mapusyaw na gray na noo, at maitim na pakpak na may gray wing bars. Puti ang lalamunan, dibdib, at tiyan, na may kapansin-pansing matingkad na pulang patch sa gitna ng dibdib na tinatawag na 'bleeding heart'.",
+
+"bird_9_behavior": "Ang ibong ito ay mahiyain at palihim, kadalasang naglalakad sa sahig ng kagubatan mag-isa o magkapares. Kapag nagulat, lumilipad lang ito nang maikling distansya at bumabalik sa lupa. Ang huni nito ay mahina at malungkot na tunog na parang 'aa-oooot', tumataas sa dulo at inuulit kada 3–4 segundo."
 }

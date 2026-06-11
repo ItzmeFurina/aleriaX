@@ -282,14 +282,7 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                             tr('physical_characteristics'),
                             b["description"],
                             Icons.visibility,
-                          ),
-                          if (b.containsKey("cultural"))
-                            _animatedInfoSection(
-                              4,
-                              tr('cultural_significance'),
-                              b["cultural"],
-                              Icons.auto_stories,
-                            ),
+                          ),           
 
                           // Behavior & Diet Highlight Card
                           const SizedBox(height: 30),
@@ -300,8 +293,7 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
 
                           const SizedBox(height: 40),
 
-                          if (b.containsKey("behavior") ||
-                              b.containsKey("diet"))
+                          if (b.containsKey("behavior"))
                             FadeInUp(
                               delay: const Duration(milliseconds: 900),
                               child: _buildHighlightCard(b),
@@ -780,31 +772,6 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
             const SizedBox(height: 10),
             Text(
               tr(b["behavior"] ?? ""),
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 15,
-                height: 1.5,
-              ),
-            ),
-          ],
-          if (b.containsKey("diet")) ...[
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                const Icon(Icons.restaurant, color: learningGold, size: 20),
-                const SizedBox(width: 10),
-                Text(
-                  tr('diet'),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Text(
-              tr(b["diet"] ?? ""),
               style: const TextStyle(
                 color: Colors.white70,
                 fontSize: 15,

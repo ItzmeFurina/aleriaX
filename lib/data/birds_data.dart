@@ -44,27 +44,15 @@ const List<Map<String, dynamic>> kBirds = [
     ],
   },
   {
-    "name": "Philippine Falconet",
-    "scientific": "Microhierax erythrogenys",
-    "images": ["assets/birds/falcon.jpg", "assets/birds/phfalconet1.jpg", "assets/birds/phfalconet2.jpg"],
+    "name": "Philippine Bulbul",
+    "scientific": "Hypsipetes philippinus",
+    "images": ["assets/birds/ph-bulbul.jpg"],
     "imageSource": [
-      {
-        "author": "C. Mercado",
-        "platform": "iNaturalist",
-        "license": "CC BY",
-        
-      },
-      {
-        "author": "Forest Botial-Jarvis",
-        "platform": "iNaturalist",
-        "license": "CC BY 4.0",
-        
-      },
       {
         "author": "Pauline Carmel Joy Eje",
         "platform": "iNaturalist",
         "license": "CC BY 4.0",
-       
+        
       }
     ],
     "sound": "sounds/falconet.mp3",
@@ -74,8 +62,8 @@ const List<Map<String, dynamic>> kBirds = [
     "behavior": "bird_1_behavior",
     "diet": "bird_1_diet",
     "status": "Least Concern",
-    "recencyStatus": "Resident",
-    "family": "Falconidae",
+    "recencyStatus": "Endemic",
+    "family": "Pycnonotidae",
     "links": [
       {
         "label": "More Info",
@@ -83,26 +71,20 @@ const List<Map<String, dynamic>> kBirds = [
       }
     ],
   },
+
   {
-    "name": "Philippine Fairy-Bluebird",
-    "scientific": "Irena cyanogastra",
+    "name": "Luzon hornbill",
+    "scientific": "Penelopides manillae",
     "images": [
-      "assets/birds/Fairy-bluebird.jpg",
-      "assets/birds/phfairybird1.jpg",
-      "assets/birds/phfairybird2.jpg"
+      "assets/birds/luzon_hornbill1.jpg",
+      "assets/birds/luzon_hornbill.jpg"
     ],
     "imageSource": [
       {
-        "author": "E. Tuazon",
-        "platform": "iNaturalist",
-        "license": "CC BY",
-       
-      },
-      {
-        "author": "Forest Botial-Jarvis",
+        "author": "Jannis Ackermann",
         "platform": "iNaturalist",
         "license": "CC BY 4.0",
-        
+       
       },
       {
         "author": "Forest Botial-Jarvis",
@@ -117,9 +99,9 @@ const List<Map<String, dynamic>> kBirds = [
     "description": "bird_2_description",
     "behavior": "bird_2_behavior",
     "cultural": "bird_2_cultural",
-    "status": "Near Threatened",
-    "recencyStatus": "Resident",
-    "family": "Irenidae",
+    "status": "Vulnerable",
+    "recencyStatus": "Endemic",
+    "family": "Bucerotidae",
     "links": [
       {
         "label": "More Info",
@@ -127,32 +109,19 @@ const List<Map<String, dynamic>> kBirds = [
       }
     ],
   },
+
   {
-    "name": "Philippine Hawk-Cuckoo",
-    "scientific": "Hierococcyx pectoralis",
+    "name": "Philippine Coucal",
+    "scientific": "Centropus viridis",
     "images": [
-      "assets/birds/hawk-cuckoo.webp",
-      "assets/birds/phgawkcuckoo1.jpeg",
-      "assets/birds/phgawkcuckoo2.jpeg"
+      "assets/birds/Philippine_Coucal.jpeg"
     ],
     "imageSource": [
       {
-        "author": "D. Abad",
+        "author": "Vreni Gem O. Caasi",
         "platform": "iNaturalist",
-        "license": "CC BY-NC",
+        "license": "CC BY 4.0",
         
-      },
-      {
-        "author": "R. Tan",
-        "platform": "iNaturalist",
-        "license": "CC BY",
-        
-      },
-      {
-        "author": "J. Bacdayan",
-        "platform": "iNaturalist",
-        "license": "CC BY",
-      
       }
     ],
     "sound": "sounds/hawk_cuckoo.mp3",
@@ -161,7 +130,7 @@ const List<Map<String, dynamic>> kBirds = [
     "description": "bird_3_description",
     "behavior": "bird_3_behavior",
     "status": "Least Concern",
-    "recencyStatus": "Resident",
+    "recencyStatus": "Endemic",
     "family": "Cuculidae",
     "links": [
       {
@@ -248,4 +217,116 @@ const List<Map<String, dynamic>> kBirds = [
       }
     ],
   },
+  {
+    "name": "Philippine jungle crow",
+    "scientific": "Corvus philippinus",
+    "images": ["assets/birds/Philippine_jungle_crow.jpg"],
+    "imageSource": [
+      {
+        "author": "Cheongweei Gan",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_6_about",
+    "habitat": "bird_6_habitat",
+    "description": "bird_6_description",
+    "behavior": "bird_6_behavior",
+    "status": "Least Concern",
+    "recencyStatus": "Endemic",
+    "family": "Corvidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+  {
+    "name": "Mountain Shrike",
+    "scientific": "Lanius	validirostris	(Ogilvie-Grant, 1894)",
+    "images": ["assets/birds/Mountain_Shrike.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_7_about",
+    "habitat": "bird_7_habitat",
+    "description": "bird_7_description",
+    "behavior": "bird_7_behavior",
+    "status": "Vulnerable",
+    "recencyStatus": "Endemic",
+    "family": "Laniidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Luzon Flameback",
+    "scientific": "Chrysocolaptes haematribon",
+    "images": ["assets/birds/Luzon_Flameback.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_8_about",
+    "habitat": "bird_8_habitat",
+    "description": "bird_8_description",
+    "behavior": "bird_8_behavior",
+    "status": "Least Concern",
+    "recencyStatus": "Endemic",
+    "family": "Picidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Luzon Bleeding Heart",
+    "scientific": "Gallicolumba luzonica",
+    "images": ["assets/birds/Luzon_Bleeding_Heart.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_9_about",
+    "habitat": "bird_9_habitat",
+    "description": "bird_9_description",
+    "behavior": "bird_9_behavior",
+    "status": "Vulnerable",
+    "recencyStatus": "Endemic",
+    "family": "Columbidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+
 ];

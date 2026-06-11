@@ -316,20 +316,27 @@
   "bird_0_behavior": "It forages for insects within the forest canopy and is usually solitary and secretive despite having a conspicuous call. It is a known nest parasite, meaning it lays its eggs in the nests of other bird species rather than building its own. Its vocalization is a series of ascending whistled notes, often consisting of 5 to 9 shrill notes depending on the specific island race.",
 
   
-  "bird_1_about": "The Philippine Falconet is one of the smallest birds of prey in the world. It is found only in the Philippines, usually near forest edges where it hunts flying insects. It nests in old woodpecker holes.",
-  "bird_1_habitat": "The Philippine Falconet lives in tropical lowland forests. It can be found in Luzon, Mindoro, Negros, Bohol, Catanduanes, Samar, Leyte, and Mindanao. It often perches on tall branches.",
-  "bird_1_description": "Black upper body and white face and neck area. The belly is pale buff. Females are larger and have all-black underwings.",
-  "bird_1_behavior": "Highly active hunters with remarkable agility in flight. They pursue insects with darting movements and quick turns. Known for their fierce territorial behavior and are often seen perching on exposed branches waiting for passing prey. They communicate through high-pitched calls.",
-  "bird_1_diet": "Mainly insects such as dragonflies, bees, butterflies, grasshoppers, and beetles. Hunts by chasing fast-moving prey in flight.",
-  "bird_2_about": "Endemic bird known as the 'tigmamanukan' in Tagalog mythology. It is believed to be a messenger of Bathala, the supreme creator god.",
-  "bird_2_habitat": "Found in tropical moist lowland and montane forests, up to 1,500 meters above sea level. Prefers primary and secondary forests.",
-  "bird_2_description": "Medium to fairly large bird. Black face, chest, and wing edges, with blackish-blue body, pale blue crown stripe, wing patch, rump, and outer tail. Bright red eyes.",
-  "bird_2_behavior": "The Philippine Fairy-Bluebird is highly social and vocal, typically found in small flocks of up to six birds. They feed primarily on mistletoe berries and other fruits, often hanging upside down while foraging. These birds are active in the upper canopy, making rapid acrobatic movements through the trees. They breed during the breeding season, building a small cup nest high in forest trees. Known for their melodious and distinctive calls, they communicate frequently within their flocks. They are primarily frugivorous but supplement their diet with insects. These birds have a preference for primary and secondary forests.",
-  "bird_2_cultural": "Legends say it guides humans, signaling whether to proceed or stop a journey based on its flight direction. It is considered sacred to the Tagalog people.",
-  "bird_3_about": "A bird that closely mimics the appearance of a hawk to avoid predators. It is known for its high-pitched call.",
-  "bird_3_habitat": "Forests and edge habitats. Often heard but difficult to see due to its camouflage.",
-  "bird_3_description": "Greyish-brown upperparts with a streaked breast that resembles the pattern of small hawks.",
-  "bird_3_behavior": "Secretive and solitary birds that spend most of their time hidden in foliage. They are excellent mimics of hawk calls, which helps them avoid predators. Active at dusk and dawn, they feed on insects and small reptiles. Their high-pitched, hawk-like calls are their most recognizable feature, often heard more than they are seen.",
+"bird_1_about": "The Philippine Bulbul (Hypsipetes philippinus) is a medium-sized bird found in lowland and montane forests, forest edges, and advanced secondary growth. It is common, noisy, and easily noticed. It occurs from lowlands up to over 2000 meters and is often seen singly, in groups, or in mixed flocks. It has a musical and varied call that differs by race.",
+
+"bird_1_habitat": "This species lives in forest edges, advanced secondary growth, and both lowland and montane forests. It can also be found in more open wooded areas. It is widely distributed in suitable habitats across the Philippines, especially in Luzon, and often stays in trees while moving in groups or flocks.",
+
+"bird_1_description": "A medium-sized bird with generally olive-brown to dark brown upperparts and a pale belly. It has an orange-brown throat and chest with pale streaking, a dark head with faint gray streaks, and a fairly long black bill. It can be distinguished from similar species like the Yellowish Bulbul by its lack of yellow underparts, and from the Streak-breasted Bulbul by its smaller size, shorter bill, and warmer throat color.",
+
+"bird_1_behavior": "The Philippine Bulbul is active, social, and very vocal. It is often seen singly but more commonly in groups or mixed flocks. It feeds while moving through trees in forests and wooded areas. Its call is musical, consisting of short loud whistled phrases with a slightly metallic quality. It may also produce downslurred squeals and chattering sounds.",
+  "bird_2_about": "The Luzon Hornbill (Penelopides manillae) is a fairly common forest bird found in lowland and foothill forests of Luzon and nearby islands. It usually lives up to about 1,500 meters above sea level and is often seen in small groups in forest edges and woodland areas. It is active and highly visible compared to other forest birds.",
+
+"bird_2_habitat": "This hornbill lives in lowland and foothill tropical forests, including forest edges and secondary growth areas. It is commonly found in Luzon and nearby islands, usually staying in the forest canopy and wooded areas where it moves and feeds.",
+
+"bird_2_description": "A medium to fairly large bird, but one of the smallest hornbills in the Philippines. It has black wings, black rump, and a black tail with a pale band. The bill is fairly short with black bands. It has bare skin around the eyes and chin with a bluish tint. Males have pale underparts with a black cheek, while females are mostly dark or blackish overall.",
+
+"bird_2_behavior": "The Luzon Luzon Hornbill is social and usually seen in small groups. It flies fast with a darting movement through the forest canopy. It often perches on exposed branches or dead tree snags. Its call is a sharp, nasal honk that sounds like a squeaky toy or small trumpet. It becomes more rapid and frequent during flight and movement through the forest.",
+  "bird_3_about": "The Philippine Coucal (Centropus viridis) is a large, long-tailed bird commonly found in grasslands, forest edges, and disturbed areas from lowlands up to about 2000 meters. It is usually seen alone or in pairs and is shy, often staying hidden in vegetation.",
+
+"bird_3_habitat": "It lives in open areas, grasslands, forest edges, and disturbed habitats from lowlands to mid-mountain regions. It is widespread in suitable habitats across the Philippines and is often heard more than seen due to its secretive behavior.",
+
+"bird_3_description": "A large bird with a long tail and an entirely dark body. It is mostly black, with rufous or reddish wings. Some populations may show variation, including darker or black-winged forms. It is much larger than similar coucal species and is adapted for moving through dense grass and low vegetation.",
+
+"bird_3_behavior": "The Philippine Coucal is shy and secretive, usually seen alone or in pairs. It forages on or near the ground, feeding on insects and small animals such as reptiles. It is more active during dawn and dusk. Its call is loud and distinctive, including repeated staccato notes like 'wok-wok-wok' and explosive calls such as 'jek-wok-wok'. It is often heard before it is seen due to its hidden behavior.",
   "bird_4_about": "A fairly large, long-tailed bird that is unmistakable to spot. It holds a unique status as the only species of trogon found in the Philippines.",
   "bird_4_habitat": "Commonly found in lowland forests, lower mountain forests, and forests that have grown back after being cleared or damaged. They prefer to stay in the lower, shaded levels of the forest beneath the tall treetops, usually resting on vines or branches about 5 to 10 meters above the ground.",
   "bird_4_description": "Both sexes share a brown back, barred wings, a white undertail, a yellow bill, and blue skin around the eyes. The spectacular male stands out with a black head, a pink chest, and a red belly. The female, on the other hand, has an olive-brown head and mustard-yellow underparts.",
@@ -337,5 +344,30 @@
   "bird_5_about": "The smallest Philippine woodpecker, which is completely unmistakable as no other woodpecker of a similar size occurs within its range. It is an endemic bird that is frequently seen joining mixed-species feeding flocks.",
   "bird_5_habitat": "Found in lowland, foothill, and montane forests, forest edges, and more open wooded areas. It actively utilizes the forest layers from the understory all the way up to the canopy.",
   "bird_5_description": "A small woodpecker characterized by dark brown upperparts cut by white barring on the back and white bands on the head. It features white, speckled underparts that reach a dotted moustache stripe on the face. Males are distinguished by a red mark on the back of the head.",
-  "bird_5_behavior": "An active bird that climbs up tree trunks and branches to look for food, often traveling in groups with other bird species. It communicates using a sharp, single 'pilt' call or a fast, stuttering trill that lasts about 2.3 seconds and slightly drops in pitch. Like other woodpeckers, it also communicates by drumming on trees."
+  "bird_5_behavior": "An active bird that climbs up tree trunks and branches to look for food, often traveling in groups with other bird species. It communicates using a sharp, single 'pilt' call or a fast, stuttering trill that lasts about 2.3 seconds and slightly drops in pitch. Like other woodpeckers, it also communicates by drumming on trees.",
+  "bird_6_about": "The Philippine Jungle Crow (Corvus macrorhynchos philippinus) is a large crow endemic to the Philippines. It is highly adaptable and can be found in forests, farmlands, and urban areas. It is known for its intelligence and bold behavior. It has an entirely black body with a slightly glossy appearance and a long, dagger-like bill with a curved upper edge.",
+  "bird_6_habitat": "It lives in a wide range of habitats including woodlands, agricultural fields, open scrub forests, and urban environments. It is highly adaptable and can survive in both natural and human-modified landscapes as long as food is available.",
+  "bird_6_description": "A large black crow with glossy feathers that may show a slight sheen in good lighting. It has a long, strong, dagger-like bill with a curved upper ridge. It is larger than some other crow species found in parts of the Philippines.",
+  "bird_6_behavior": "The Philippine Jungle Crow is a scavenger and opportunistic feeder. It eats carrion, leftover human food, and sometimes steals food from other birds. It is intelligent and can be aggressive, especially when defending food or territory. It may also gang up to harass or chase other birds, particularly raptors. Its call is harsh and croaking, similar to a typical crow sound.",
+  "bird_7_about": "The Mountain Shrike (Lanius validirostris) is an uncommon bird found in the mountains of Luzon. It is most often seen in open areas like clearings and forest edges rather than inside dense forest. It usually appears alone or in pairs at high elevations above 1000 meters.",
+
+"bird_7_habitat": "Found in montane forest zones of Luzon, especially in clearings, shrubland, and forest edges at high elevations above 1000 meters.",
+
+"bird_7_description": "A medium-sized shrike with a long tail and hooked bill. It has gray upperparts, darker wings and tail, white underparts, orange sides, and a black mask across the eyes. It can be separated from similar shrikes by its uniform gray back and thick black bill.",
+
+"bird_7_behavior": "Usually seen alone or in pairs in open mountain habitats. It gives a dry 'chit!' note and a repeated grating alarm call like 'krr-krr-krr-krr-krr'. Its main call is a series of harsh loud whistles such as 'piaaoo' or 'chaaoo', repeated about twice per second for 4–5 seconds.",
+"bird_8_about": "The Luzon Flameback (Chrysocolaptes haematribon) is a large woodpecker found in lowland and foothill forests of Luzon and nearby islands. It is a striking species that is easily recognized due to its bold coloration and patterns.",
+
+"bird_8_habitat": "It lives in lowland and foothill wooded areas, including forests and forest edges in Luzon and nearby islands. It is commonly found on trees where it forages on trunks and bark.",
+
+"bird_8_description": "A large woodpecker with a bright red back, yellowish belly with faint markings, and black areas on the tail, wings, neck, and chest. It has clear white spotting on the chest, neck, and a line behind the eye. The crest is red in males and black with white spots in females.",
+
+"bird_8_behavior": "It is active on tree trunks, where it climbs and searches for insects. It is usually seen alone or in pairs. Its call is a series of short ringing notes like 'ki-ki-ki-ki-ki!'. It can be distinguished from other similar-sized woodpeckers in its range, including the Northern Sooty-Woodpecker, which is entirely dark.", 
+"bird_9_about": "The Luzon Bleeding-heart (Gallicolumba luzonica) is a medium-sized ground dove endemic to Luzon. It is usually found on forest floors in lowland to lower mountain forests. It is shy, secretive, and often seen walking on the ground alone or in pairs.",
+
+"bird_9_habitat": "It lives in lowland and lower montane forests of Luzon, usually below 1000 meters. It prefers forest floors with dense cover and is rarely seen in open areas.",
+
+"bird_9_description": "A ground-dwelling dove with bluish-gray head and back, pale gray forehead, and blackish wings with gray wing bars. The throat, chest, and belly are white, with a distinct bright red patch on the center of the breast, known as the 'bleeding heart'.",
+
+"bird_9_behavior": "This dove is very shy and secretive, usually walking on the forest floor alone or in pairs. When disturbed, it flies only a short distance before returning to the ground. Its call is a soft, mournful sound like 'aa-oooot', rising at the end and repeated every 3–4 seconds."
 }
