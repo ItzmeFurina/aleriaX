@@ -27,6 +27,7 @@ class _BirdGalleryScreenState extends State<BirdGalleryScreen> {
       'vulnerable': 3,
       'near threatened': 4,
       'least concern': 5,
+      'other wildlife species': 5,
     };
 
     // 2. I-sort ang listahan ng ibon base sa status priority
@@ -164,7 +165,7 @@ class _BirdGalleryScreenState extends State<BirdGalleryScreen> {
         ? List<String>.from(bird["images"]) 
         : [bird["image"].toString()];
     final String firstImage = imageList.isNotEmpty ? imageList[0] : 'assets/placeholder.jpg';
-    final String status = bird["status"] ?? "Least Concern";
+    final String status = bird["status"] ?? "Other Wildlife Species";
 
     return GestureDetector(
       onTap: () {

@@ -15,6 +15,23 @@ class BirdImageSource {
     return normalized.isNotEmpty ? normalized : 'Unknown License';
   }
 
+  static String licenseUrl(String license) {
+    final normalized = license.trim().toUpperCase();
+
+     if (normalized.contains('CC0 1.0')) {
+      return 'https://creativecommons.org/publicdomain/zero/1.0/';
+    }
+    if (normalized.contains('CC BY-SA 2.0')) {
+      return 'https://creativecommons.org/licenses/by-sa/2.0/';
+    }
+
+    if (normalized.contains('CC BY 4.0') || normalized.contains('CC BY 4')) {
+      return 'https://creativecommons.org/licenses/by/4.0/';
+    }
+
+    return 'https://creativecommons.org/licenses/';
+  }
+
   const BirdImageSource({
     required this.author,
     required this.platform,
@@ -457,14 +474,52 @@ class _BirdDetailScreenState extends State<BirdDetailScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                BirdImageSource.displayLicense(source.license),
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey[700],
-                  fontWeight: FontWeight.w600,
-                  height: 1.5,
-                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: RichText(
+                      text: TextSpan(
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.grey[800],
+                          height: 1.5,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: 'License: ',
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(6),
+                                onTap: () => _openExternalLink(
+                                  BirdImageSource.licenseUrl(source.license),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 2),
+                                  child: Text(
+                                    BirdImageSource.displayLicense(source.license),
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.blue.shade800,
+                                      fontWeight: FontWeight.w600,
+                                      decoration: TextDecoration.underline,
+                                      decorationColor: Colors.blue.shade700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

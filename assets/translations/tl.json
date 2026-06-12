@@ -378,5 +378,81 @@
 
 "bird_9_description": "Isang ground-dwelling na kalapati na may bluish-gray na ulo at likod, mapusyaw na gray na noo, at maitim na pakpak na may gray wing bars. Puti ang lalamunan, dibdib, at tiyan, na may kapansin-pansing matingkad na pulang patch sa gitna ng dibdib na tinatawag na 'bleeding heart'.",
 
-"bird_9_behavior": "Ang ibong ito ay mahiyain at palihim, kadalasang naglalakad sa sahig ng kagubatan mag-isa o magkapares. Kapag nagulat, lumilipad lang ito nang maikling distansya at bumabalik sa lupa. Ang huni nito ay mahina at malungkot na tunog na parang 'aa-oooot', tumataas sa dulo at inuulit kada 3–4 segundo."
+"bird_9_behavior": "Ang ibong ito ay mahiyain at palihim, kadalasang naglalakad sa sahig ng kagubatan mag-isa o magkapares. Kapag nagulat, lumilipad lang ito nang maikling distansya at bumabalik sa lupa. Ang huni nito ay mahina at malungkot na tunog na parang 'aa-oooot', tumataas sa dulo at inuulit kada 3–4 segundo.",
+"bird_10_about": "Ang Flame-breasted Fruit-Dove ay isang medium-sized na kalapati na matatagpuan lamang sa Luzon, Philippines. Kilala ito sa kapansin-pansing kulay nito, tulad ng pulang ulo at matingkad na orange hanggang mapulang bahagi sa dibdib. Karaniwan itong nakikita sa mga kagubatang montane at itinuturing na hindi pangkaraniwan at limitado ang distribusyon.",
+
+"bird_10_habitat": "Naninirahan ang species na ito sa montane at mossy forests, kadalasan sa taas na lampas 1,000 metro. Madalas itong makita sa canopy ng kagubatan, mag-isa o sa maliliit na grupo, lalo na sa mga punong may bunga.",
+
+"bird_10_description": "Isang medyo malaking fruit dove na may habang humigit-kumulang 34–38 cm. May mapusyaw na kulay abong ilalim mula tiyan hanggang dibdib at leeg, habang mas maitim naman ang likod at pisngi. Makikita ang matingkad na orange na patch sa dibdib na may mas malalim na pulang bahagi sa ibaba, pati na rin ang pink hanggang mapulang ulo at madidilim na itaas na bahagi ng katawan. Kahawig nito ang Yellow-breasted Fruit-Dove, pero naiiba dahil sa orange (hindi dilaw) na dibdib at mas madilim na pink na ulo.",
+
+"bird_10_behavior": "Ang Flame-breasted Fruit-Dove ay mahiyain at mailap. Madalas itong mabilis na lumilipad palayo kapag nilapitan at gumagawa ng malalakas na tunog mula sa pagaspas ng pakpak. Karaniwan itong naghahanap ng pagkain nang tahimik sa canopy at makikita mag-isa o sa maliliit na grupo. Ang tawag nito ay isang malalim na 'hoo' o 'oo-woo' na tunog na pataas-baba, na kadalasang naririnig isa o dalawang beses sa madaling araw.",
+"bird_11_about": "Ang Oriental Magpie-Robin ay isang katamtamang laki na ibon na karaniwang matatagpuan sa mga lowland area. Kilala ito sa malinaw at melodiyosong awit nito at sa kakayahang gayahin ang tunog ng ibang ibon.",
+
+"bird_11_habitat": "Naninirahan ito sa mga lowland area tulad ng mga hardin, sakahan, open woodland, bamboo thickets, at secondary forests. Madalas din itong makita malapit sa mga lugar na may tao.",
+
+"bird_11_description": "Isang katamtamang laki na ibon na may habang humigit-kumulang 19 cm. May makapal na puting guhit sa pakpak na umaabot mula balikat hanggang dulo ng pakpak, at puting outer tail feathers na makikita lalo na sa paglipad. Ang mga lalaking ibon ay itim at puti, habang ang mga babae ay kulay grayish-brown at puti. Ang mga juvenile ay kahawig ng babae ngunit may scaly pattern sa ulo at itaas na bahagi ng katawan. Ang puting wing patch ay isa sa pangunahing palatandaan nito.",
+
+"bird_11_behavior": "Madalas itong nakikitang umaawit mula sa matataas at bukas na sanga. May malawak itong hanay ng malinaw at melodiyosong tunog at kilala rin sa paggaya ng ibang ibon. Ang pinaka-karaniwang tunog nito ay whistle na naririnig tuwing madaling araw. Ito ay maingay at madaling mapansin, at may mga tawag na malinaw, melodiyoso, at paulit-ulit.",
+"bird_12_about": "Ang Lowland White-eye (Zosterops meyeni) ay isang karaniwang ibon sa mga mabababang lugar (lowlands), lalo na sa Batan Island. Makikita ang subspecies na 'meyeni' dito sa Pilipinas, habang ang subspecies na 'batanis' naman ay matatagpuan sa Lanyu at Lüdao Islands sa timog-silangan ng Taiwan.", 
+
+"bird_12_habitat": "Gusto ng ibong ito sa mga mabababang lugar tulad ng mga sekondaryang gubat (second growth forests), palumpong (scrub), tropikal na gubat, at mga hardin. Hindi sila nagkakasama sa iisang lugar o taas ng bundok (altitudinal overlap) ng pinsan nilang Mountain White-eye.", 
+
+"bird_12_description": "Napakaliit nitong songbird na may sukat lang na 102 hanggang 120 mm (mga 4 hanggang 4.7 pulgada). Kulay berde ang likod nito, abo ang tiyan, dilaw ang lalamunan, at may napakalinaw at makapal na puting bilog sa paligid ng mata (kaya tinawag na White-eye). Mas maliwanag ang kulay nito kumpara sa Mountain White-eye na may madilim na olive-green na likod, mas maitim na abo sa tiyan, at may kulay itim sa ilalim ng mata.", 
+
+"bird_12_behavior": "Palipat-lipat sila at aktibong naghahanap ng pagkain na magkakasama sa maliliit na kawan (flocks) na madalas ay maingay at madaling mapansin. Iba-iba ang huni nila—pwedeng tunog 'swit' o 'swit-tzee', pwedeng mabilis na kiti-kiti (twittering), medyo paos o humihingal (wheezy notes), o kaya ay magaspang na huni (buzzy calls).",
+"bird_13_about":
+"Ang Guaiabero (Bolbopsittacus lunulatus) ay isang karaniwang loro na kasinglaki ng lovebird na matatagpuan sa mga mabababang lugar at paanan ng bundok sa Luzon. Madalas silang makitang mag-isa, may kapareha, o kaya ay pangkat-pangkat lalo na sa mga puno kung saan sila kumakain.", 
+
+"bird_13_habitat":
+"Karaniwan ang species na ito sa mga gubat at sa tabi ng mga kagubatan, at madalas silang naninirahan sa mga lugar na may maraming puno na mas mababa sa 1,000 metro ang taas.", 
+
+"bird_13_description":
+"Isang napakataba at siksik na loro na may sukat na humigit-kumulang 165 mm (6 pulgada). Mayroon itong maikling buntot, itim-itim na tuka, at walang kahit anong kulay pula sa mga balahibo nito. Kulay berde ang buong katawan nito pero mas madilim ang likod, mas maliwanag ang berde sa tiyan at puwetan, at may asul na gilid at itim na dulo ang mga pakpak. Ang lalaki ay may asul na mukha at kuwelyo, habang ang babae naman ay may kaunting asul lang sa mukha at may madilaw na kaliskis sa kuwelyo at puwetan. Kahit kasinghaba nito ang Philippine Hanging-Parrot (Colasisi), mas maikli ang buntot ng Guaiabero, mas siksik ang katawan, at itim ang tuka nito imbis na pula.", 
+
+"bird_13_behavior":
+"Napakabilis at diretso ang lipad nito na parang bala. Ang huni nito ay mataringting at mataas ang tono, na madalas ay naririnig ng dalawahang ulit. Naglalabas ito ng 1 o 2-tunog na 'zeet' o 'zeet zeet' na mas mahina kapag naghahanap ng pagkain, at mas malakas naman kapag lumilipad.",
+"bird_14_about":
+"Ang Crested Serpent-Eagle (Spilornis cheela) ay isang medyo malaki at matipunong agila na madalas makitang lumilipad sa itaas ng mga gubat. Kilala ito sa kaniyang kakaibang hitsura na mukhang malaki ang ulo dahil sa kaniyang madilim at may puting dulo na mabalahibong palong o crest.", 
+
+"bird_14_habitat":
+"Ang karaniwang agilang ito ay matatagpuan mula sa mga mabababang lugar (lowlands) hanggang sa mga lugar na may taas na hihigit sa 2,000 metro. Madalas silang makitang nakadapo nang patuwid sa mga madahong lugar o kaya ay umaaligid sa itaas ng kagubatan.", 
+
+"bird_14_description":
+"Isang malaking agila na may habang 510 mm (20 pulgada) at may wingspan o dulo-sa-dulong pakpak na 1,070 mm (42 pulgada). Mayroon itong madilim at may puting dulo na crest, hubad na dilaw na balat sa pagitan ng mata at tuka (lores), dilaw na mga mata, at kulay pulang-kayumanggi (rufous-brown) na ilalim ng katawan na puno ng maayos na nakahilerang mga puting batik na may itim na gilid. Kapag lumilipad, makikita ang malalapad at bilugan nitong pakpak na may malawak na itim na gilid sa likod, at isang malinaw na puting guhit sa ilalim ng pakpak. Ang mga bata pa (juvenile) ay halos kulay puti na may maiitim na guhit sa ilalim, at may maitim na tila maskara sa paligid at likod ng mata.", 
+
+"bird_14_behavior":
+"Kapag nabulabog o nakaramdam ng panganib, bumubuka ang kaniyang palong sa ulo para kuwadrubahan ang kaniyang mukha upang magmukha siyang mas malaki at mas matapang. Sa paglipad, bahagyang nakaabante ang kaniyang mga pakpak at medyo nakataas ang mga dulo nito (slight dihedral). Kapag nakadapo naman, halos natatakpan ng dulo ng kaniyang mga pakpak ang malawak na puting guhit sa kaniyang buntot. Ang huni nito ay isang malakas at tila katamaran ngunit mataringting na sipol na madalas marinig sa gubat, na tumutunog na 'seee-ap weep weep', 'aahh-e-a reep', o isang huni na may 1 hanggang 3 na nota.",
+"bird_15_about":
+"Isang maliit at karaniwang ibon na makikita mula sa paanan ng bundok hanggang sa mga matataas na kabundukan. Madali siyang makilala sa kaniyang lugar at madalas siyang nagsisilbing pinuno o sentro ng grupo kapag naglalakbay kasama ang kaniyang pamilya o iba pang uri ng mga ibon.", 
+
+"bird_15_habitat":
+"Karaniwan ang species na ito sa lahat ng lebel ng canopy (itaas na bahagi ng mga puno)—mula sa mga kagubatan sa mabababang lugar (lowlands) hanggang sa mga malulumot na gubat sa bundok (montane mossy forests), pati na rin sa mga mas bukás na kakahuyan.", 
+
+"bird_15_description":
+"Isang maliit na ibon na may habang mada-daan sa 113 mm (mga 4 pulgada). Kakaiba ang kaniyang kumbinasyon ng kulay dilaw at itim na balahibo; mayroon siyang dilaw na pisngi at ilalim ng katawan, itim na parang bib/lawalawa, itim na ulo, itim na pakpak na may mga puting batik, at itim na buntot na may puting dulo at gilid. Ang babaeng ibon naman ay kapansin-pansing mas maputla ang kulay kumpara sa lalaki.", 
+
+"bird_15_behavior":
+"Karaniwan silang naglalakbay bilang isang yunit ng pamilya o kaya ay kasama sa naghahalong kawan (mixed flocks) ng iba't ibang ibon. Ang huni nila ay laging masigla at malakas ngunit nag-iiba depende sa kanilang lahi (race)—pwedeng diretso na 'sweeet sweet sweet sweet sweet', pwedeng nagpapalit-palit na 'chi-bow sweet-zee-sweet-zee-sweet-zee', o kaya ay katamtamang sipol na sinusundan ng dalawang matataas na nota na umuulit bilang 'chuu chit-chit! chuu chit-chit! chuu'. Naglalabas din sila ng medyo paos na tunog-ilong (nasal rasps) na tipikal sa mga tits.",
+"bird_16_about":
+"Isang napakaliit na swiftlet (sayaw) na karaniwan at madaling mapansin, at matatagpuan mula sa mga baybaying-dagat hanggang sa mga kabundukan. Nakikita siya sa halos lahat ng uri ng tirahan sa kaniyang lugar at laging nakikitang lumilipad kapag wala sa kaniyang pugad.", 
+
+"bird_16_habitat":
+"Ang species na ito ay umaabot sa halos lahat ng tirahan, at madalas na mababang lumilipad sa ibabaw ng mga gubat, sapa, hawan o clearings, at mga kalsada.", 
+
+"bird_16_description":
+"Isang napakaliit na swiftlet na may habang nasa 94 mm (mga 3.5 pulgada), may lapad ng ulo na 14 mm, at may buntot na bahagyang nakabaon ang gitna (slightly forked). Kilala ito sa kaniyang makintab na asul-itim na likod (na madalas ay may kulay berde-asul na kislap) at sa kaniyang natatanging puting tiyan. Mas maliit ito at mas maikli ang pakpak kumpara sa Uniform, Three-toed, Bare-legged, Mayr’s, Mountain, at White-rumped Swiftlets. Ang ilang uri nito ay may malabong puting kulay sa puwetan, na mas malinaw naman kumpara sa ibang mga white-rumped na lahi.", 
+
+"bird_16_behavior":
+"Mayroon itong kakaibang gawi sa paglipad na parang gamo-gamo o paniki (bat-like, fluttering flight) na siyang nagpapaiba sa kaniya sa ibang species. Madalas siyang lumilipad kasama ang mga kawan (flocks) na regular na humahalo sa iba pang uri ng swiftlet. Hindi siya kilalang gumagamit ng echolocation (pag-aninag gamit ang tunog) at naglalabas lang ng huni na parang kiti-kiti (twittering call).",
+"bird_17_about":
+"Ang Rufous-tailed Jungle-Flycatcher (Rhinomyias ruficauda) ay isang medyo may kakulangan sa kulay (drab) at katamtamang-laki na flycatcher na matatagpuan lang sa gitna at timog na bahagi ng Pilipinas—mula sa silangang Visayas pababa ng Mindanao at Basilan. Dati itong isinasama sa Crocker Jungle Flycatcher at Sulu Jungle Flycatcher sa ilalim ng pangalang 'Chestnut-tailed Jungle Flycatcher.'", 
+
+"bird_17_habitat":
+"Ang hindi gaanong karaniwang species na ito ay naninirahan sa mga gubat sa mabababang lugar at paanan ng bundok, hanggang sa taas na mada-daan sa 1,000 metro. Madalas silang makita sa madidilim na ilalim ng gubat (understory) o kaya ay sa gilid ng kagubatan.", 
+
+"bird_17_description":
+"Isang katamtamang-laki na flycatcher na may habang nasa 146 mm (mga 5.5 pulgada) at may mahaba at manipis na tuka. Kilala ito sa kaniyang mamula-mulang kayumanggi (rufous) na buntot, puting lalamunan, malabong olive-green na guhit sa pitso, at dibdib na may bahagyang bahid ng kulay kayumanggi. Naiiba ito sa mas maliliit na Cryptic at Little Slaty Flycatchers na may mas madilaw-dilaw (buffier) na guhit sa dibdib at mas mapulang balahibo sa likod. Ang lahi naman nila sa Sulu (occularis) ay may malawak at mapulang bilog sa paligid ng mata.", 
+
+"bird_17_behavior":
+"Karaniwan silang tahimik at mahirap makita; madalas silang nakadapo nang patuwid ilang metro mula sa lupa sa madidilim na ilalim ng gubat kung saan sila nag-aabang ng pagkain. Ang huni nila ay mabilis na 1 hanggang 3 nota na 'chirr chirr' na madalas sinusundan ng tila pag-ugong (buzz) o mabilis na panginginig na tunog (trill), pati na rin ang kanta na binubuo ng magkakagulong serye ng matataas at matitining na nota na may kahalong maiikling ugong."
 }

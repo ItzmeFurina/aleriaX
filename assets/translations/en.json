@@ -369,5 +369,86 @@
 
 "bird_9_description": "A ground-dwelling dove with bluish-gray head and back, pale gray forehead, and blackish wings with gray wing bars. The throat, chest, and belly are white, with a distinct bright red patch on the center of the breast, known as the 'bleeding heart'.",
 
-"bird_9_behavior": "This dove is very shy and secretive, usually walking on the forest floor alone or in pairs. When disturbed, it flies only a short distance before returning to the ground. Its call is a soft, mournful sound like 'aa-oooot', rising at the end and repeated every 3–4 seconds."
+"bird_9_behavior": "This dove is very shy and secretive, usually walking on the forest floor alone or in pairs. When disturbed, it flies only a short distance before returning to the ground. Its call is a soft, mournful sound like 'aa-oooot', rising at the end and repeated every 3–4 seconds.",
+"bird_10_about": "The Flame-breasted Fruit-Dove is a medium-sized forest pigeon endemic to Luzon, Philippines. It is known for its striking coloration, including a red cap and a vivid orange to crimson breast patch. This species is typically found in montane forests and is considered uncommon and local in distribution.",
+
+"bird_10_habitat": "This species inhabits montane and mossy forests, usually at elevations above 1,000 meters. It is most often observed in the forest canopy, either alone or in small groups, particularly in fruiting trees.",
+
+"bird_10_description": "A fairly large fruit dove with a body length of approximately 34–38 cm. It has a pale gray underside extending from the belly to the chest and neck, contrasting with a darker, sooty back and cheeks. The bird is distinguished by a bright orange breast patch with a deeper crimson area below, a pink to reddish crown, and dark upperparts. It closely resembles the Yellow-breasted Fruit-Dove but differs by having an orange (not yellow) breast and a darker pink crown.",
+
+"bird_10_behavior": "The Flame-breasted Fruit-Dove is shy and elusive, often flying off quickly when approached, producing loud wing-clapping sounds. It typically forages quietly in the canopy and is usually seen alone or in small groups. Its call is a deep, low 'hoo' or a rising-then-falling 'oo-woo' sound, often given only once or twice at first light.",
+"bird_11_about": "The Oriental Magpie-Robin is a medium-sized bird commonly found in lowland areas. It is well known for its clear, musical songs and its ability to imitate sounds from other birds.",
+
+"bird_11_habitat": "It lives in lowland areas such as gardens, farms, open woodlands, bamboo thickets, and secondary forests. It is often seen near human settlements.",
+
+"bird_11_description": "A medium-sized bird, about 19 cm long. It has a bold white wing stripe that runs across the wing and white outer tail feathers that are visible in flight. Males are black and white, while females are grayish-brown and white. Juveniles look similar to females but have a scaly pattern on the head and upper body. The white wing patch is a key feature that helps identify it.", 
+"bird_11_behavior": "Often seen singing from high, exposed perches. It has a wide range of clear, melodious calls and is known to imitate other bird species. The most commonly heard sound is a whistle given at dawn. It is noisy and fairly conspicuous, with calls that are clear, melodious, and repetitive.",
+"bird_12_about":
+"The Lowland White-eye (Zosterops meyeni) is a common bird in the lowlands, particularly in Batan Island. It is found in the Philippines (subspecies meyeni) and on Lanyu and Lüdao Islands southeast of Taiwan (subspecies batanis).", 
+
+"bird_12_habitat":
+"This species thrives in lowlands, specifically inhabiting second growth, scrub, tropical broadleaf forests, and gardens. It does not overlap altitudinally with the Mountain White-eye.", 
+
+"bird_12_description":
+"A tiny songbird measuring around 102 mm to 120 mm (4 to 4.7 inches). It features green upperparts, a gray belly, a yellow throat, and a distinct, broad white ring around the eye. It differs from the Mountain White-eye, which has darker olive upperparts, greyer underparts, and black below the eye.", 
+
+"bird_12_behavior":
+"It travels and actively forages in noisy, conspicuous small flocks. Its vocalizations vary from a 'swit' or 'swit-tzee' call to twittering, wheezy notes, and harsh, buzzy calls.",
+"bird_13_about":
+"The Guaiabero (Bolbopsittacus lunulatus) is a common, lovebird-sized parrot found in the lowlands and foothills of Luzon. They are typically seen singly, in pairs, or in groups, especially at feeding trees.", 
+
+"bird_13_habitat":
+"This species is common in forests and forest edges, usually inhabiting wooded areas below 1000 meters.", 
+
+"bird_13_description":
+"A very plump, stocky parrot measuring around 165 mm (6 inches) with a short tail and a blackish bill, featuring no red in its plumage. It is overall green with a darker back, paler green underparts and rump, and darker wings with blue edges and black tips. Males have a blue face and collar, while females have reduced blue on the face with a yellow, scaled collar and rump. While similar in length to the Philippine Hanging-Parrot, the Guaiabero is shorter-tailed, stockier, and has a black rather than a red bill.", 
+
+"bird_13_behavior":
+"It exhibits a very fast, bullet-like flight pattern. Its voice consists of high-pitched ringing notes, giving a 1 or 2-note 'zeet' or 'zeet zeet' call that is softer while foraging and louder as a call note during flight.",
+
+"bird_14_about":
+"The Crested Serpent-Eagle (Spilornis cheela) is a rather large, heavily built eagle commonly seen soaring over forests. It is noted for its distinctive large-headed look caused by its dark, white-tipped bushy crest.", 
+
+"bird_14_habitat":
+"This common eagle ranges from the lowlands to over 2000 meters in elevation. It is frequently seen perched upright in well-wooded areas or soaring over forest canopies.", 
+
+"bird_14_description":
+"A large eagle measuring 510 mm (20 inches) in length with a wingspan of 1070 mm (42 inches). It features a dark, white-tipped bushy crest, bare yellow lores and eyes, and rufous-brown underparts covered in neatly arranged, dark-edged bold white spots. In flight, it displays broad rounded wings with a wide black trailing edge and a diagnostic broad white band near the trailing edge of the underwing. Juveniles are predominantly white with dark streaks below and a distinct dark mask through and behind the eye.", 
+
+"bird_14_behavior":
+"When raised in alarm, its crest frames the face to make its head look larger and fiercer. In flight, it holds its wings slightly forward with a slight dihedral. When perched, its wingtips nearly cover the broad white sub-terminal band on its tail. Its vocalization is a loud, lazy whistled scream often heard in the forest, sounding like 'seee-ap weep weep', 'aahh-e-a reep', or a 1-3 note scream.",
+"bird_15_about":
+"A small, common bird found from the foothills to the mountains. It is unmistakable within its range and often serves as one of the core species when traveling in mixed flocks or family units.", 
+
+"bird_15_habitat":
+"This species is common in all levels of the canopy, ranging from lowland forests to montane mossy forests, as well as more open wooded areas.", 
+
+"bird_15_description":
+"A small bird measuring around 113 mm (4 inches) in length. It features a distinctive yellow and black plumage, characterized by a yellow cheek and underparts, a black bib, cap, and wing, whitish blotches on the wing, and a black tail with a white tip and edge markings. The female is notably not as bright as the male.", 
+
+"bird_15_behavior":
+"It usually travels in family units or in mixed flocks. Its vocalization is always cheerful and loud, varying by race; its song consists of either a level 'sweeet sweet sweet sweet sweet', an alternating 'chi-bow sweet-zee-sweet-zee-sweet-zee', or a medium-pitched whistle followed by two high notes repeated as 'chuu chit-chit! chuu chit-chit! chuu'. It also gives nasal rasps typical of tits.",
+"bird_16_about":
+"A tiny swiftlet that is common and highly conspicuous, ranging from sea coasts to mountains. It occurs over most habitats throughout its range and is always seen in flight when away from its nesting colonies.", 
+
+"bird_16_habitat":
+"This species ranges across almost all habitats, frequently flying low over forests, streams, clearings, and roads.", 
+
+"bird_16_description":
+"A tiny swiftlet measuring around 94 mm (3.5 inches) in length with a head width of 14 mm and a slightly forked tail. It is characterized by glossy, blue-black upperparts (often showing a greenish-blue tinge) and a diagnostic white belly. It is smaller and shorter-winged than the Uniform, Three-toed, Bare-legged, Mayr’s, Mountain, and White-rumped Swiftlets. Some forms show a poorly defined white rump, which is sharply defined compared to other white-rumped races.", 
+
+"bird_16_behavior":
+"It displays a unique bat-like, fluttering flight action that distinguishes it from other species. It often flies within flocks that regularly mix with other swiftlet species. It is not known to echolocate and gives a twittering call.",
+"bird_17_about":
+"The Rufous-tailed Jungle-Flycatcher (Rhinomyias ruficauda) is a drab, medium-sized flycatcher endemic to the central and southern Philippines, ranging from the eastern Visayas south to Mindanao and Basilan. It was formerly grouped with the Crocker Jungle Flycatcher and Sulu Jungle Flycatcher under the name 'Chestnut-tailed Jungle Flycatcher.'", 
+
+"bird_17_habitat":
+"This uncommon species inhabits lowland and foothill forests, up to about 1000 meters in elevation. It is typically found in the dark forest understory or along the forest edge.", 
+
+"bird_17_description":
+"A medium-sized flycatcher measuring around 146 mm (5.5 inches) in length with a long, slender bill. It features a warm rufous tail, a white throat, a faint olive breast band, and a diffusely brown-washed chest. It is distinguished from the smaller Cryptic and Little Slaty Flycatchers, which have buffier breast bands and more rufous upperparts. Note that the Sulu race (occularis) features a broad rufous eyering.", 
+
+"bird_17_behavior":
+"It is generally unobtrusive and difficult to spot, typically seen perched upright a few meters from the ground in the dark understory where it forays for food. Its vocalizations include a rapid 1 to 3 note 'chirr chirr' often followed by a buzz or trill, as well as a song made of a jumbled series of high and squeaky notes interspersed with short buzzes."
+
 }
