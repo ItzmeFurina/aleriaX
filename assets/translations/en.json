@@ -339,7 +339,7 @@
 "bird_3_behavior": "The Philippine Coucal is shy and secretive, usually seen alone or in pairs. It forages on or near the ground, feeding on insects and small animals such as reptiles. It is more active during dawn and dusk. Its call is loud and distinctive, including repeated staccato notes like 'wok-wok-wok' and explosive calls such as 'jek-wok-wok'. It is often heard before it is seen due to its hidden behavior.",
   "bird_4_about": "A fairly large, long-tailed bird that is unmistakable to spot. It holds a unique status as the only species of trogon found in the Philippines.",
   "bird_4_habitat": "Commonly found in lowland forests, lower mountain forests, and forests that have grown back after being cleared or damaged. They prefer to stay in the lower, shaded levels of the forest beneath the tall treetops, usually resting on vines or branches about 5 to 10 meters above the ground.",
-  "bird_4_description": "Both sexes share a brown back, barred wings, a white undertail, a yellow bill, and blue skin around the eyes. The spectacular male stands out with a black head, a pink chest, and a red belly. The female, on the other hand, has an olive-brown head and mustard-yellow underparts.",
+  "bird_4_description": "A medium-sized bird measuring around 304 mm (12 inches) in length. Both sexes share a brown back, barred wings, a white undertail, a yellow bill, and distinct blue skin around the eyes. The spectacular male stands out with a black head, a pink chest, and a brilliant red belly. The female, on the other hand, is more subdued, featuring an olive-brown head and mustard-yellow underparts",
   "bird_4_behavior": "Usually seen alone or in pairs, they like to sit quietly on vines or branches in the shadows before flying out to grab fruit from nearby trees. Their unique song is a soft, descending series of notes that speeds up at first, then gradually slows down toward the end.",
   "bird_5_about": "The smallest Philippine woodpecker, which is completely unmistakable as no other woodpecker of a similar size occurs within its range. It is an endemic bird that is frequently seen joining mixed-species feeding flocks.",
   "bird_5_habitat": "Found in lowland, foothill, and montane forests, forest edges, and more open wooded areas. It actively utilizes the forest layers from the understory all the way up to the canopy.",
@@ -449,6 +449,164 @@
 "A medium-sized flycatcher measuring around 146 mm (5.5 inches) in length with a long, slender bill. It features a warm rufous tail, a white throat, a faint olive breast band, and a diffusely brown-washed chest. It is distinguished from the smaller Cryptic and Little Slaty Flycatchers, which have buffier breast bands and more rufous upperparts. Note that the Sulu race (occularis) features a broad rufous eyering.", 
 
 "bird_17_behavior":
-"It is generally unobtrusive and difficult to spot, typically seen perched upright a few meters from the ground in the dark understory where it forays for food. Its vocalizations include a rapid 1 to 3 note 'chirr chirr' often followed by a buzz or trill, as well as a song made of a jumbled series of high and squeaky notes interspersed with short buzzes."
+"It is generally unobtrusive and difficult to spot, typically seen perched upright a few meters from the ground in the dark understory where it forays for food. Its vocalizations include a rapid 1 to 3 note 'chirr chirr' often followed by a buzz or trill, as well as a song made of a jumbled series of high and squeaky notes interspersed with short buzzes.",
+"bird_18_about":
+"The Philippine Hanging-Parrot (Colasisi) is the smallest parrot in the Philippines. It is a very small, common bird often found in lowland and foothill wooded areas, and even in city gardens.", 
+
+"bird_18_habitat":
+"This species is common across all forest types, ranging from lowlands to montane forests. It is also frequently found in gardens, particularly near coconut and banana plants.", 
+
+"bird_18_description":
+"Measuring about 150 mm (6 inches) in length, this parrot has a small body and a long, pointed orange upper bill with orange legs. It is overall green with a red forehead and rump, and a small orange patch on the back of its head. Males have variable amounts of red or orange on the crown and a large orange chest patch, while females feature a bluish face. Compared to the Guaiabero, it is smaller-bodied with a longer tail.", 
+
+"bird_18_behavior":
+"It feeds primarily on flowers and nectar, especially from coconuts and bananas. It exhibits a fast, undulating flight pattern. Its voice is distinctive, consisting of a pulsing series of sharp, twittering notes like 'twick twick twick', 'tsik-tsik-tsik!', or a rapid 2-note 'seep seep' repeated while flying.",
+"bird_19_about":
+"The Black Shama (Copsychus cebuensis) is a medium-sized, long-tailed bird that is uncommon and shy. It is endemic to Cebu, and it is the only bird of its similar shape and size found on the island.", 
+
+"bird_19_habitat":
+"This species inhabits lowland forests, bamboo groves, and scrub, with a specific preference for valley bottoms and dense forest understories.", 
+
+"bird_19_description":
+"A medium-sized bird measuring around 203 mm (8 inches) in length, featuring a long tail. Males are entirely black with a beautiful glossy sheen, whereas females are characterized by a sooty gray body paired with a rusty-colored belly.", 
+
+"bird_19_behavior":
+"It is a shy bird that catches insects on the ground, within the undergrowth, or even on the wing while flying. Its vocalization consists of a long, varied series of melodious whistles, with a song that sounds like a series of long, slightly out-of-tune, and often quavering whistles.",
+"bird_20_about":
+"A small, chunky, and widespread little barbet that is common, noisy, and conspicuous. It features streaked underparts and a well-patterned face, making it one of the more distinctively marked small birds within its range.", 
+
+"bird_20_habitat":
+"This species favors open woodlands, forest edges, and gardens in lowland and foothill areas. It is found in all forest types and can range up into higher elevations in the Philippines and Indonesia.", 
+
+"bird_20_description":
+"A small bird measuring around 146 mm (5.5 inches) in length with a thick dark bill. It is green above and striped yellow and green below, featuring a red forehead/crown and yellow coloration around the eye and throat. A black eyestripe and a black band border the rear of the crown, and it showcases a distinct red 'badge' across its upper chest. Females average slightly duller than males with narrower red badges, while immatures lack all red and have faint streaking on the throat. Note that subspecies in the central Philippines have bright red-and-black faces.", 
+
+"bird_20_behavior":
+"It is commonly found in the canopy, often perched on exposed dead limbs either alone or in pairs. While common, it can be hard to see in the dense foliage, but it is easily identified by its vocalization—a long, prolonged series of loud single notes that sound like 'poke poke poke...' or 'kuk-kuk-kuk', given less than 1.0 second apart and repeated for several minutes, often performed in a duet.",
+
+"bird_21_about":
+"The Common Emerald-Dove (Chalcophaps indica) is a brightly-colored, medium-sized dove that is common but quite shy. It is a distinctive bird of the forest floor, easily recognized by its vibrant coloration and quiet nature.", 
+
+"bird_21_habitat":
+"This species inhabits a wide variety of forested habitats, ranging from early second-growth forests to virgin forests and montane areas, from the lowlands up to about 1000 meters in elevation. It is frequently seen along well-shaded trails, logging roads, and forest clearings.", 
+
+"bird_21_description":
+"A chunky dove measuring around 251 mm (10 inches) in length. It features diagnostic bright emerald-green wings, a coral-red bill, an ash-gray forehead, and two broad, whitish-gray bars on its lower back and rump. Males display an extensive silver cap on their head, which the female lacks.", 
+
+"bird_21_behavior":
+"It is a terrestrial bird that spends a lot of time on the forest floor, often encountered when it is flushed from a dark trail. When moving through the forest, it typically flies low down pathways and roads. Its vocalization is a series of solemn, mournful, and hiccuping coos sounding like 'ti-woo, ti-woo, ti-woo' or a pulsing 'tik-hooot' every 1.5 seconds, where the first part is barely audible and the second part is drawn out and rising.",
+"bird_22_about":
+"The Coleto (Sarcops calvus) is a fairly large, unmistakable, and highly distinctive bird. It is a common sight in the forest canopy and open wooded areas, typically traveling in small groups.", 
+
+"bird_22_habitat":
+"This species is common in forests, forest edges, and clearings, ranging from the lowlands up to low elevations in the mountains. It frequently favors the canopy and is often seen perched out in the open on exposed snags or dead branches.", 
+
+"bird_22_description":
+"A fairly large bird measuring approximately 292 mm (11.5 inches) in length. It is incredibly unique and unmistakable due to its head being mostly covered with bare, pinkish flesh. It features a pale gray mantle that runs from the back of the neck down to a whitish-gray rump and sides. The rest of its underparts and wings are sharply contrasting in black.", 
+
+"bird_22_behavior":
+"It is a highly social bird that travels through the canopy in small groups. When in flight, its wings produce a distinct whirring sound. Its vocalization is incredibly varied and complex—a delightful combination of tinkling, chime-like notes mixed with mechanical, harsh gurgles, sputters, clicks, squeals, metallic warbling, and piping notes.",
+
+"bird_23_about":
+" is a small, long-billed, and long-tailed bird that is common but noisy and secretive. It is a distinctive occupant of the lower levels of lowland forests.", 
+
+"bird_23_habitat":
+"This species is common in dense, tangled undergrowth within forests, second-growth vegetation, and forest edges. It is typically found in lowland areas, where it stays low to the ground and hidden in the foliage.", 
+
+"bird_23_description":
+"A small bird measuring around 128 mm (5 inches) in length with a long bill, a long tail, and orange legs. It features a prominent rufous cap, olive-green wings and tail, a gray back of the neck, a gray back, and a streaked gray chest with a pale belly. In Luzon, a green-backed race is restricted to the central and northern areas, overlapping with the Grey-backed Tailorbird in central Luzon. It is somewhat similar to leaf-warblers but stands out due to its longer bill and rufous cap.", 
+
+"bird_23_behavior":
+"It is a noisy but shy bird that is not easy to see as it moves through the dense undergrowth alone or in pairs, occasionally cocking its tail upward. Its vocalizations are loud and varied, including a continuous 'tuutt p-p-p-p' or 'chew-a-dee twee-purrr' with a sharp 'speee' alarm call. Its song is a medium-pitched, whistled melody sounding like 'plik-wod plick-wee,' which is sometimes performed as a duet, and it also delivers downslurred nasal scolds.",
+
+"bird_24_about":
+"The Brahminy Kite (Haliastur indus) is a medium-sized raptor that is common in open areas and highly associated with water. It is an unmistakable bird of prey known for its striking colors and rounded tail, distinguishing it from other kites.", 
+
+"bird_24_habitat":
+"This species is common in open areas, often found near inland and coastal wetlands, but it also ranges into the mountains up to elevations of 1500 meters. In certain regions like Australia, it is largely restricted to coastal wetlands and is alternately known as the 'Red-backed Sea Eagle.'", 
+
+"bird_24_description":
+"A large bird of prey measuring around 510 mm (20 inches) in length with a massive wingspan of 1220 mm (48 inches). Adults are unmistakable, featuring a diagnostic contrasting white head and breast that sharply stands out against their otherwise brick brown or rufous plumage and black primary feathers. Immatures and juveniles are darker brownish-black with a paler or buff head, a reddish-brown breast with pale shaft streaks, and prominent white patches under the wings. They can be distinguished from the much larger immature Grey-headed Fish-Eagle.", 
+
+"bird_24_behavior":
+"It is frequently seen soaring over waterways and open fields. In flight, its wings are held forward and slightly bent at the wrist. Its vocalization is highly distinctive, consisting of a nasal, drawn-out call that sounds like 'ah-a-eeehhhh' or a cat-like 'Kyeeerrh.'",
+"bird_25_about":
+"The Blue-throated Bee-eater (Merops viridis) is a bright green, medium-sized insect hunter that is fairly common. It is a distinctive bird known for its colorful plumage, specialized hunting habits, and long central tail feathers.", 
+
+"bird_25_habitat":
+"This species is fairly common in open country, cleared fields adjacent to forests, and grasslands. It is frequently seen perched in high, open areas such as exposed branches, snags, and telephone wires.", 
+
+"bird_25_description":
+"A striking bird measuring around 280 mm (11 inches) in length, including its long trailing central tail feathers. Adults have a bright green body, a distinct bright blue throat, and an orange-brown (chestnut) crown and nape, with both sexes looking alike. Juveniles can be distinguished by their paler blue throat, lack of orange-brown coloration, and absence of the long tail extensions. It is separated from the similar Blue-tailed Bee-eater by its blue throat and chestnut head.", 
+
+"bird_25_behavior":
+"It is an active insect hunter that catches its prey on the wing while flying, either alone or in groups. It often hunts from exposed perches like telephone lines, where it rubs its venomous quarry (such as bees and wasps) against the surface to disarm it before eating. Its vocalization consists of a loud, clear, and inflected 'phil-ip phil-ip phil-ip', 'pit pit pit', or 'chileep' given while in flight.",
+"bird_26_about":
+"The Blue-headed Fantail (Rhipidura cyaniceps) is a medium-sized, long-tailed bird that is common in forests. It is an active and lively species that is frequently seen participating in mixed-species feeding flocks.", 
+
+"bird_26_habitat":
+"This species thrives in both primary and secondary forests, spanning from the lowlands up to mountain elevations of about 2000 meters. It is native to the islands of Luzon and Catanduanes.", 
+
+"bird_26_description":
+"A medium-sized bird showcasing distinct sexual dimorphism in size, with males measuring around 180 mm (7 inches) and females around 152 mm (6 inches) in length. It features a dull blue head, chest, back, and shoulders, accented by paler blue streaking on the crown and chest. It has a buff belly, contrasted by a rufous lower back, rump, outer tail feathers, and wings, along with dark central tail feathers and a dark edge to the wing. While it looks somewhat similar to the Black-naped Monarch, it can be easily distinguished by its rufous rump and tail.", 
+
+"bird_26_behavior":
+"It is a highly active forager that often cocks and fans its long tail out wide while searching for food. Its vocalization consists of single sharp 'pik!' or 'chick' notes given at intervals, which can speed up into a rapid metallic staccato series sounding like 'chip-chip-chip-chip chip chip'.",
+"bird_27_about":
+"The Black-naped Oriole (Oriolus chinensis) is a medium-sized, strikingly vibrant bird that is common and widespread. It is a typical yellow and black Old World oriole known for its large size, bold colors, and loud, pleasant vocalizations.", 
+
+"bird_27_habitat":
+"This adaptable species thrives in a wide variety of habitats, including early second-growth forests, open scrub, plantations, and gardens. While it is frequently found in lowland open country, it actively forages up in the forest canopy.", 
+
+"bird_27_description":
+"A fairly large bird measuring around 268 mm (10.5 inches) in length. It features a highly distinctive bright golden-yellow and black plumage that separates it from other orioles. The adult male is entirely golden-yellow, except for its black wings, black tail (both with yellow tips), a deep pinkish bill, and a broad black band extending through the eyes. The female is similar to the male but displays more yellowish-green upperparts, while juveniles are characterized by having streaked underparts.", 
+
+"bird_27_behavior":
+"It is a fairly tame, conspicuous, and noisy bird that can be found alone or traveling in groups. Its loud and melodious calls can be heard from far away, consisting of a pleasant, repeated 'pee-yaaaaooww' or 'kee-aaaooww' given every few seconds. It is a highly social caller, and several birds are often heard vocalizing together in a chorus.",
+"bird_28_about":
+"The Asian Glossy Starling (Aplonis panayensis) is a medium-sized, fierce-looking songbird that is common and highly gregarious. It is a noisy species native to Southeast and South Asia, known for its highly social nature and adaptability to human environments.", 
+
+"bird_28_habitat":
+"This species thrives in urban, suburban, and agricultural areas, being a common sight in cities, towns, parks, and farmlands. It ranges across the lowlands from second-growth vegetation down to busy downtown city centers, completely avoiding true forests. It is frequently seen perching on telephone wires, fence posts, and buildings, and it commonly roosts in trees or even behind commercial billboards.", 
+
+"bird_28_description":
+"A heavily built songbird measuring around 202 mm (8 inches) in length, characterized by its thick, decurved bill. Adults appear entirely dark, but reveal a striking greenish metallic gloss under good lighting. They are most famous for their piercing, ruby-red eyes (though some regional populations outside the Philippines have pale irises). Juveniles look remarkably different, featuring a dark gray-brown upper body and a heavily streaked white belly. It is larger than the Short-tailed Glossy Starling, which is instead confined to higher elevations in or near forests.", 
+
+"bird_28_behavior":
+"It is a highly social and conspicuous bird that travels, flies, and roosts in small to very large, noisy flocks. Their movements to and from roosting sites are loud and energetic. Its vocalization is a prominent, loud 'seeeup' interspersed with sharp, metallic notes that sound like 'chank' and 'chillank.'",
+"bird_29_about":
+"The Balicassiao (Dicrurus balicassius) is a medium-sized, long-tailed bird that is common in forests. It is the only drongo found within its range in the northern and central Philippines, known for its loud, noisy groups and striking black plumage.", 
+
+"bird_29_habitat":
+"This species is common in lowland and foothill forests, as well as forest edges, usually occurring below elevations of 1200 meters. It is native to the northern and central parts of the Philippines.", 
+
+"bird_29_description":
+"A medium-sized bird measuring around 266 mm (10 inches) in length. It features an entirely black plumage accented by glossy blue upperparts and glossy streaks on the head and neck. Its long tail is highly distinct, flaring out and splaying at the tip with upturned edges. A white-bellied race found in the central Philippines may represent a separate species altogether. It is larger with a thicker bill and upturned tail tips compared to the similar Philippine Drongo-Cuckoo, and it is less chunky with a longer, more splayed tail than the Philippine Fairy-Bluebird.", 
+
+"bird_29_behavior":
+"It is a vocal bird that travels in noisy groups and frequently perches out in the open, flying out to catch insects and other prey mid-air. It is an excellent mimic; its vocalizations consist of a complex mixture of clear whistles, grating scolds, screeches, sharp 'chunk' sounds, and frequent imitations of other bird species.",
+"bird_30_about":
+"The Black-naped Monarch (Hypothymis azurea) is a small, beautifully colored flycatcher-like bird that is a common resident across the Philippines. It is a highly active and conspicuous forest inhabitant known for its striking blue male plumage and spirited aerial hunting skills.", 
+
+"bird_30_habitat":
+"This adaptable species is a common resident all over the Philippines, thriving in both dry and wet forested areas from sea level up into the foothills. It is frequently found in disturbed forests and forest edges.", 
+
+"bird_30_description":
+"A small bird measuring around 150 mm (6 inches) in length, exhibiting distinct differences between sexes. The beautiful male is a vibrant azure-blue with a prominent black nape patch, a thin black gorget (throat band), and black feathers on top of the bill, complemented by grayish-white underparts. The female lacks the black nape patch and gorget markings, featuring a brown back, gray-brown wings, and bright blue restricted only to her head. Both sexes share the black feathers above the bill and grayish-white underparts.", 
+
+"bird_30_behavior":
+"It is an active and agile bird that often joins mixed-species feeding flocks. Like typical flycatchers, it hawks in mid-air to catch its insect prey on the wing. Its vocalizations include a bland, unremarkable song consisting of a repeated 'wi-wi-wi-wi-wi-wi-wi'. Its calls are much more distinctive, featuring a rising 'wheeet...' followed by a raspy 'twe-chitt', a harsh nasal 'wheh', and a sharp, explosive 'whi-cheh!'",
+"bird_31_about":
+"The Black-chinned Fruit-Dove (Ptilinopus leclancheri) is a medium-sized, portly green dove of tropical forest canopies. It is a stunning species native to the Philippines, known for the striking and contrasting colors of both the male and female birds.", 
+
+"bird_31_habitat":
+"This species inhabits tropical lowland forest canopies and forest patches up to elevations of 1500 meters. While generally uncommon on the larger islands, it can be quite common on smaller islands, such as the Batan Islands.", 
+
+"bird_31_description":
+"A heavily built dove measuring between 254 to 280 mm (10 to 11 inches) in length, exhibiting strong differences between sexes. The male is unmistakable, featuring a cream-white head, neck, and upper breast that sharply contrast with its dark wings, tail, and body, though its black chin is very difficult to see in the field. The female is altogether a dark mossy green with a contrasting pale yellow bill, making her unlike any other pigeon in its range. Immature birds can be identified by their gray throat, lack of a yellow wash on the breast, and a whitish belly. It can be distinguished from the larger Spotted Imperial-Pigeon, which also has a gray breast and dark belly but lacks the black chin.", 
+
+"bird_31_behavior":
+"It is a quiet and low-profile canopy dweller that can be difficult to spot despite its bright colors. Its vocalization is a deep, throaty, and hollow 'rrrooooooo' or 'rooo0000' that starts sharply, tapers off at the end, and lasts about 0.4 to 0.7 seconds. This call is often repeated but does not carry very far through the dense forest."
+
 
 }

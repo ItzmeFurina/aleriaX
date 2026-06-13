@@ -536,10 +536,10 @@ const List<Map<String, dynamic>> kBirds = [
       }
     ],
     "sound": "sounds/woodpecker.mp3",
-    "about": "bird_16_about",
-    "habitat": "bird_16_habitat",
-    "description": "bird_16_description",
-    "behavior": "bird_16_behavior",
+    "about": "bird_17_about",
+    "habitat": "bird_17_habitat",
+    "description": "bird_17_description",
+    "behavior": "bird_17_behavior",
     "status": "Other Wildlife Species",
     "recencyStatus": "endemic",
     "family": "Muscicapidae",
@@ -550,6 +550,394 @@ const List<Map<String, dynamic>> kBirds = [
       }
     ],
   },
+ {
+    "name": "Colasisi",
+    "scientific": "Loriculus philippensis",
+    "images": ["assets/birds/Colasisi.jpeg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_18_about",
+    "habitat": "bird_18_habitat",
+    "description": "bird_18_description",
+    "behavior": "bird_18_behavior",
+    "status": "Critically Endangered",
+    "recencyStatus": "endemic",
+    "family": "Psittacidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+  {
+    "name": "Black shama",
+    "scientific": "Copsychus cebuensis",
+    "images": ["assets/birds/Black_Shama.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_19_about",
+    "habitat": "bird_19_habitat",
+    "description": "bird_19_description",
+    "behavior": "bird_19_behavior",
+    "status": "Endangered",
+    "recencyStatus": "endemic",
+    "family": "Muscicapidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+   {
+    "name": "Coppersmith Barbet",
+    "scientific": "Psilopogon haemacephalus haemacephalus	(Statius Muller, 1776)",
+    "images": ["assets/birds/Coppersmith_Barbet.jpg"],
+    "imageSource": [
+      {
+        "author": "Sri Srikumar",
+        "platform": "iNaturalist",
+        "license": "CC0 1.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_20_about",
+    "habitat": "bird_20_habitat",
+    "description": "bird_20_description",
+    "behavior": "bird_20_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "endemic",
+    "family": "Megalaimidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+    {
+    "name": "Common Emerald Fruit Dove",
+    "scientific": "Chalcophaps indica",
+    "images": ["assets/birds/Common_Emerald_Fruit Dove.jpg"],
+    "imageSource": [
+      {
+        "author": "Scott Loarie",
+        "platform": "iNaturalist",
+        "license": "CC01 1.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_21_about",
+    "habitat": "bird_21_habitat",
+    "description": "bird_21_description",
+    "behavior": "bird_21_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "endemic",
+    "family": "Columbidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+   {
+    "name": "Coleto",
+    "scientific": "Sarcops calvus",
+    "images": ["assets/birds/Coleto.jpeg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_22_about",
+    "habitat": "bird_22_habitat",
+    "description": "bird_22_description",
+    "behavior": "bird_22_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "endemic",
+    "family": "Sturnidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Chestnut-crowned Tailorbird",
+    "scientific": "Orthotomus castaneiceps (Walden, 1872)",
+    "images": ["assets/birds/Chestnut_crowned_Tailorbird.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_23_about",
+    "habitat": "bird_23_habitat",
+    "description": "bird_23_description",
+    "behavior": "bird_23_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "endemic",
+    "family": "Cisticolidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+   {
+    "name": "Brahminy Kite",
+    "scientific": "Haliastur	indus	intermedius Blytrh, 1865",
+    "images": ["assets/birds/Brahminy_Kite.jpeg"],
+    "imageSource": [
+      {
+        "author": "Nikhil R R",
+        "platform": "iNaturalist",
+        "license": "CC0 1.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_24_about",
+    "habitat": "bird_24_habitat",
+    "description": "bird_24_description",
+    "behavior": "bird_24_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Native",
+    "family": "Accipitridae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Blue-throated Bee-eater",
+    "scientific": "Merops viridis",
+    "images": ["assets/birds/Blue-throated Bee-eater.jpg"],
+    "imageSource": [
+      {
+        "author": "Steven Bodzin",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_25_about",
+    "habitat": "bird_25_habitat",
+    "description": "bird_25_description",
+    "behavior": "bird_25_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Meropidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Blue-headed Fantail",
+    "scientific": "Rhipidura cyaniceps",
+    "images": ["assets/birds/Blue-headed_Fantail.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_26_about",
+    "habitat": "bird_26_habitat",
+    "description": "bird_26_description",
+    "behavior": "bird_26_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Rhipiduridae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Black-naped Oriole",
+    "scientific": "Oriolus chinensis (Linnaeus, 1766)",
+    "images": ["assets/birds/Black-naped_Oriole.jpg"],
+    "imageSource": [
+      {
+        "author": "Юрий Носков",
+        "platform": "iNaturalist",
+        "license": "CC0 1.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_27_about",
+    "habitat": "bird_27_habitat",
+    "description": "bird_27_description",
+    "behavior": "bird_27_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Oriolidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Asian Glossy Starling",
+    "scientific": "Aplonis panayensis",
+    "images": ["assets/birds/Asian_Glossy_Starling.jpg"],
+    "imageSource": [
+      {
+        "author": "Timotej Velkov",
+        "platform": "iNaturalist",
+        "license": "CC0 1.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_28_about",
+    "habitat": "bird_28_habitat",
+    "description": "bird_28_description",
+    "behavior": "bird_28_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Indigenous",
+    "family": "Sturnidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Balicassiao",
+    "scientific": "Dicrurus balicassius",
+    "images": ["assets/birds/Balicassiao.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_29_about",
+    "habitat": "bird_29_habitat",
+    "description": "bird_29_description",
+    "behavior": "bird_29_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Anatidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+  {
+    "name": "Black-naped Monarch",
+    "scientific": "Hypothymis azurea",
+    "images": ["assets/birds/Black-naped_Monarch.jpg"],
+    "imageSource": [
+      {
+        "author": "Dan Vickers",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_30_about",
+    "habitat": "bird_30_habitat",
+    "description": "bird_30_description",
+    "behavior": "bird_30_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Resident",
+    "family": "Monarchidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+  {
+    "name": "Black-chinned Fruit Dove",
+    "scientific": "Ptilinopus leclancheri",
+    "images": ["assets/birds/Black-chinned_Fruit_Dove.jpeg"],
+    "imageSource": [
+      {
+        "author": "Pauline Carmel Joy Eje",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_31_about",
+    "habitat": "bird_31_habitat",
+    "description": "bird_31_description",
+    "behavior": "bird_31_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Columbidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
 
 ];
 
