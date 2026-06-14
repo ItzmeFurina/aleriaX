@@ -606,7 +606,128 @@
 "A heavily built dove measuring between 254 to 280 mm (10 to 11 inches) in length, exhibiting strong differences between sexes. The male is unmistakable, featuring a cream-white head, neck, and upper breast that sharply contrast with its dark wings, tail, and body, though its black chin is very difficult to see in the field. The female is altogether a dark mossy green with a contrasting pale yellow bill, making her unlike any other pigeon in its range. Immature birds can be identified by their gray throat, lack of a yellow wash on the breast, and a whitish belly. It can be distinguished from the larger Spotted Imperial-Pigeon, which also has a gray breast and dark belly but lacks the black chin.", 
 
 "bird_31_behavior":
-"It is a quiet and low-profile canopy dweller that can be difficult to spot despite its bright colors. Its vocalization is a deep, throaty, and hollow 'rrrooooooo' or 'rooo0000' that starts sharply, tapers off at the end, and lasts about 0.4 to 0.7 seconds. This call is often repeated but does not carry very far through the dense forest."
+"It is a quiet and low-profile canopy dweller that can be difficult to spot despite its bright colors. Its vocalization is a deep, throaty, and hollow 'rrrooooooo' or 'rooo0000' that starts sharply, tapers off at the end, and lasts about 0.4 to 0.7 seconds. This call is often repeated but does not carry very far through the dense forest.",
+"bird_32_about":
+"The White-browed Shama (Copsychus luzoniensis) is a medium-sized, long-tailed songbird native to the lowland and foothill forests of the Philippines. It is a shy and elusive forest inhabitant that is far more frequently heard than seen, highly renowned for its exceptionally beautiful and melodious singing voice.", 
 
+"bird_32_habitat":
+"This species is common near the ground in lowland and foothill forest habitats, typically occurring at elevations below 1000 meters. It thrives in dense understory layers, where it lives either alone or in pairs.", 
+
+"bird_32_description":
+"A medium-sized bird exhibiting distinct sexual dimorphism in its size and plumage. Males measure around 180 mm (7 inches) and feature a glossy black head, chest, and upperparts, accented by a single white wingbar, a white belly, pale orange sides, and white outer tail feathers. Females are slightly smaller, measuring around 166 mm (6.5 inches), and sport a gray face and chest, a brown cheek, crown, back, and wings. Both sexes share a highly prominent, long white eyebrow (supercilium) and a rufous rump. It can be distinguished from the Philippine Magpie-Robin by its white eyebrow and rufous rump, and from the White-browed Shortwing (which overlaps around 1000 meters) by its white breast and belly.", 
+
+"bird_32_behavior":
+"It is a shy, low-profile bird that spends most of its time near the forest floor, making it difficult to spot in the wild. Despite its secretive nature, it is highly conspicuous due to its vocalization. Its song is a pleasant, varied, and loud series of melodious whistles that rise and fall, lasting up to 11 seconds and often finishing in a low, descending warbling trill.",
+
+"bird_33_about":
+"The Yellow-vented Bulbul (Pycnonotus goiavier) is a medium-sized, attractive songbird that is highly common and recognizable. As the most common urban bulbul in Southeast Asia, it is a familiar and welcome presence known for its cheerful, bubbling vocalizations.", 
+
+"bird_33_habitat":
+"This adaptable species thrives in urban and suburban environments, being a common sight in cities, parks, gardens, towns, and plantations. It also inhabits open forests, forest edges, scrub, and early secondary growth, but it is completely absent from mature, undisturbed forests. It frequently nests right in residential gardens.", 
+
+"bird_33_description":
+"A distinctively marked songbird measuring around 190 mm (7.5 inches) in length. It features a brown upper body, whitish underparts, and bright yellow undertail coverts (vent). Its head is characterized by a diagnostic broad white eyebrow, a thick black line extending between the bill and the eye, and a weak, slightly peaked crest with a dark front edge. The combination of the broad white eyebrow and bright yellow vent is entirely diagnostic for this species.", 
+
+"bird_33_behavior":
+"It is a conspicuous and social bird found alone, in pairs, or traveling in small groups. It is highly vocal, delivering rolling, variable songs and lively, multiple-note calls. Its noisy but pleasant bubbling sounds include repeated notes like 'cho', 'chop', 'cho-cho', 'pi-ro', or 'pi-rop', which are often strung together into longer, musical series.",
+"bird_34_about":
+"The White-eared Brown-Dove (Phapitreron leucotis) is a fairly small, distinctively marked dove native to the Philippines. It is a common forest inhabitant that is highly conspicuous due to its unique, accelerating vocalizations and easily recognized facial markings.", 
+
+"bird_34_habitat":
+"This adaptable species is common across a wide range of habitats, from early second growth and lowland forests to foothill and montane forests up to elevations of 1600 meters. It thrives in both dense forest interiors and forest edges.", 
+
+"bird_34_description":
+"A fairly small dove measuring around 230 mm (9 inches) in length. It features a brown upper body, a gray or pinkish head, neck, and chest, a pale pinkish belly, and distinct white corners to its tail. Its most diagnostic features are the prominent black and pale streaks under the eye, a small triangle of bare skin behind the eye, a bluish iridescent patch on the back of the neck, and a greenish-bronze collar. It can be distinguished from other brown-doves in its range by its smaller size, shorter bill, and gray undertail coverts. Specifically, it differs from the Amethyst Brown-Dove by having blue on the back of the neck and white under the base of the tail.", 
+
+"bird_34_behavior":
+"It is typically encountered singly or in pairs moving through the forest and edge habitats. While it can be low-profile visually, it is highly conspicuous by its call. Its song features a distinct, easily imitated whistling 'hoot-ho hoot-ho hoot hoot hoot hoot-hoot-hoot' that accelerates but decreases down the scale, as well as an accelerating series of rising 'wup' notes.",
+"bird_35_about":
+"The Garden Sunbird (Cinnyris jugularis) is a tiny, highly active songbird that is endemic to the Philippines (excluding Palawan). Formerly grouped under the 'Olive-backed Sunbird,' it is a very familiar and recognizable backyard species known for its spirited movements and cheerful chirping.", 
+
+"bird_35_habitat":
+"This adaptable species is the most common lowland sunbird in the country, thriving in coconut plantations, second growth, scrub, forest edges, parks, towns, and suburban gardens below elevations of 1000 meters. It is a familiar sound even in urban environments and cities.", 
+
+"bird_35_description":
+"A tiny sunbird measuring around 114 mm (4.5 inches) in length. Both sexes share a plain olive-green upper body, a uniform yellow belly, and distinct white tail edges that are flared out in flight. It exhibits distinct differences between sexes: the spectacular male flashes a striking, iridescent blue throat, while the female features a plain yellow throat and a yellow eyebrow. It can be distinguished from other sunbirds in its range by its uniform olive back and yellow underparts. The 'aurora' subspecies from Palawan resembles the Flaming Sunbird, but their geographical ranges do not overlap.", 
+
+"bird_35_behavior":
+"It is a highly energetic and active bird that constantly flits through the canopy and garden flowers to feed on nectar and small insects. Its vocalizations include a fast, jumbled series of rising whistles and squeaks, a sharp 'che-wheeeeet', and a loud, clear, rising 'sweeet sweeet' or 'dweet' that is frequently heard throughout the day.",
+"bird_36_about":
+"The Spotted Wood-Kingfisher (Actenoides lindsayi) is a striking, medium-sized forest-dwelling kingfisher native to the Philippines. Unlike typical river kingfishers, it is a shy inhabitant of the dark forest interior, celebrated for its beautifully patterned plumage and loud pre-dawn vocalizations.", 
+
+"bird_36_habitat":
+"This species is fairly common in lowland and foothill forest habitats. It primarily stays within the dense understory of the forest, where it can be found living either singly or in pairs.", 
+
+"bird_36_description":
+"A medium-sized kingfisher measuring around 254 mm (10 inches) in length, featuring a bicolored bill that is black on top and orange below. It is unmistakable in its range, characterized by a dark green upper body with heavy buff spotting, and whitish underparts with dark scaling. Its head has a distinctive dark green cap, a broad black band through the eye reaching the back of the head, and a turquoise border sitting above the black eyestripe and wrapping around the nape. It exhibits distinct differences between sexes: the male boasts a full rufous collar, throat, and band below the eye, complemented by a bright blue moustache and a blue band behind the eye. In contrast, the female features a green moustache and a green band behind the eye.", 
+
+"bird_36_behavior":
+"It is a low-profile bird that perches completely motionless in dark recesses of the understory, making it highly elusive during the day. However, it becomes very noisy during the pre-dawn chorus. Its dawn song consists of a single downslurred whistle, 'wee-ooo', repeated every few seconds. Its vocalization also features a ringing whistle 'ptuuooo' and an explosive, stuttering trill 'tu-tu-tu-tu-tu' that is followed by a descending, drawn-out 'tuuu tuuu tuu-a tuu-a tuu-a'.",
+"bird_37_about":
+"The Spotted Buttonquail (Turnix ocellatus) is a medium-sized ground bird endemic to the island of Luzon in the Philippines. It is a secretive and elusive species that prefers walking over flying, highly recognized as the largest buttonquail species found in the country.", 
+
+"bird_37_habitat":
+"This species is common in mixed habitats from the lowlands up to mountain regions reaching elevations of 2200 meters. It thrives in scrub, open dry forests, bamboo thickets, forest leaf litter, and the edges of shrubs, though it is rarely found in pure grassland. It is frequently encountered along forested roads.", 
+
+"bird_37_description":
+"A medium-sized ground-dwelling bird measuring around 180 mm (7 inches) in length, featuring distinctive yellow legs and a yellow bill. It features a brown back with a strong checkered pattern, prominent black spots on the wings, a rufous chest, and a speckled head. It exhibits distinct differences between sexes: the female has a black throat and a black head accented with white stripes and spots, while the male has a white throat. It is the largest Philippine buttonquail and can be distinguished from the smaller, rarer Worcester's Buttonquail by its grayish-buff flanks and undertail coverts. It can also be separated from the Small and Luzon Buttonquails by its larger overall size.", 
+
+"bird_37_behavior":
+"It is a highly secretive and cautious bird that mostly forages quietly on the ground within forest leaf litter. Once it detects danger or is spotted by humans, it quickly runs back into thick cover rather than taking flight. Its vocalization is a soft, low hooting that is highly typical of buttonquails, though it was historically considered unknown.",
+"bird_38_about":
+"The Red Junglefowl (Gallus gallus) is a medium-to-large ground bird widespread throughout South and Southeast Asia. Famously known as the 'original chicken,' it is the primary wild ancestor of all domestic chickens. While it has been introduced to many regions globally, genuine wild-type populations remain a key feature of pristine tropical forest floors.", 
+
+"bird_38_habitat":
+"This species is common in forest interiors and forest edges, occurring from the lowlands up to mountain regions reaching elevations of 2000 meters. It spends almost all of its time on the forest floor, where it both actively forages and builds its nests.", 
+
+"bird_38_description":
+"A large ground bird showing immense variance in size due to its long tail feathers; it measures around 420 mm (16.5 inches) without them, and up to 660 mm (26 inches) with them. Both sexes heavily resemble domestic and feral chickens. It can be distinguished from the Tabon Scrubfowl and Peacock-Pheasant by its distinct chicken-like silhouette. In many areas, it has interbred widely with feral and domestic chickens, producing intermediate hybrids that can be nearly impossible to separate from genuine wild-type birds by sight alone.", 
+
+"bird_38_behavior":
+"It is a solitary bird that creeps quietly through the forest leaf litter. Unlike domestic or completely feral chickens that may tolerate proximity, true wild birds are highly wary and will immediately fly away when flushed or startled. Within its native range, vocalization is key for accurate identification: the wild male's crowing sounds like a domestic rooster's call, but it is noticeably hoarser and is distinctly choked off, leaving off the very last note.",
+"bird_39_about":
+"The Red-keeled Flowerpecker (Dicaeum australe) is a small, energetic songbird native to the Philippines. It is a highly active canopy-dweller widely known for its striking red markings and its continuous, sharp vocalizations.", 
+
+"bird_39_habitat":
+"This species is common in the canopy of lowland and foothill forests, forest edges, and more open woodland or open country not far from forested areas. It thrives at lower elevations where it moves rapidly through the treetops.", 
+
+"bird_39_description":
+"A small bird measuring around 100 mm (4 inches) in length, featuring a fairly long and slender bill. It has black upperparts glossed with blue, while its white underparts are washed with a pale gray. Its most unmistakable feature is the bright scarlet stripe running down the center of its breast and belly (the keel). It has a longer, thinner bill than the Bicolored and Cebu Flowerpeckers. It is also similar to the Fire-breasted Flowerpecker but explicitly lacks the black line that runs down the belly of that species. Immatures lack the red keel and may be confused with the Whiskered Flowerpecker, which can be distinguished by its white moustache and dark malar stripe. The Buzzing Flowerpecker can be differentiated by its even longer bill.", 
+
+"bird_39_behavior":
+"It is a tiny, fast-moving bird that spends most of its time high up in the forest canopy searching for fruits and nectar. It is a highly vocal species that calls continuously while moving. Its vocalizations include a sharp, repetitive 'seeep seeep seeep' followed by 'zit zit zit', as well as sharp 'chik!' calls that sometimes descend into a more varied, rapid series and a trill.",
+"bird_40_about":
+"The Red-crested Malkoha (Dasylophus superciliosus) is a large, distinctive cuckoo species endemic to the northern Philippines. It is a striking, long-tailed forest dweller known for its unique shaggy crest and its habit of skulking through dense vine tangles.", 
+
+"bird_40_habitat":
+"This species is fairly common in lowland and foothill forests, forest edges, and secondary growth. It is primarily found in the lower strata of the forest, specifically seeking out dense foliage and heavy vine tangles in the understory.", 
+
+"bird_40_description":
+"A large bird with a long tail, measuring around 413 mm (16.5 inches) in length. It features an all-blackish plumage with a soft bluish gloss on the back and prominent white tips to its graduated tail feathers. Its head is highly unmistakable, featuring a shaggy red crest rising from the crown, a wide red ring of bare skin around the eye, and a pea-green to yellow bill that shows red coloration at its base. It is similar in size and shape to the Scale-feathered Malkoha, but the Red-crested Malkoha is easily distinguished by its lack of an obvious white hood.", 
+
+"bird_40_behavior":
+"It is found living singly or moving in small groups, characterized by a distinct floppy flight style when crossing open spaces. It is a secretive bird that spends its time skulking quietly through thick foliage to forage for insects and other small animal prey. Its vocalizations include a sharp 'jok!' and a soft, guttural, slightly metallic 'cheuk' that sounds as if it is coming from the back of the throat, typically repeated once or twice with non-uniform intervals.",
+"bird_41_about":
+"The Red-bellied Pitta (Pitta erythrogaster) is a plump, beautifully colored, short-tailed terrestrial bird native to the Philippines. Though brilliantly patterned, it is a shy and inconspicuous species that spends most of its time hidden in the forest understory, moving gracefully on its long legs.", 
+
+"bird_41_habitat":
+"This species is fairly common and inhabits a wide variety of habitats from lowlands to hills, usually below elevations of 1000 meters. It thrives in virgin forests, degraded forest patches, scrub, and dense bamboo thickets, where it primarily stays on the ground.", 
+
+"bird_41_description":
+"A medium-sized terrestrial bird measuring around 165 mm (6.5 inches) in length. It is characterized by a striking red belly, a solid black throat, a vivid blue chest band, and a completely ruddy-colored head. It can be distinguished from the Whiskered Pitta by its much smaller size, its black throat, its lack of a pale whisker mark, and its more extensive ruddy coloration on the head. Juveniles look entirely different, presenting a dull brown plumage with blue accents on the rump and tail, and a horn-colored bill tipped and based with a pale shade.", 
+
+"bird_41_behavior":
+"It lives either singly or in pairs and is known to be fairly tame, yet it remains visually inconspicuous as it quietly forages on the ground through leaf litter. Its song is a highly unique, two-part quivering whistle: the first part is a long, hollow, rising, and wavering 'wwaaaaauuup' or 'waaaaaaopop', while the second part is a mournful, descending 'aaaaawwwwww' or 'aaaaawwwwwow'. When alarmed, it gives off a sharp, piercing 'whit' call.",
+"bird_42_about":
+"The Pygmy Flowerpecker (Dicaeum pygmaeum) is an exceptionally tiny songbird native to the Philippines. Living up to its name, it is recognized as one of the smallest birds in the country, known for its highly energetic movements and persistent, high-pitched vocalizations.", 
+
+"bird_42_habitat":
+"This species is common and active in the canopy or high understory of forests, forest edges, and secondary growth. It is primarily found in the lowlands up to middle elevations in the mountains, usually staying below 1000 meters, though it has occasionally been recorded higher.", 
+
+"bird_42_description":
+"An exceptionally tiny bird measuring just 77 to 84 mm (3 to 3.3 inches) in length, featuring a short, thin, and slightly curved bill. It has gray sides, a whitish color stretching from the throat down to the belly, and yellowish coloration on the rump, under the base of the tail, and along the edges of the wing feathers. It exhibits distinct differences between sexes: males have a narrow white throat that contrasts sharply with a dark, slightly glossy blackish head and upperparts, along with a yellowish belly. Females feature a grayish head that contrasts with an olive-green back and a lighter olive rump. While it shares structural similarities with the Scarlet-collared, Black-belted, and Red-keeled Flowerpeckers, it can be easily distinguished by the complete lack of red on its underparts.", 
+
+"bird_42_behavior":
+"It is a noisy, restless, and fast-moving bird that flits constantly through the treetops to feed on mistletoe berries, fruits, and nectar. Its voice includes a loud, randomly spaced 'tip tip...' or a regular 'tuk!' call, which sounds remarkably like tapping two small pebbles together. This is sometimes mixed with a high-pitched, piping 'tsii!' note."
 
 }

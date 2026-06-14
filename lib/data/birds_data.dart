@@ -938,6 +938,317 @@ const List<Map<String, dynamic>> kBirds = [
     ],
   },
 
+  {
+    "name": "White-browed shama",
+    "scientific": "Copsychus luzoniensis",
+    "images": ["assets/birds/White-browed_Shama.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_32_about",
+    "habitat": "bird_32_habitat",
+    "description": "bird_32_description",
+    "behavior": "bird_32_behavior",
+    "status": "Vulnerable",
+    "recencyStatus": "Endemic",
+    "family": "Muscicapidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+   {
+    "name": "Yellow-vented Bulbul",
+    "scientific": "Pycnonotus goiavier",
+    "images": ["assets/birds/Yellow-vented_Bulbul.jpg"],
+    "imageSource": [
+      {
+        "author": "Fernando Sessegolo",
+        "platform": "iNaturalist",
+        "license": "CC0 1.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_33_about",
+    "habitat": "bird_33_habitat",
+    "description": "bird_33_description",
+    "behavior": "bird_33_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Pycnonotidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+   {
+    "name": "White-eared Brown Dove",
+    "scientific": "Phapitreron leucotisr",
+    "images": ["assets/birds/White-eared_Brown_Dove.jpg"],
+    "imageSource": [
+      {
+        "author": "Fernando Sessegolo",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_34_about",
+    "habitat": "bird_34_habitat",
+    "description": "bird_34_description",
+    "behavior": "bird_34_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Columbidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Sunbird",
+    "scientific": "Cinnyris jugularis",
+    "images": ["assets/birds/Sunbird.jpg"],
+    "imageSource": [
+      {
+        "author": "Bart",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_35_about",
+    "habitat": "bird_35_habitat",
+    "description": "bird_35_description",
+    "behavior": "bird_35_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Nectariniidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+   {
+    "name": "Spotted Wood-Kingfisher",
+    "scientific": "Actenoides lindsayi",
+    "images": ["assets/birds/Spotted_Wood-Kingfisher.jpeg"],
+    "imageSource": [
+      {
+        "author": "Bart",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_36_about",
+    "habitat": "bird_36_habitat",
+    "description": "bird_36_description",
+    "behavior": "bird_36_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Alcedinidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Spotted Buttonquail",
+    "scientific": "Turnix	ocellata",
+    "images": ["assets/birds/Spotted_Buttonquail.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_37_about",
+    "habitat": "bird_37_habitat",
+    "description": "bird_37_description",
+    "behavior": "bird_37_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Turnicidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Red Junglefowl",
+    "scientific": "Gallus gallus",
+    "images": ["assets/birds/Red_Junglefowl.jpg"],
+    "imageSource": [
+      {
+        "author": "joy4birds",
+        "platform": "iNaturalist",
+        "license": "CC0 1.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_38_about",
+    "habitat": "bird_38_habitat",
+    "description": "bird_38_description",
+    "behavior": "bird_38_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Native",
+    "family": "Rallidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Red-keeled Flowerpecker",
+    "scientific": "Dicaeum australe",
+    "images": ["assets/birds/Red-keeled_Flowerpecker.jpeg"],
+    "imageSource": [
+      {
+        "author": "Pauline Carmel Joy Eje",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_39_about",
+    "habitat": "bird_39_habitat",
+    "description": "bird_39_description",
+    "behavior": "bird_39_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Dicaeidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Red-crested Malkoha",
+    "scientific": "Phaenicophaeus superciliosus ",
+    "images": ["assets/birds/Red-crested_Malkoha.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_40_about",
+    "habitat": "bird_40_habitat",
+    "description": "bird_40_description",
+    "behavior": "bird_40_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Cuculidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Red-bellied Pitta",
+    "scientific": "Pitta erythrogaster",
+    "images": ["assets/birds/Red-bellied_Pitta.jpg"],
+    "imageSource": [
+      {
+        "author": "Jason Alexander",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_41_about",
+    "habitat": "bird_41_habitat",
+    "description": "bird_41_description",
+    "behavior": "bird_41_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Pittidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+  {
+    "name": "Pygmy Flowerpecker",
+    "scientific": "Dicaeum pygmaeum",
+    "images": ["assets/birds/Pygmy_Flowerpecker.jpg"],
+    "imageSource": [
+      {
+        "author": "Forest Botial-Jarvis",
+        "platform": "iNaturalist",
+        "license": "CC BY 4.0",
+      
+      }
+    ],
+    "sound": "sounds/woodpecker.mp3",
+    "about": "bird_42_about",
+    "habitat": "bird_42_habitat",
+    "description": "bird_42_description",
+    "behavior": "bird_42_behavior",
+    "status": "Other Wildlife Species",
+    "recencyStatus": "Endemic",
+    "family": "Dicaeidae",
+    "links": [
+      {
+        "label": "More Info",
+        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+      }
+    ],
+  },
+
+
+
+
 
 ];
 
