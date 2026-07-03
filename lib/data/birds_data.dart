@@ -39,7 +39,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://ebird.org/species/pheowl2"
+        "url": "https://ebird.org/species/phidrc1"
       }
     ],
   },
@@ -67,7 +67,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.inaturalist.org/taxa/72956-Irena-cyanogastra/browse_photos"
+        "url": "https://ebird.org/species/phibul1"
       }
     ],
   },
@@ -105,7 +105,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-fairy-bluebird"
+        "url": "https://ebird.org/species/luzhor1"
       }
     ],
   },
@@ -135,7 +135,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-hawk-cuckoo"
+        "url": "https://ebird.org/species/phicou1"
       }
     ],
   },
@@ -174,7 +174,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-trogon"
+        "url": "https://ebird.org/species/phitro1"
       }
     ],
   },
@@ -213,7 +213,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/phiwoo1"
       }
     ],
   },
@@ -240,7 +240,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/labcro15"
       }
     ],
   },
@@ -267,7 +267,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/gycshr1"
       }
     ],
   },
@@ -295,7 +295,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/luzfla1"
       }
     ],
   },
@@ -323,7 +323,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/lubhea1"
       }
     ],
   },
@@ -351,7 +351,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/fbfdov1"
       }
     ],
   },
@@ -379,7 +379,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/magrob"
       }
     ],
   },
@@ -406,7 +406,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/loweye2"
       }
     ],
   },
@@ -434,7 +434,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/guaiab1"
       }
     ],
   },
@@ -462,7 +462,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/crseag1"
       }
     ],
   },
@@ -490,7 +490,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/eletit2"
       }
     ],
   },
@@ -518,7 +518,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/gloswi1"
       }
     ],
   },
@@ -546,7 +546,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/chtjuf2"
       }
     ],
   },
@@ -573,7 +573,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/phihap1"
       }
     ],
   },
@@ -600,7 +600,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/blasha1"
       }
     ],
   },
@@ -627,7 +627,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/copbar1"
       }
     ],
   },
@@ -655,7 +655,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/emedov2"
       }
     ],
   },
@@ -683,7 +683,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/coleto1"
       }
     ],
   },
@@ -711,7 +711,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/phitai1"
       }
     ],
   },
@@ -739,7 +739,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/brakit1"
       }
     ],
   },
@@ -767,7 +767,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/btbeat2"
       }
     ],
   },
@@ -795,7 +795,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/blhfan1"
       }
     ],
   },
@@ -823,7 +823,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/blnori1"
       }
     ],
   },
@@ -851,7 +851,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/asgsta1"
       }
     ],
   },
@@ -879,7 +879,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/balica1"
       }
     ],
   },
@@ -906,7 +906,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/blnmon1"
       }
     ],
   },
@@ -933,7 +933,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/bcfdov1"
       }
     ],
   },
@@ -941,7 +941,7 @@ const List<Map<String, dynamic>> kBirds = [
   {
     "name": "White-browed shama",
     "scientific": "Copsychus luzoniensis",
-    "images": ["assets/birds/White-browed_Shama.jpg"],
+    "images": ["assets/birds/White-browed_shama.jpg"],
     "imageSource": [
       {
         "author": "Forest Botial-Jarvis",
@@ -961,7 +961,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/whbsha1"
       }
     ],
   },
@@ -989,7 +989,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/yevbul1"
       }
     ],
   },
@@ -1017,7 +1017,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/whedov1"
       }
     ],
   },
@@ -1045,7 +1045,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/olbsun31"
       }
     ],
   },
@@ -1073,7 +1073,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/spokin1"
       }
     ],
   },
@@ -1101,7 +1101,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/spobut2"
       }
     ],
   },
@@ -1129,7 +1129,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/redjun"
       }
     ],
   },
@@ -1157,7 +1157,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/resflo1"
       }
     ],
   },
@@ -1185,7 +1185,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/recmal1"
       }
     ],
   },
@@ -1213,7 +1213,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/rebpit1?siteLanguage=en_PH"
       }
     ],
   },
@@ -1241,7 +1241,7 @@ const List<Map<String, dynamic>> kBirds = [
     "links": [
       {
         "label": "More Info",
-        "url": "https://www.denr.gov.ph/philippine-pygmy-woodpecker"
+        "url": "https://ebird.org/species/pygflo1"
       }
     ],
   },

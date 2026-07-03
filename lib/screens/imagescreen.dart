@@ -479,34 +479,34 @@ class _BirdGalleryScreenState extends State<BirdGalleryScreen> {
       builder: (context) {
         final definitions = <Map<String, dynamic>>[
           {
-            'title': 'Threatened Species',
+            'title': tr('conservation_guide_threatened_title'),
             'color': Colors.teal,
-            'desc': 'A general term for species or subspecies considered critically endangered, endangered, vulnerable, or other accepted wildlife categories whose population is at risk of extinction.',
+            'desc': tr('conservation_guide_threatened_desc'),
           },
           {
-            'title': 'Critically Endangered Species',
+            'title': tr('conservation_guide_critically_title'),
             'color': Colors.red.shade900,
-            'desc': 'A species or subspecies facing extremely high risk of extinction in the wild in the immediate future.',
+            'desc': tr('conservation_guide_critically_desc'),
           },
           {
-            'title': 'Endangered Species',
+            'title': tr('conservation_guide_endangered_title'),
             'color': Colors.redAccent,
-            'desc': 'A species or subspecies that is not critically endangered but whose survival in the wild is unlikely if causal factors continue operating.',
+            'desc': tr('conservation_guide_endangered_desc'),
           },
           {
-            'title': 'Vulnerable Species',
+            'title': tr('conservation_guide_vulnerable_title'),
             'color': Colors.orange,
-            'desc': 'A species or subspecies that is not critically endangered nor endangered but is under threat from adverse factors and is likely to move to endangered status in the near future.',
+            'desc': tr('conservation_guide_vulnerable_desc'),
           },
           {
-            'title': 'Other Threatened Species',
+            'title': tr('conservation_guide_other_threatened_title'),
             'color': Colors.deepOrange,
-            'desc': 'A species or subspecies that is not critically endangered, endangered, nor vulnerable but is under threat from adverse factors and may move to vulnerable status in the future.',
+            'desc': tr('conservation_guide_other_threatened_desc'),
           },
           {
-            'title': 'Other Wildlife Species',
+            'title': tr('conservation_guide_other_wildlife_title'),
             'color': denrPrimaryGreen,
-            'desc': 'Non-threatened species that may become threatened due to predation, habitat destruction, or other causes as listed by the Secretary upon recommendation.',
+            'desc': tr('conservation_guide_other_wildlife_desc'),
           },
         ];
 
@@ -531,9 +531,9 @@ class _BirdGalleryScreenState extends State<BirdGalleryScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'Conservation Guide',
-                              style: TextStyle(
+                            Text(
+                              tr('conservation_guide_title'),
+                              style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w900,
                                 color: Color(0xFF1B5E20),
@@ -541,7 +541,7 @@ class _BirdGalleryScreenState extends State<BirdGalleryScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Understand the color-coded species categories.',
+                              tr('conservation_guide_subtitle'),
                               style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                             ),
                           ],
