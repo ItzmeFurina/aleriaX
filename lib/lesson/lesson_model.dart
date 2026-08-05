@@ -20,7 +20,7 @@ final List<LessonData> denrLessons = [
     moduleId: 1,
     titleKey: "lesson_1_title",
     descriptionKey: "lesson_1_description",
-    videoPath: "assets/mp4/kokoro.mp4",
+    videoPath: "assets/mp4/Module1.mp4",
     ecoTipsKeys: [
       "lesson_1_eco_tip_1",
       "lesson_1_eco_tip_2",
@@ -33,7 +33,7 @@ final List<LessonData> denrLessons = [
     moduleId: 2,
     titleKey: "lesson_2_title",
     descriptionKey: "lesson_2_description",
-    videoPath: "assets/mp4/kokoro.mp4",
+    videoPath: "assets/mp4/Module2.mp4",
     ecoTipsKeys: [
       "lesson_2_eco_tip_1",
       "lesson_2_eco_tip_2",
@@ -46,13 +46,26 @@ final List<LessonData> denrLessons = [
     moduleId: 3,
     titleKey: "lesson_3_title",
     descriptionKey: "lesson_3_description",
-    videoPath: "assets/mp4/kokoro.mp4",
+    videoPath: "assets/mp4/Module3.mp4",
     ecoTipsKeys: [
       "lesson_3_eco_tip_1",
       "lesson_3_eco_tip_2",
       "lesson_3_eco_tip_3",
       "lesson_3_eco_tip_4",
       "lesson_3_eco_tip_5",
+    ],
+  ),
+  LessonData(
+    moduleId: 4,
+    titleKey: "lesson_4_title",
+    descriptionKey: "lesson_4_description",
+    videoPath: "assets/mp4/Module4.mp4",
+    ecoTipsKeys: [
+      "lesson_4_eco_tip_1",
+      "lesson_4_eco_tip_2",
+      "lesson_4_eco_tip_3",
+      "lesson_4_eco_tip_4",
+      "lesson_4_eco_tip_5",
     ],
   ),
 ];

@@ -82,13 +82,19 @@
   "module_unlocked": "Ang Module {id} ay naka-unlock na! 🔓",
   "continue_journey": "IPAGPATULOY ANG PAGLALAKBAY",
   "eco_tips_header": "Eco Tips 🌱",
-  "lesson_1_description": "Ang Mt. Palay-Palay ay isang protektadong kagubatan sa Pilipinas na mayaman sa biodiversity. Matatagpuan ito sa rehiyon ng Calabarzon, ang mountain sanctuary na ito ay tahanan ng natatanging flora at fauna. Nagsisilbi itong kritikal na tirahan para sa mga endemic na species ng ibon at nagbibigay ng mahahalagang ecosystem services. Ang pag-aaral tungkol sa bundok na ito ay tumutulong sa atin na maunawaan ang kahalagahan ng konserbasyon ng kagubatan.",
-  "module_1_title": "Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape",
-  "module_1_description": "Alamin ang tungkol sa mahalagang lugar na ito sa Cavite at Batangas.",
-  "module_2_title": "Introduksyon sa Avian Biodiversity",
-  "module_2_description": "Alamin ang kahalagahan ng mga ibon sa mga ecosystem.",
-  "module_3_title": "Mga Pangunahing Kaalaman sa Pagkilala ng Ibon",
-  "module_3_description": "Maituturo ang mga pangunahing kaalaman sa pagkilala ng mga species.",
+  "lesson_1_description": "Ang Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape (MPPMNGPL) ay isa sa pinakamahahalagang protected landscape sa Cavite. Kilala ito sa mayamang biodiversity at nagsisilbing mahalagang tahanan ng iba't ibang uri ng mga ibon sa Pilipinas. Sa araling ito, matututuhan mo ang lokasyon nito, kahalagahang ekolohikal, natatanging likas na katangian, mga banta sa kapaligiran, at kung bakit mahalagang bahagi ito ng likas na yaman ng bansa.",
+
+"module_1_title": "Panimula sa Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape",
+
+"module_1_description": "Alamin ang tungkol sa Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape at ang mahalagang papel nito sa pangangalaga ng mga ibon sa Pilipinas.",
+ "module_2_title": "Mga Endemikong Ibon ng MPPMNGPL",
+"module_2_description": "Kilalanin ang mga endemikong ibon na matatagpuan sa MPPMNGPL at alamin ang kanilang mga natatanging katangian at mahalagang papel sa kalikasan.",
+
+"module_3_title": "Mga Banta sa mga Endemikong Ibon at mga Pagsisikap sa Konserbasyon",
+"module_3_description": "Alamin ang mga pangunahing banta sa mga endemikong ibon at ang mga hakbang sa konserbasyon upang mapangalagaan ang kanilang tirahan at mapanatili ang biodiversity.",
+
+"module_4_title": "Pag-unawa sa Katayuan ng Konserbasyon ng mga Ibon",
+"module_4_description": "Alamin kung paano inuuri ang mga ibon batay sa kanilang conservation status at kung bakit mahalaga ang mga kategoryang ito sa pangangalaga ng wildlife sa Pilipinas.",
   "video_1_title": "Mga Pangunahing Kaalaman sa Pagmamasid ng Ibon",
   "video_1_desc": "Maituturo ang sining ng pag-spot ng mga uri ng ibon gamit ang tamang kagamitan.",
   "video_2_title": "Mga Endemic na Ibon ng Cavite",
