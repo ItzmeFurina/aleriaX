@@ -5,6 +5,24 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:just_audio/just_audio.dart';
 import 'gamedata.dart';
 
+List<Map<String, dynamic>> buildRandomQuestionSet(
+  List<Map<String, dynamic>> source, {
+  required int limit,
+}) {
+  final allQuestions = source
+      .map((question) => {
+            'question': question['question'],
+            'choices': List<String>.from(question['choices'] as List),
+            'answer': question['answer'],
+          })
+      .toList();
+
+  allQuestions.shuffle(Random());
+
+  final questionCount = allQuestions.length < limit ? allQuestions.length : limit;
+  return allQuestions.take(questionCount).toList();
+}
+
 class QuizQuestionScreen extends StatefulWidget {
   final int moduleId;
   final String difficulty;
@@ -57,20 +75,19 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
   }
 
   void loadQuestions() {
-    final allQuestions = List<Map<String, dynamic>>.from(
+    questions = buildRandomQuestionSet(
       quizDB[widget.moduleId]![widget.difficulty]!,
+      limit: questionLimit,
     );
-
-    allQuestions.shuffle(Random());
-    questions = allQuestions.take(questionLimit).toList();
     shuffleQuestions();
   }
 
   void shuffleQuestions() {
     for (var q in questions) {
-      List choices = q["choices"];
-      String correct = choices[q["answer"]];
+      final choices = List<String>.from(q["choices"] as List);
+      final correct = choices[q["answer"] as int];
       choices.shuffle(Random());
+      q["choices"] = choices;
       q["answer"] = choices.indexOf(correct);
     }
   }
@@ -395,6 +412,10 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                                 hearts = 3;
                                 selectedIndex = null;
                                 answered = false;
+                                questions = buildRandomQuestionSet(
+                                  quizDB[widget.moduleId]![widget.difficulty]!,
+                                  limit: questionLimit,
+                                );
                                 shuffleQuestions();
                               });
                               // 🎵 Mag-play ulit kung naka-on ang music

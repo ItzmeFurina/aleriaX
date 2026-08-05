@@ -24,7 +24,7 @@ Map<int, Map<String, List<Map<String, dynamic>>>> quizDB = {
           "quiz_1_easy_q2_choice_3",
           "quiz_1_easy_q2_choice_4"
         ],
-        "answer": 1
+        "answer": 0
       },
       {
         "question": "quiz_1_easy_q3_question",
@@ -260,6 +260,44 @@ const Map<int, List<Map<String, String>>> sortingDB = {
     {"name": "Philippine Cockatoo\n(Katala)", "type": "Endangered"},
     {"name": "Zebra Dove\n(Bato-bato)", "type": "Safe"},
   ],
+};
+
+// ==========================================
+// 2B. DATA PARA SA BIRD IDENTIFICATION QUIZ
+// ==========================================
+const Map<int, List<Map<String, String>>> birdIdentificationDB = {
+  2: [
+    {
+      "name": "Philippine Hanging Parrot",
+      "description": "Known locally as 'Colasisi or Kulasisi', this small bright green bird sleeps upside down like a bat! It loves fruits and nectar, helping spread seeds across the forest.",
+      "image": "assets/birds/Colasisi.jpeg",
+      "answer": "PHILIPPINE HANGING PARROT",
+    },
+    {
+    "name": "Luzon Hornbill",
+    "description": "Famous for its large curved bill and loud calls, this canopy bird is a key fruit-eater that helps plant new trees across the forest.",
+    "image": "assets/birds/luzon_hornbill.jpg",
+    "answer": "LUZON HORNBILL",
+  },
+  {
+    "name": "Philippine Drongo-Cuckoo",
+    "description": "A glossy black bird heard before it is seen. It uses distinct whistling calls and feeds on insects to keep the ecosystem balanced.",
+    "image": "assets/birds/Philippine_Drongo-Cuckoo2.jpg",
+    "answer": "PHILIPPINE DRONGO CUCKOO",
+  },
+  {
+    "name": "Philippine Pygmy Woodpecker",
+    "description": "One of the smallest woodpeckers in the country! It scales tree trunks to hunt pests under the bark, keeping forest trees healthy.",
+    "image": "assets/birds/Philippine_Pygmy_Woodpecker1.jpeg",
+    "answer": "PHILIPPINE PYGMY WOODPECKER",
+  },
+  {
+    "name": "Philippine Coucal",
+    "description": "Recognized by its chestnut-colored wings and deep booming call. It hunts for insects and small pests near the forest floor.",
+    "image": "assets/birds/Philippine_Coucal.jpeg",
+    "answer": "PHILIPPINE COUCAL",
+  },
+]
 };
 
 // ==========================================
