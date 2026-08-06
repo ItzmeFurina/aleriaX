@@ -251,16 +251,16 @@ Map<int, Map<String, List<Map<String, dynamic>>>> quizDB = {
 // ==========================================
 // 2. DATA PARA SA SORTING GAME (Drag & Drop)
 // ==========================================
-const Map<int, List<Map<String, String>>> sortingDB = {
-  2: [
-    {"name": "Philippine Eagle\n(Haring Ibon)", "type": "Endangered"},
-    {"name": "Eurasian Tree Sparrow\n(Maya)", "type": "Safe"},
-    {"name": "Rufous Hornbill\n(Kalaw)", "type": "Endangered"},
-    {"name": "Yellow-vented Bulbul", "type": "Safe"},
-    {"name": "Philippine Cockatoo\n(Katala)", "type": "Endangered"},
-    {"name": "Zebra Dove\n(Bato-bato)", "type": "Safe"},
-  ],
-};
+// const Map<int, List<Map<String, String>>> sortingDB = {
+//   2: [
+//     {"name": "Philippine Eagle\n(Haring Ibon)", "type": "Endangered"},
+//     {"name": "Eurasian Tree Sparrow\n(Maya)", "type": "Safe"},
+//     {"name": "Rufous Hornbill\n(Kalaw)", "type": "Endangered"},
+//     {"name": "Yellow-vented Bulbul", "type": "Safe"},
+//     {"name": "Philippine Cockatoo\n(Katala)", "type": "Endangered"},
+//     {"name": "Zebra Dove\n(Bato-bato)", "type": "Safe"},
+//   ],
+// };
 
 // ==========================================
 // 2B. DATA PARA SA BIRD IDENTIFICATION QUIZ
@@ -269,35 +269,35 @@ const Map<int, List<Map<String, String>>> birdIdentificationDB = {
   2: [
     {
       "name": "Philippine Hanging Parrot",
-      "description": "Known locally as 'Colasisi or Kulasisi', this small bright green bird sleeps upside down like a bat! It loves fruits and nectar, helping spread seeds across the forest.",
+      "description": "desc_hanging_parrot", // Pinalitan ng JSON key
       "image": "assets/birds/Colasisi.jpeg",
       "answer": "PHILIPPINE HANGING PARROT",
     },
     {
-    "name": "Luzon Hornbill",
-    "description": "Famous for its large curved bill and loud calls, this canopy bird is a key fruit-eater that helps plant new trees across the forest.",
-    "image": "assets/birds/luzon_hornbill.jpg",
-    "answer": "LUZON HORNBILL",
-  },
-  {
-    "name": "Philippine Drongo-Cuckoo",
-    "description": "A glossy black bird heard before it is seen. It uses distinct whistling calls and feeds on insects to keep the ecosystem balanced.",
-    "image": "assets/birds/Philippine_Drongo-Cuckoo2.jpg",
-    "answer": "PHILIPPINE DRONGO CUCKOO",
-  },
-  {
-    "name": "Philippine Pygmy Woodpecker",
-    "description": "One of the smallest woodpeckers in the country! It scales tree trunks to hunt pests under the bark, keeping forest trees healthy.",
-    "image": "assets/birds/Philippine_Pygmy_Woodpecker1.jpeg",
-    "answer": "PHILIPPINE PYGMY WOODPECKER",
-  },
-  {
-    "name": "Philippine Coucal",
-    "description": "Recognized by its chestnut-colored wings and deep booming call. It hunts for insects and small pests near the forest floor.",
-    "image": "assets/birds/Philippine_Coucal.jpeg",
-    "answer": "PHILIPPINE COUCAL",
-  },
-]
+      "name": "Luzon Hornbill",
+      "description": "desc_luzon_hornbill", // Pinalitan ng JSON key
+      "image": "assets/birds/luzon_hornbill.jpg",
+      "answer": "LUZON HORNBILL",
+    },
+    {
+      "name": "Philippine Drongo-Cuckoo",
+      "description": "desc_drongo_cuckoo", // Pinalitan ng JSON key
+      "image": "assets/birds/Philippine_Drongo-Cuckoo2.jpg",
+      "answer": "PHILIPPINE DRONGO CUCKOO",
+    },
+    {
+      "name": "Philippine Pygmy Woodpecker",
+      "description": "desc_pygmy_woodpecker", // Pinalitan ng JSON key
+      "image": "assets/birds/Philippine_Pygmy_Woodpecker1.jpeg",
+      "answer": "PHILIPPINE PYGMY WOODPECKER",
+    },
+    {
+      "name": "Philippine Coucal",
+      "description": "desc_coucal", // Pinalitan ng JSON key
+      "image": "assets/birds/Philippine_Coucal.jpeg",
+      "answer": "PHILIPPINE COUCAL",
+    },
+  ]
 };
 
 // ==========================================
@@ -326,29 +326,34 @@ const Map<int, Map<String, dynamic>> birdSpottingDB = {
 // ==========================================
 const Map<int, Map<String, dynamic>> litterTriviaDB = {
   0: {
-    'question': 'litter_q0_question',
-    'choices': ['litter_q0_choice_0', 'litter_q0_choice_1'],
-    'correct_answer': 1,
+    'question': 'Trash left on hiking trails can pollute the forest and harm wildlife. Always dispose of your waste properly.',
+    'choices': ['Collect Trash', 'Ignore It'],
+    'correct_answer': 0,
+    'fun_fact': 'Plastic waste can remain in nature for many years, polluting habitats and threatening wildlife.',
   },
   1: {
-    'question': 'litter_q1_question',
-    'choices': ['litter_q1_choice_0', 'litter_q1_choice_1'],
-    'correct_answer': 1,
+    'question': 'Loud noises, such as shouting or playing music, can disturb birds and may even cause them to leave their nests.',
+    'choices': ['Collect Trash', 'Ignore It'],
+    'correct_answer': 0,
+    'fun_fact': 'Many birds rely on sounds to communicate, find mates, and warn each other of danger. Excessive noise can interrupt these behaviors.',
   },
   2: {
-    'question': 'litter_q2_question',
-    'choices': ['litter_q2_choice_0', 'litter_q2_choice_1'],
-    'correct_answer': 1,
+    'question': 'Leaving designated trails can damage vegetation and destroy important nesting and feeding areas for birds.',
+    'choices': ['Collect Trash', 'Ignore It'],
+    'correct_answer': 0,
+    'fun_fact': 'Staying on marked trails helps protect plants and prevents accidental damage to bird habitats.',
   },
   3: {
-    'question': 'litter_q3_question',
-    'choices': ['litter_q3_choice_0', 'litter_q3_choice_1'],
+    'question': 'Wild birds should never be fed or touched. Doing so can change their natural behavior and make them dependent on people.',
+    'choices': ['Collect Trash', 'Ignore It'],
     'correct_answer': 0,
+    'fun_fact': 'Wild birds are healthiest when they find their own food naturally. Feeding them can change their normal behavior.',
   },
   4: {
-    'question': 'litter_q4_question',
-    'choices': ['litter_q4_choice_0', 'litter_q4_choice_1'],
-    'correct_answer': 1,
+    'question': 'Great job! By keeping the forest clean and following responsible hiking practices, you\'re helping protect the habitat of endemic birds.',
+    'choices': ['Collect Trash', 'Leave It'],
+    'correct_answer': 0,
+    'fun_fact': 'Every responsible action—like cleaning up litter and respecting wildlife—helps protect endemic birds for future generations.',
   },
 };
 

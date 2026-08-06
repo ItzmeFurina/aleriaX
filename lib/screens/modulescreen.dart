@@ -172,22 +172,24 @@ class _ModulesScreenState extends State<ModulesScreen> {
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) return;
       try {
-        final doc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
-        if (doc.exists) {
-          final List progress = doc.data()?['progress'] ?? [];
-          if (!progress.any((m) => m['id'] == moduleId)) {
-            newlyUnlocked = true;
-            final moduleMap = kModules.firstWhere((m) => m["id"] == moduleId);
-            final title = moduleMap["titleKey"] != null
-                ? tr(moduleMap["titleKey"] as String)
-                : moduleMap["title"] as String;
-            await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-              'progress': FieldValue.arrayUnion([{'id': moduleId, 'title': title, 'completed': true}]),
-              'points': FieldValue.increment(points),
-            }, SetOptions(merge: true));
-          }
+        final docRef = FirebaseFirestore.instance.collection('users').doc(user.uid);
+        final doc = await docRef.get();
+        final List progress = doc.data()?['progress'] ?? [];
+
+        if (!progress.any((m) => m['id'] == moduleId)) {
+          newlyUnlocked = true;
+          final moduleMap = kModules.firstWhere((m) => m["id"] == moduleId);
+          final title = moduleMap["titleKey"] != null
+              ? tr(moduleMap["titleKey"] as String)
+              : moduleMap["title"] as String;
+          await docRef.set({
+            'progress': FieldValue.arrayUnion([{'id': moduleId, 'title': title, 'completed': true}]),
+            if (points > 0) 'points': FieldValue.increment(points),
+          }, SetOptions(merge: true));
         }
-      } catch (e) { debugPrint("Error: $e"); }
+      } catch (e) {
+        debugPrint("Error: $e");
+      }
     }
     if (newlyUnlocked && moduleId < kModules.length) {
       showDialog(

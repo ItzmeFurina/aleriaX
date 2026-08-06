@@ -9,7 +9,6 @@ import 'game_models.dart';
 import '../gamedata.dart';
 import 'result_dialog.dart';
 import 'game_joystick.dart';
-import 'bird_dialog.dart';
 import 'litter_dialog.dart';
 
 class BirdSpottingScreen extends StatefulWidget {
@@ -24,7 +23,7 @@ class BirdSpottingScreen extends StatefulWidget {
 class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
   double playerX = 0; 
   double playerY = 0;
-  double walkableBoundary = 2500.0; 
+  double walkableBoundary = 1000.0; 
   
   Offset joystickOffset = Offset.zero;
   Timer? movementTimer;
@@ -35,9 +34,96 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
 
   int playerHealth = 3;
   int litterCleaned = 0;
-  int birdsSpotted = 0;
   int score = 0;
   bool isMissionOpen = false;
+  bool npcIntroDone = false;
+  bool npcQuestCompleted = false;
+  bool cleanupPhaseCompleted = false;
+  int npcCurrentQuestion = 0;
+  int npcCorrectAnswers = 0;
+  final List<Map<String, dynamic>> npcQuestions = [
+    {
+      'question': 'What do forests provide for endemic birds?',
+      'options': ['Roads and buildings', 'Food, nesting sites, and shelter', 'Factories and farms', 'Large lakes'],
+      'answerIndex': 1,
+    },
+    {
+      'question': 'What happens when forests are cleared for agriculture, urban development, or illegal logging?',
+      'options': ['Bird populations increase', 'Many bird species lose the habitat they need to survive', 'Birds build more nests', 'Forests become healthier'],
+      'answerIndex': 1,
+    },
+    {
+      'question': 'Why are some birds captured from the wild?',
+      'options': ['For educational programs', 'For the illegal pet trade or hunted for food', 'For scientific research', 'For birdwatching'],
+      'answerIndex': 1,
+    },
+    {
+      'question': 'What can climate change affect?',
+      'options': ['Food availability, nesting sites, and suitable habitats', 'Bird feather colors', 'Mountain height', 'Forest size only'],
+      'answerIndex': 0,
+    },
+    {
+      'question': 'Which extreme weather events mentioned in the lesson can damage forest ecosystems?',
+      'options': ['Earthquakes and landslides', 'Typhoons and prolonged droughts', 'Tornadoes and hailstorms', 'Floods only'],
+      'answerIndex': 1,
+    },
+    {
+      'question': 'How can pollution affect birds?',
+      'options': ['It helps birds find food', 'It damages bird habitats and threatens their health', 'It improves nesting sites', 'It increases bird populations'],
+      'answerIndex': 1,
+    },
+    {
+      'question': 'Which activity may cause birds to abandon their nests?',
+      'options': ['Quiet birdwatching', 'Excessive tourism, loud noise, and disturbing nesting areas', 'Tree planting', 'Cleaning hiking trails'],
+      'answerIndex': 1,
+    },
+    {
+      'question': 'Which hiking practice can damage vegetation and bird habitats?',
+      'options': ['Staying on designated trails', 'Leaving designated trails', 'Bringing your trash home', 'Observing wildlife quietly'],
+      'answerIndex': 1,
+    },
+    {
+      'question': 'Why should people avoid feeding wild birds?',
+      'options': ['It can alter their natural behavior', 'It makes them stronger', 'It helps them migrate', 'It improves their eyesight'],
+      'answerIndex': 0,
+    },
+    {
+      'question': 'What is the purpose of protected areas like MPPMNGPL?',
+      'options': ['To promote tourism', 'To conserve forests that provide food, shelter, and breeding grounds for wildlife', 'To allow wildlife collection', 'To build hiking facilities'],
+      'answerIndex': 1,
+    },
+    {
+      'question': 'What is Republic Act No. 9147 also known as?',
+      'options': ['National Parks Act', 'Wildlife Resources Conservation and Protection Act of 2001', 'Clean Air Act', 'Ecological Solid Waste Management Act'],
+      'answerIndex': 1,
+    },
+    {
+      'question': 'What is the purpose of research and monitoring?',
+      'options': ['To understand bird populations and improve conservation strategies', 'To increase tourism', 'To build more trails', 'To relocate birds'],
+      'answerIndex': 0,
+    },
+    {
+      'question': 'What is the goal of environmental education?',
+      'options': ['To increase hunting', 'To encourage communities to appreciate wildlife and participate in conservation', 'To reduce biodiversity', 'To expand cities'],
+      'answerIndex': 1,
+    },
+    {
+      'question': 'According to the lesson, conservation is most effective when...',
+      'options': ['Only scientists work together', 'Only the government participates', 'Local communities, government agencies, researchers, and volunteers work together', 'Only park rangers protect wildlife'],
+      'answerIndex': 2,
+    },
+    {
+      'question': 'Which action can help protect endemic birds?',
+      'options': ['Capture wild birds', 'Bring your trash home after hiking', 'Feed wild animals', 'Leave designated trails'],
+      'answerIndex': 1,
+    },
+  ];
+  final List<String> randomFacts = [
+    'Litter can hurt animals and pollute rivers.',
+    'Cleaning up small trash helps keep parks and forests safe.',
+    'A single clean area can make people more careful about the environment.',
+    'Picking up litter also helps prevent pests and disease.',
+  ];
   WorldObject? nearbyObject; 
 
   List<WorldObject> depthSortedObjects = []; 
@@ -113,60 +199,48 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
       dirtPockets.add(FloorPatch(position: math.Point(px, py), width: pw, height: ph));
     }
 
-    // Generate static objects (trees, bushes, stones)
-    for (int i = 0; i < 250; i++) {
+    // Generate static objects for a new riverside-style map
+    for (int i = 0; i < 180; i++) {
       double rx = (random.nextDouble() * walkableBoundary * 2) - walkableBoundary;
       double ry = (random.nextDouble() * walkableBoundary * 2) - walkableBoundary;
       math.Point<double> pos = math.Point(rx, ry);
       double picker = random.nextDouble();
 
-      if (picker < 0.60) {
+      if (picker < 0.25) {
         depthSortedObjects.add(WorldObject(
-          position: pos, asset: 'assets/Tiles/trees.png', size: 180 + random.nextInt(60).toDouble(),
+          position: pos, asset: 'assets/Tiles/trees.png', size: 150 + random.nextInt(40).toDouble(),
           type: ObjType.tree, spriteType: random.nextInt(2),
         ));
-      } else if (picker < 0.85) {
+      } else if (picker < 0.65) {
         depthSortedObjects.add(WorldObject(
-          position: pos, asset: 'assets/Tiles/bushes.png', size: 90 + random.nextInt(30).toDouble(),
+          position: pos, asset: 'assets/Tiles/bushes.png', size: 80 + random.nextInt(20).toDouble(),
           type: ObjType.bush,
         ));
       } else {
         depthSortedObjects.add(WorldObject(
-          position: pos, asset: 'assets/Tiles/stones.png', size: 50 + random.nextInt(20).toDouble(),
+          position: pos, asset: 'assets/Tiles/stones.png', size: 55 + random.nextInt(25).toDouble(),
           type: ObjType.stone,
         ));
       }
     }
 
-    // Generate litter objects
+    // Litter objects appear only after the NPC intro is done.
     final totalLitter = getTotalLitterTrivia();
     final numLitterToSpawn = math.min(totalLitter, 10);
 
     for (int i = 0; i < numLitterToSpawn; i++) {
-      double rx = (random.nextDouble() * walkableBoundary * 1.5) - walkableBoundary * 0.75;
-      double ry = (random.nextDouble() * walkableBoundary * 1.5) - walkableBoundary * 0.75;
+      double rx = (random.nextDouble() * walkableBoundary * 1.2) - walkableBoundary * 0.6;
+      double ry = (random.nextDouble() * walkableBoundary * 1.2) - walkableBoundary * 0.6;
       depthSortedObjects.add(WorldObject(
         position: math.Point(rx, ry), asset: 'litter', size: 40,
         type: ObjType.litter, dbIndex: i % totalLitter,
       ));
     }
 
-    // Generate bird objects
-    final totalBirds = getTotalBirds();
-    final numBirdsToSpawn = math.min(totalBirds, 5);
-
-    for (int i = 0; i < numBirdsToSpawn; i++) {
-      double rx = (random.nextDouble() * walkableBoundary * 1.8) - walkableBoundary * 0.9;
-      double ry = (random.nextDouble() * walkableBoundary * 1.8) - walkableBoundary * 0.9;
-
-      final birdData = getBirdData(i);
-      if (birdData != null) {
-        depthSortedObjects.add(WorldObject(
-          position: math.Point(rx, ry), asset: birdData['map_asset'] as String, size: 60,
-          type: ObjType.bird, dbIndex: i,
-        ));
-      }
-    }
+    depthSortedObjects.add(WorldObject(
+      position: const math.Point(220, -220), asset: 'npc', size: 85,
+      type: ObjType.npc,
+    ));
 
     depthSortedObjects.sort((a, b) => a.position.y.compareTo(b.position.y));
   }
@@ -206,8 +280,10 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
     double minDistanceSq = 15000; 
 
     for (var obj in depthSortedObjects) {
-      if (!obj.isActive || (obj.type != ObjType.litter && obj.type != ObjType.bird)) continue;
-      
+      if (!obj.isActive) continue;
+      if (obj.type == ObjType.litter && !npcIntroDone) continue;
+      if (obj.type != ObjType.litter && obj.type != ObjType.npc) continue;
+
       double dx = (-playerX) - obj.position.x;
       double dy = (-playerY) - obj.position.y;
       double distSq = (dx * dx) + (dy * dy);
@@ -228,13 +304,19 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
   }
 
   void _handleWrongAnswer() {
-    _playSFX("wrong.ogg"); 
-    setState(() {
-      playerHealth--;
+    _playSFX("wrong.ogg");
+    if (playerHealth > 0) {
+      setState(() {
+        playerHealth--;
+      });
       if (playerHealth <= 0) {
         _showGameOver();
       }
-    });
+    }
+  }
+
+  void _handleQuizWrongAnswer() {
+    _handleWrongAnswer();
   }
 
   void _showGameOver() async {
@@ -251,8 +333,12 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
             setState(() {
               playerHealth = 3;
               litterCleaned = 0;
-              birdsSpotted = 0;
               score = 0;
+              npcIntroDone = false;
+              npcQuestCompleted = false;
+              cleanupPhaseCompleted = false;
+              npcCurrentQuestion = 0;
+              npcCorrectAnswers = 0;
               depthSortedObjects.clear();
               dirtPockets.clear();
               _generateMtPalayPalay();
@@ -260,8 +346,13 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
             if (isMusicPlaying) _initAudio();
           },
           onExit: () {
-            Navigator.pop(context);
-            Navigator.pop(context);
+            final navigator = Navigator.of(context);
+            if (navigator.canPop()) {
+              navigator.pop();
+            }
+            if (navigator.canPop()) {
+              navigator.pop();
+            }
           },
         ),
       );
@@ -270,27 +361,24 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
   // 🔥 UPDATED: Dynamic Scoring for Winning
   void _checkWin() async {
     final totalLitterRequired = getTotalLitterTrivia();
-    final totalBirdsRequired = getTotalBirds();
-    if (litterCleaned >= totalLitterRequired && birdsSpotted >= totalBirdsRequired) {
-      await bgPlayer.stop();
-      if (!mounted) return;
-      showGeneralDialog(
-        context: context,
-        barrierDismissible: false,
-        pageBuilder: (context, anim1, anim2) => ResultDialog(
-          failed: false,
-          score: score,
-          onRetry: () {
-            Navigator.pop(context);
-            widget.onComplete(passed: true, score: score);
-          },
-          onExit: () {
-            Navigator.pop(context);
-            widget.onComplete(passed: true, score: score);
-          },
-        ),
-      );
+    if (litterCleaned >= totalLitterRequired) {
+      setState(() {
+        cleanupPhaseCompleted = true;
+      });
+      _showCleanupCompleteDialog();
     }
+  }
+
+  void _showCleanupCompleteDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (c) => AlertDialog(
+        title: const Text('Mission complete'),
+        content: const Text('You cleaned the litter and made the place safe and clean. The NPC is ready for you again.'),
+        actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+      ),
+    );
   }
 
   // 🔥 NEW: Start-Up Tutorial/Mission Dialog Method
@@ -313,14 +401,22 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(tr('ranger_mission_title'), 
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF4E342E))),
-                  Divider(color: Colors.brown.shade300, thickness: 2),
-                  const SizedBox(height: 10),
-                  Text(
-                    tr('ranger_mission_description'),
+                  const Text(
+                    'RANGER MISSION',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF4E342E)),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Welcome to the forest!',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF4E342E)),
+                  ),
+                  const Divider(color: Colors.brown, thickness: 2),
+                  const SizedBox(height: 10),
+                  const Text(
+                    '• 🗑️ Help the Park Ranger clean the trail.\n\n• 📝 Answer 15 conservation questions.\n\n• ❤️ Wrong answers cost 1 Heart.\n\n• 🏆 Complete the mission to earn rewards!',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.black87, height: 1.4),
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton(
@@ -330,7 +426,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                     ),
                     onPressed: () => Navigator.pop(context),
-                    child: Text(tr('ranger_start_mission'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                    child: const Text('START MISSION', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                   )
                 ],
               ),
@@ -341,42 +437,17 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
     );
   }
 
-  void _openBirdIdentification(WorldObject bird) {
-    joystickOffset = Offset.zero;
-
-    if (bird.dbIndex == null || bird.dbIndex! < 0) {
-      debugPrint("Invalid bird dbIndex");
-      return;
-    }
-
-    final birdData = getBirdData(bird.dbIndex!);
-    if (birdData == null) {
-      debugPrint("Bird data not found for index ${bird.dbIndex}");
-      return;
-    }
-
+  void _showRandomFact(String? fact) {
+    final message = fact ?? randomFacts[math.Random().nextInt(randomFacts.length)];
     showDialog(
       context: context,
-      barrierDismissible: false,
-      builder: (c) => BirdDialog(
-        imagePath: birdData['asset'] as String,
-        acceptedAnswers:
-            List<String>.from(birdData['accepted_answers'] as List),
-        trivia: birdData['trivia'] as String,
-        birdName: birdData['name'] as String,
-        onCorrect: () {
-          _playSFX("right.ogg");
-          setState(() {
-            bird.isActive = false;
-            birdsSpotted++;
-            score += 10;
-            nearbyObject = null;
-          });
-          _checkWin();
-        },
-        onWrong: () {
-          _handleWrongAnswer();
-        },
+      barrierDismissible: true,
+      builder: (c) => AlertDialog(
+        title: const Text('Fun fact'),
+        content: Text(tr(message)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK')),
+        ],
       ),
     );
   }
@@ -408,9 +479,10 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
           setState(() {
             litter.isActive = false;
             litterCleaned++;
-            score += 5;
+            score += 2;
             nearbyObject = null;
           });
+          _showRandomFact(litterData['fun_fact'] as String?); 
           _checkWin();
         },
         onWrong: () {
@@ -421,11 +493,201 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
     );
   }
 
+  void _showNpcQuestionDialog() {
+    final question = npcQuestions[npcCurrentQuestion];
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (c) => AlertDialog(
+        title: const Text('Ranger NPC'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr(question['question'] as String)),
+            const SizedBox(height: 12),
+            ...List.generate((question['options'] as List).length, (index) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 8.0),
+                child: ElevatedButton(
+                  onPressed: () => _handleNpcAnswer(index, c),
+                  child: Text(tr(question['options'][index] as String)),
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openNpcDialogue() {
+    joystickOffset = Offset.zero;
+
+    if (!npcIntroDone) {
+      setState(() => npcIntroDone = true);
+      showDialog(
+        context: context,
+        barrierDismissible: true,
+        builder: (c) => AlertDialog(
+          title: Text(tr('ranger_npc_title')),
+          content: Text(tr('npc_intro')),
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(tr('ok_button')))],
+        ),
+      );
+      return;
+    }
+
+    if (cleanupPhaseCompleted && !npcQuestCompleted) {
+      showDialog(
+        context: context,
+        barrierDismissible: true,
+        builder: (c) => AlertDialog(
+          title: Text(tr('ranger_npc_title')),
+          content: Text(tr('npc_after_cleanup')),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(c);
+                showDialog(
+                  context: context,
+                  barrierDismissible: true,
+                  builder: (d) => AlertDialog(
+                    title: Text(tr('ranger_npc_title')),
+                    content: Text(tr('npc_protecting_birds')),
+                    actions: [
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pop(d);
+                          showDialog(
+                            context: context,
+                            barrierDismissible: true,
+                            builder: (e) => AlertDialog(
+                              title: Text(tr('ranger_npc_title')),
+                              content: Text(tr('npc_quiz_prompt')),
+                              actions: [
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.pop(e);
+                                    _showNpcQuestionDialog();
+                                  },
+                                  child: Text(tr('npc_start_quiz')),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                        child: Text(tr('npc_next')),
+                      ),
+                    ],
+                  ),
+                );
+              },
+              child: Text(tr('npc_next')),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+
+    if (!cleanupPhaseCompleted && npcIntroDone) {
+      showDialog(
+        context: context,
+        barrierDismissible: true,
+        builder: (c) => AlertDialog(
+          title: Text(tr('ranger_npc_title')),
+          content: Text(tr('npc_clean_area_first')),
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(tr('ok_button')))],
+        ),
+      );
+      return;
+    }
+
+    if (npcQuestCompleted) {
+      showDialog(
+        context: context,
+        barrierDismissible: true,
+        builder: (c) => AlertDialog(
+          title: Text(tr('ranger_npc_title')),
+          content: Text(tr('npc_thank_you_helping')),
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(tr('ok_button')))],
+        ),
+      );
+      return;
+    }
+
+    _showNpcQuestionDialog();
+  }
+
+  void _showMissionCompleteDialog() {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+      pageBuilder: (context, anim1, anim2) => ResultDialog(
+        failed: false,
+        score: score,
+        onRetry: () {},
+        onExit: () {
+          final navigator = Navigator.of(context);
+          if (navigator.canPop()) {
+            navigator.pop();
+          }
+          widget.onComplete(passed: true, score: score);
+        },
+      ),
+    );
+  }
+
+  void _handleNpcAnswer(int selectedIndex, BuildContext dialogContext) {
+    final question = npcQuestions[npcCurrentQuestion];
+
+    if (selectedIndex == question['answerIndex'] as int) {
+      if (Navigator.of(dialogContext).canPop()) {
+        Navigator.pop(dialogContext);
+      }
+
+      _playSFX("right.ogg");
+      setState(() {
+        npcCorrectAnswers++;
+        npcCurrentQuestion++;
+        if (npcCurrentQuestion >= npcQuestions.length) {
+          npcQuestCompleted = true;
+          npcCurrentQuestion = npcQuestions.length - 1;
+        }
+        score += 5;
+        nearbyObject = null;
+      });
+
+      if (npcQuestCompleted) {
+        _showMissionCompleteDialog();
+      } else {
+        _showNpcQuestionDialog();
+      }
+    } else {
+      _handleQuizWrongAnswer();
+      if (playerHealth <= 0) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('That answer is not quite right. Try another option.'),
+          duration: Duration(seconds: 1),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
+
   void _interact() {
     if (nearbyObject != null) {
-      if (nearbyObject!.type == ObjType.bird) {
-        _openBirdIdentification(nearbyObject!);
+      if (nearbyObject!.type == ObjType.npc) {
+        _openNpcDialogue();
       } else if (nearbyObject!.type == ObjType.litter) {
+        if (!npcIntroDone) {
+          _openNpcDialogue();
+          return;
+        }
         _openLitterTrivia(nearbyObject!);
       }
     }
@@ -456,7 +718,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
 
     return Scaffold(
       resizeToAvoidBottomInset: false, 
-      backgroundColor: const Color(0xFF001F3F), 
+      backgroundColor: const Color(0xFF0B3D91), 
       body: Stack(
         children: [
           Transform.translate(
@@ -515,10 +777,51 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
         ),
       );
     } else if (obj.type == ObjType.litter) {
+      if (!npcIntroDone) {
+        return const SizedBox.shrink();
+      }
       return Container(
         width: obj.size, height: obj.size,
         decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 5)]),
         child: Icon(Icons.delete_outline, color: Colors.brown, size: obj.size * 0.6),
+      );
+    } else if (obj.type == ObjType.npc) {
+      final showMarker = !npcIntroDone || cleanupPhaseCompleted;
+      return Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          SizedBox(
+            width: 100,
+            height: 120,
+            child: FittedBox(
+              fit: BoxFit.contain,
+              child: ClipRect(
+                child: Align(
+                  alignment: const FractionalOffset(0.055, 0.15),
+                  widthFactor: 1.0 / 18.0,
+                  heightFactor: 0.85,
+                  child: Image.asset(
+                    'assets/image/Ranger_hStrip.png',
+                    filterQuality: FilterQuality.none,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (showMarker)
+            Positioned(
+              top: 0,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.red.shade700,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.white, width: 1),
+                ),
+                child: const Text('!', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
+              ),
+            ),
+        ],
       );
     }
     return Image.asset(obj.asset, width: obj.size, height: obj.size, filterQuality: FilterQuality.none);
@@ -647,14 +950,10 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
                             ],
                           ),
                           const SizedBox(height: 20),
-
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.camera_alt, size: 35, color: birdsSpotted >= totalBirdsRequired ? const Color(0xFF388E3C) : Colors.blue.shade700),
-                              const SizedBox(width: 10),
-                              Flexible(child: Text(tr('mission_spot_birds', namedArgs: {'spotted': '$birdsSpotted', 'total': '$totalBirdsRequired'}), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: birdsSpotted >= totalBirdsRequired ? const Color(0xFF388E3C) : const Color(0xFF4E342E)))),
-                            ],
+                          Text(
+                            tr('mission_brief'),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 14, color: Colors.black54),
                           ),
                           const SizedBox(height: 30),
                           Text(tr('mission_note'), style: const TextStyle(fontSize: 14, fontStyle: FontStyle.italic, color: Colors.black54), textAlign: TextAlign.center),
@@ -684,7 +983,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
   }
 
   Widget _buildInteractButton() {
-    bool isBird = nearbyObject!.type == ObjType.bird;
+    final isNpc = nearbyObject?.type == ObjType.npc;
     return Positioned(
       bottom: 50, right: 50,
       child: GestureDetector(
@@ -692,16 +991,16 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
           decoration: BoxDecoration(
-            color: isBird ? Colors.blue.shade700 : const Color(0xFF388E3C),
+            color: isNpc ? const Color(0xFF1E88E5) : const Color(0xFF388E3C),
             borderRadius: BorderRadius.circular(30),
             border: Border.all(color: Colors.white, width: 3),
             boxShadow: const [BoxShadow(color: Colors.black54, blurRadius: 8, offset: Offset(0, 4))],
           ),
           child: Row(
             children: [
-              Icon(isBird ? Icons.camera_alt : Icons.pan_tool, color: Colors.white),
+              Icon(isNpc ? Icons.chat_bubble_outline : Icons.pan_tool, color: Colors.white),
               const SizedBox(width: 10),
-              Text(isBird ? tr('identify_button') : tr('clean_up_button'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
+              Text(isNpc ? 'Talk to Ranger' : tr('clean_up_button'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
             ],
           ),
         ),
@@ -714,7 +1013,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
       left: -walkableBoundary - 100, top: -walkableBoundary - 100,
       child: Container(
         width: (walkableBoundary + 100) * 2, height: (walkableBoundary + 100) * 2,
-        decoration: BoxDecoration(color: const Color(0xFFFFE4B5), border: Border.all(color: const Color(0xFFFFDAB9), width: 20)),
+        decoration: BoxDecoration(color: const Color(0xFFB6895B), border: Border.all(color: const Color(0xFF8D6E63), width: 20)),
       ),
     );
   }

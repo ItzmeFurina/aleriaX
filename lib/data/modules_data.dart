@@ -37,7 +37,7 @@ const List<Map<String, dynamic>> kModules = [
     "descriptionKey": "module_3_description",
      "title": "Threats to Endemic Birds and Conservation Efforts",
   "description": "Learn about the environmental threats facing endemic birds and the conservation efforts that protect their habitats and biodiversity.",
-  "time": "25 min",
+  "time": "6:32 min",
   "imagePath": "assets/image/module3.png",
 "topics": [
   "Threats to Birds",

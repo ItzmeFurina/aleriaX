@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 /// Enum for different object types in the game world
-enum ObjType { tree, bush, stone, litter, bird }
+enum ObjType { tree, bush, stone, litter, bird, npc }
 
 /// Represents a world object (interactive or environmental)
 class WorldObject {

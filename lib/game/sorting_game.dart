@@ -269,7 +269,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
   }
 
   void _handleCorrectGuess() {
-    score += 20;
+    score += 10;
     playSFX(true);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -393,7 +393,10 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                               ],
                             ),
                             child: Text(
-                              bird['description'] ?? '',
+                              bird['description'] != null &&
+                                      (bird['description']!.startsWith('desc_') || bird['description']!.startsWith('bird_'))
+                                  ? tr(bird['description']!)
+                                  : bird['description'] ?? '',
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 fontSize: 12.5,
