@@ -191,11 +191,15 @@ class _ModulesScreenState extends State<ModulesScreen> {
         debugPrint("Error: $e");
       }
     }
-    if (newlyUnlocked && moduleId < kModules.length) {
+    if (newlyUnlocked) {
+      final nextModuleId = moduleId < kModules.length ? moduleId + 1 : moduleId;
       showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (context) => UnlockSuccessDialog(completedId: moduleId, unlockedId: moduleId + 1),
+        builder: (context) => UnlockSuccessDialog(
+          completedId: moduleId,
+          unlockedId: nextModuleId,
+        ),
       );
     }
   }

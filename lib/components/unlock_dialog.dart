@@ -21,6 +21,8 @@ class UnlockSuccessDialog extends StatelessWidget {
         return 'unlock_header_2';
       case 3:
         return 'unlock_header_3';
+      case 4:
+        return 'unlock_header_4';
       default:
         return 'unlock_header_default';
     }
@@ -34,6 +36,8 @@ class UnlockSuccessDialog extends StatelessWidget {
         return 'unlock_submessage_2';
       case 3:
         return 'unlock_submessage_3';
+      case 4:
+        return 'unlock_submessage_4';
       default:
         return 'unlock_submessage_default';
     }
@@ -73,23 +77,26 @@ class UnlockSuccessDialog extends StatelessWidget {
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 16, height: 1.4),
             ),
-            const SizedBox(height: 15),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.orange.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                tr('module_unlocked', namedArgs: {'id': unlockedId.toString()}),
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.orange,
+            if (completedId < 4)
+              Padding(
+                padding: const EdgeInsets.only(top: 2, bottom: 10),
+                child: Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.orange.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    tr('module_unlocked', namedArgs: {'id': unlockedId.toString()}),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.orange,
+                    ),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 25),
+            const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(

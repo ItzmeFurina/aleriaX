@@ -41,6 +41,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
   bool cleanupPhaseCompleted = false;
   int npcCurrentQuestion = 0;
   int npcCorrectAnswers = 0;
+  List<Map<String, dynamic>> shuffledNpcQuestions = [];
   final List<Map<String, dynamic>> npcQuestions = [
     {
       'question': 'What do forests provide for endemic birds?',
@@ -138,6 +139,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
     super.initState();
     _initAudio();
     _generateMtPalayPalay();
+    _setupNpcQuestions();
     SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
     
     // 🔥 NEW: Trigger the start pop-up dialog after the screen renders
@@ -165,6 +167,22 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
     } catch (e) {
       debugPrint("BGM Error: $e");
     }
+  }
+
+  void _setupNpcQuestions() {
+    final randomizedQuestions = npcQuestions.map((question) {
+      final questionData = Map<String, dynamic>.from(question);
+      final options = List<String>.from(question['options'] as List);
+      final correctAnswer = options[question['answerIndex'] as int];
+      options.shuffle(math.Random());
+      questionData['options'] = options;
+      questionData['answerIndex'] = options.indexOf(correctAnswer);
+      return questionData;
+    }).toList();
+
+    randomizedQuestions.shuffle(math.Random());
+    shuffledNpcQuestions = randomizedQuestions;
+    npcCurrentQuestion = 0;
   }
 
   void _toggleMusic() {
@@ -303,6 +321,20 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
            screenY > -200 && screenY < screenSize.height + 200;
   }
 
+  void _resetGame() {
+    if (mounted) {
+      final navigator = Navigator.of(context, rootNavigator: true);
+      navigator.pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => BirdSpottingScreen(
+            moduleId: widget.moduleId,
+            onComplete: widget.onComplete,
+          ),
+        ),
+      );
+    }
+  }
+
   void _handleWrongAnswer() {
     _playSFX("wrong.ogg");
     if (playerHealth > 0) {
@@ -330,20 +362,7 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
           score: score,
           onRetry: () {
             Navigator.pop(context);
-            setState(() {
-              playerHealth = 3;
-              litterCleaned = 0;
-              score = 0;
-              npcIntroDone = false;
-              npcQuestCompleted = false;
-              cleanupPhaseCompleted = false;
-              npcCurrentQuestion = 0;
-              npcCorrectAnswers = 0;
-              depthSortedObjects.clear();
-              dirtPockets.clear();
-              _generateMtPalayPalay();
-            });
-            if (isMusicPlaying) _initAudio();
+            _resetGame();
           },
           onExit: () {
             final navigator = Navigator.of(context);
@@ -494,28 +513,60 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
   }
 
   void _showNpcQuestionDialog() {
-    final question = npcQuestions[npcCurrentQuestion];
+    if (shuffledNpcQuestions.isEmpty) {
+      _setupNpcQuestions();
+    }
+
+    final question = shuffledNpcQuestions[npcCurrentQuestion];
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (c) => AlertDialog(
-        title: const Text('Ranger NPC'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(tr(question['question'] as String)),
-            const SizedBox(height: 12),
-            ...List.generate((question['options'] as List).length, (index) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 8.0),
-                child: ElevatedButton(
-                  onPressed: () => _handleNpcAnswer(index, c),
-                  child: Text(tr(question['options'][index] as String)),
-                ),
-              );
-            }),
-          ],
+      builder: (c) => Dialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'Ranger NPC',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    tr(question['question'] as String),
+                    softWrap: true,
+                    style: const TextStyle(fontSize: 16),
+                  ),
+                  const SizedBox(height: 12),
+                  ...List.generate((question['options'] as List).length, (index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: () => _handleNpcAnswer(index, c),
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                          ),
+                          child: Text(
+                            tr(question['options'][index] as String),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -640,7 +691,11 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
   }
 
   void _handleNpcAnswer(int selectedIndex, BuildContext dialogContext) {
-    final question = npcQuestions[npcCurrentQuestion];
+    if (shuffledNpcQuestions.isEmpty) {
+      _setupNpcQuestions();
+    }
+
+    final question = shuffledNpcQuestions[npcCurrentQuestion];
 
     if (selectedIndex == question['answerIndex'] as int) {
       if (Navigator.of(dialogContext).canPop()) {
@@ -1024,7 +1079,10 @@ class _BirdSpottingScreenState extends State<BirdSpottingScreen> {
     bgPlayer.stop(); 
     bgPlayer.dispose();
     sfxPlayer.dispose();
-    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
     super.dispose();
   }
 }
