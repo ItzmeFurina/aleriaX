@@ -69,6 +69,7 @@
   "take_quiz": "TAKE QUIZ",
   "letter_selection_game": "PLAY LETTER SELECTION GAME",
   "word_puzzle": "WORD PUZZLE",
+  "match_the_correct_category": "MATCH THE CORRECT CATEGORY",
   "module_completed": "MODULE COMPLETED",
   "must_pass_activity": "❌ You must PASS the activity to unlock the next module.",
   "unlock_header_1": "Nice Job!",
@@ -126,6 +127,7 @@
 "lesson_3_eco_tip_3": "Keep forests clean.",
 "lesson_3_eco_tip_4": "Report illegal hunting.",
 "lesson_3_eco_tip_5": "Support conservation.",
+  "lesson_4_title": "Understanding Bird Conservation Status",
 
 "lesson_4_description": "Learn how birds are classified based on their risk of extinction and why conservation status is important. Discover the different wildlife categories established by the DENR, understand the threats birds face, and explore how these classifications guide conservation efforts to protect the rich biodiversity of MPPMNGPL and the Philippines.",
 
@@ -881,6 +883,5 @@
   "desc_drongo_cuckoo": "A glossy black bird heard before it is seen. It uses distinct whistling calls and feeds on insects to keep the ecosystem balanced.",
   "desc_pygmy_woodpecker": "One of the smallest woodpeckers in the country! It scales tree trunks to hunt pests under the bark, keeping forest trees healthy.",
   "desc_coucal": "Recognized by its chestnut-colored wings and deep booming call. It hunts for insects and small pests near the forest floor."
-
 
 }

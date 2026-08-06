@@ -301,7 +301,55 @@ const Map<int, List<Map<String, String>>> birdIdentificationDB = {
 };
 
 // ==========================================
-// 3. DATA PARA SA BIRD SPOTTING GAME
+// 3. DATA PARA SA MATCHING CATEGORY GAME
+// ==========================================
+const Map<int, List<Map<String, String>>> matchingGameDB = {
+  4: [
+    {
+      'id': 'ra9147',
+      'term': 'Republic Act No. 9147',
+      'description': 'Also known as the Wildlife Resources Conservation and Protection Act of 2001, which protects Philippine wildlife.',
+    },
+    {
+      'id': 'dao2004',
+      'term': 'DENR Administrative Order No. 2004-15',
+      'description': 'Established the official conservation categories for terrestrial wildlife species in the Philippines.',
+    },
+    {
+      'id': 'threatened',
+      'term': 'Threatened Species',
+      'description': 'A general term for animals whose populations are at risk of extinction.',
+    },
+    {
+      'id': 'critically',
+      'term': 'Critically Endangered Species',
+      'description': 'Species that face an extremely high risk of extinction in the wild.',
+    },
+    {
+      'id': 'endangered',
+      'term': 'Endangered Species',
+      'description': 'Species whose populations continue to decline and may eventually become Critically Endangered.',
+    },
+    {
+      'id': 'vulnerable',
+      'term': 'Vulnerable Species',
+      'description': 'Species already experiencing significant threats and may become Endangered without proper protection.',
+    },
+    {
+      'id': 'other_threatened',
+      'term': 'Other Threatened Species',
+      'description': 'Species not yet classified as Vulnerable, Endangered, or Critically Endangered but may become at greater risk over time.',
+    },
+    {
+      'id': 'other_wildlife',
+      'term': 'Other Wildlife Species',
+      'description': 'Wildlife species that are not currently threatened but may become threatened in the future if conservation efforts are ignored.',
+    },
+  ],
+};
+
+// ==========================================
+// 4. DATA PARA SA BIRD SPOTTING GAME
 // ==========================================
 const Map<int, Map<String, dynamic>> birdSpottingDB = {
   0: {

@@ -40,7 +40,8 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
   int current = 0;
   int score = 0;
   int hearts = 3;
-  bool isMusicPlaying = true;
+  bool isMusicPlaying = false;
+  bool _hasStarted = false;
 
   final Color primaryGreen = const Color(0xFF8EBB8C);
   final Color deepGreen = const Color(0xFF1F4F3A);
@@ -60,7 +61,6 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     super.initState();
     _loadBirds();
     _startRound();
-    playBG();
   }
 
   @override
@@ -143,6 +143,157 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     } catch (e) {
       debugPrint('SFX Error: $e');
     }
+  }
+
+  void _showGameInstructions() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black54,
+      builder: (ctx) => BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: AlertDialog(
+          backgroundColor: const Color(0xFFFFF7ED),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+          title: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFE3D5),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.lightbulb_rounded, color: Color(0xFFD32F2F), size: 28),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Text(
+                  'How to Play',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF2E4D35)),
+                ),
+              ),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _instructionRow('📝', 'Select the correct letters to form the hidden word.'),
+              const SizedBox(height: 12),
+              _instructionRow('🔤', 'Arrange the letters in the correct order.'),
+              const SizedBox(height: 12),
+              _instructionRow('❤️', 'An incorrect word costs 1 Heart.'),
+              const SizedBox(height: 12),
+              _instructionRow('🏆', 'Complete all the words to finish the challenge and earn your reward!'),
+            ],
+          ),
+          actionsPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          actions: [
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () async {
+                  setState(() {
+                    _hasStarted = true;
+                    isMusicPlaying = true;
+                  });
+                  await playBG();
+                  Navigator.pop(ctx);
+                },
+                icon: const Icon(Icons.play_arrow_rounded, color: Colors.white),
+                label: const Text('Start Game', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF1F4F3A),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _instructionRow(String icon, String text) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(icon, style: const TextStyle(fontSize: 18)),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF3C4A3E), height: 1.4),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStartOverlay() {
+    return Positioned.fill(
+      child: Container(
+        color: Colors.black87,
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 26),
+            child: Container(
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 28,
+                    offset: const Offset(0, 10),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    'How to Play',
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF1F4F3A)),
+                  ),
+                  const SizedBox(height: 16),
+                  _instructionRow('📝', 'Select the correct letters to form the hidden word.'),
+                  const SizedBox(height: 12),
+                  _instructionRow('🔤', 'Arrange the letters in the right order in the slots.'),
+                  const SizedBox(height: 12),
+                  _instructionRow('❤️', 'An incorrect word costs 1 Heart.'),
+                  const SizedBox(height: 12),
+                  _instructionRow('🏆', 'Finish all words to complete the challenge.'),
+                  const SizedBox(height: 22),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () async {
+                        setState(() {
+                          _hasStarted = true;
+                          isMusicPlaying = true;
+                        });
+                        await playBG();
+                      },
+                      icon: const Icon(Icons.play_arrow_rounded, color: Colors.white),
+                      label: const Text('Start Game', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF1F4F3A),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   bool _isSolved() {
@@ -419,6 +570,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
               ),
             ),
           ),
+          if (!_hasStarted) _buildStartOverlay(),
         ],
       ),
     );

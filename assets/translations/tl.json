@@ -69,6 +69,7 @@
   "take_quiz": "KUWESTYON",
   "letter_selection_game": "MAGLARO NG LETTER SELECTION GAME",
   "word_puzzle": "WORD PUZZLE",
+  "match_the_correct_category": "I-MATCH ANG TAMANG KATEGORYA",
   "module_completed": "KUMPLETONG MODULE",
   "must_pass_activity": "❌ KAILANGANG PUMASA SA AKTIBIDAD PARA MA-UNLOCK ANG SUSUNOD NA MODULE.",
   "unlock_header_1": "Angat na!",
@@ -129,6 +130,7 @@
 "lesson_3_eco_tip_3": "Panatilihing malinis ang kagubatan.",
 "lesson_3_eco_tip_4": "Iulat ang ilegal na panghuhuli ng hayop.",
 "lesson_3_eco_tip_5": "Suportahan ang konserbasyon.",
+  "lesson_4_title": "Pag unawa sa ibon at kung ano ang Konserbasyon kalagayan",
 
 "lesson_4_description": "Alamin kung paano inuuri ang mga ibon batay sa kanilang panganib ng pagkalipol at kung bakit mahalaga ang kanilang conservation status. Tuklasin ang iba't ibang kategorya ng wildlife na itinatag ng DENR, unawain ang mga banta sa mga ibon, at alamin kung paano nakatutulong ang mga klasipikasyong ito sa pangangalaga ng mayamang biodiversity ng MPPMNGPL at ng Pilipinas.",
 
@@ -866,5 +868,4 @@
   "desc_drongo_cuckoo": "Isang makintab at itim na ibon na madalas ay naririnig muna bago makita. Gumagamit ito ng mga natatanging pagsipol at kumakain ng mga insekto upang mapanatiling balanse ang ecosystem.",
   "desc_pygmy_woodpecker": "Isa sa pinakamaliit na woodpecker sa bansa! Umaakyat ito sa mga puno upang manghuli ng mga peste sa ilalim ng balat ng kahoy, kaya napananatiling malusog ang mga puno sa kagubatan.",
   "desc_coucal": "Nakikilala sa mga pakpak nitong kulay-kastanyas (chestnut) at malakas at malalim na huni. Nanghuhuli ito ng mga insekto at maliliit na peste malapit sa lapag ng kagubatan."
-
 }

@@ -53,8 +53,8 @@ const List<Map<String, dynamic>> kModules = [
     "descriptionKey": "module_4_description",
    "title": "Understanding Bird Conservation Status",
   "description": "Learn how bird species are classified based on their conservation status and why these categories are important for protecting Philippine wildlife.",
-  "time": "25 min",
-  "imagePath": "assets/image/module4.png",
+  "time": "4:50 min",
+  "imagePath": "assets/image/module4.jpg",
   "topics": [
     "Threatened Species",
     "Conservation Categories",

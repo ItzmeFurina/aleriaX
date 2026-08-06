@@ -10,6 +10,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../game/quizq.dart';
 import 'lesson_model.dart';
 import '../game/sorting_game.dart';
+import '../game/matching_game.dart';
 import 'package:aleriax/game/2dgame/bird_spotting.dart';
 
 class LessonScreen extends StatefulWidget {
@@ -131,6 +132,7 @@ class _LessonScreenState extends State<LessonScreen>
   // 👉 START ACTIVITY FUNCTION (DYNAMIC ROUTING)
   void _startActivity() {
     if (!lessonFinished) return;
+    _videoController.pause();
 
     // Shared callback para i-save ang progress kapag pumasa
     Future<void> handleActivityComplete({required bool passed, required int score}) async {
@@ -189,10 +191,15 @@ class _LessonScreenState extends State<LessonScreen>
         nextScreen = BirdSpottingScreen(
           moduleId: widget.lessonData.moduleId,
           onComplete: ({required bool passed, required int score}) {
-            // Dahil 'onComplete' ang gamit sa BirdSpottingScreen, 
-            // tatawagin natin ang 'handleActivityComplete' para maging consistent
             handleActivityComplete(passed: passed, score: score);
           },
+        );
+        break;
+      case 4:
+        nextScreen = MatchingCategoryGameScreen(
+          moduleId: widget.lessonData.moduleId,
+          isGuest: widget.isGuest,
+          onGameComplete: handleActivityComplete,
         );
         break;
       default:
@@ -219,6 +226,8 @@ class _LessonScreenState extends State<LessonScreen>
         return tr('letter_selection_game');
       case 3:
         return tr('word_puzzle');
+      case 4:
+        return tr('match_the_correct_category');
       default:
         return tr('start_activity');
     }
@@ -232,6 +241,7 @@ class _LessonScreenState extends State<LessonScreen>
       case 1: return Icons.quiz;
       case 2: return Icons.category; 
       case 3: return Icons.sort_by_alpha;
+      case 4: return Icons.category_outlined;
       default: return Icons.play_lesson;
     }
   }
