@@ -53,33 +53,80 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
 
   final List<BiodiversitySpot> spots = const [
     BiodiversitySpot(
-      title: 'Mt. Palay-Palay Summit Trail',
-      details: 'Primary forest zone, 0.5 km from base',
-      speciesCount: 32,
-      location: L.LatLng(14.214361, 120.645875),
-      birds: ['Philippine Eagle', 'Kingfisher', 'Sunbird', 'Flowerpecker'],
+      title: 'Protected Area Management Office - Mts. Palay-palay - Mataas Na Gulod Protected Landscape',
+      details: 'Main entrance and registration area of Mounts Palay-Palay–Mataas na Gulod Protected Landscape.',
+      speciesCount: 5,
+      location: L.LatLng(14.232689307295487, 120.65774470163807),
+      birds: ['Luzon Hornbill', 'Black-naped Oriole', 'Philippine Bulbul', 'Coleto','Red-keeled Flowerpecker'],
     ),
     BiodiversitySpot(
-      title: 'Mt. Palay-Palay Trailhead',
-      details: 'Early morning bird activity',
-      speciesCount: 15,
-      location: L.LatLng(14.213900, 120.646200),
-      birds: ['Bulbul', 'Swift', 'Oriole'],
+      title: 'Ironman Trail',
+      details: 'Starting point of the old trail',
+      speciesCount: 17,
+      location: L.LatLng(14.234562788977621, 120.65977072882465),
+       birds: [
+    'White-eared Brown Dove',
+    'Emerald Dove',
+    'Red-bellied Pitta',
+    'Elegant Tit',
+    'Philippine Coucal',
+    'Philippine Bulbul',
+    'Coppersmith Barbet',
+    'Luzon Tarictic Hornbill',
+    'Philippine Magpie-Robin',
+    'White-browed Shama',
+    'Balicassiao',
+    'Blue-headed Fantail',
+    'Long-tailed Shrike',
+    'Rough-crested Malkoha',
+    'Oriental Honey Buzzard',
+    'Brahminy Kite',
+  ],
     ),
     BiodiversitySpot(
-      title: 'Mt. Palay-Palay Mid-Trail',
-      details: 'Good for canopy birds',
+      title: 'Pico De Loro New Trail',
+      details: 'Beginner-friendly trail with lush forest and rich birdlife',
       speciesCount: 12,
-      location: L.LatLng(14.214800, 120.646500),
-      birds: ['Hornbill', 'Sunbird', 'Drongo'],
+      location: L.LatLng(14.228318598176786, 120.65276472883502),
+     birds: [
+    'Common Emerald Dove',
+    'Luzon Flameback',
+    'Philippine Coucal',
+    'Crested Myna',
+    'Rough-crested Malkoha',
+    'White-throated Kingfisher',
+    'Philippine Magpie-Robin',
+  ],
     ),
     BiodiversitySpot(
-      title: 'Waterfall Area',
-      details: 'Birds frequent the small stream',
-      speciesCount: 10,
-      location: L.LatLng(14.215200, 120.645500),
-      birds: ['Kingfisher', 'Swallow', 'Swiftlet'],
-    ),
+  title: 'Mount Marami',
+  details: 'Popular hiking destination with scenic mountain views and surrounding forest.',
+  speciesCount: 0,
+  location: L.LatLng(14.205620525013222, 120.68632953662801),
+  birds: [],
+),
+ BiodiversitySpot(
+  title: 'Mount Pico de Loro',
+  details: 'The most iconic peak in MPPMNGPL, known for its towering monolith and panoramic views.',
+  speciesCount: 0,
+  location: L.LatLng(14.214204009028515, 120.64615114386726),
+  birds: [],
+),
+ BiodiversitySpot(
+  title: 'Kaybiang Tunnel (Palay National Park Section)',
+  details: 'A scenic mountain tunnel serving as a gateway to the Mount Palay-Palay–Mataas na Gulod Protected Landscape.',
+  speciesCount: 0,
+  location: L.LatLng(14.234286977330518, 120.6341393997075),
+  birds: [],
+),
+ BiodiversitySpot(
+  title: 'Pico De Loro Waterfalls',
+  details: 'A natural waterfall offering a peaceful stop along the forest trail.',
+  speciesCount: 0,
+  location: L.LatLng(14.216090385520596, 120.66216439970061),
+  birds: [],
+),
+
   ];
 
   @override
@@ -643,73 +690,94 @@ class _MapsScreenState extends State<MapsScreen> with WidgetsBindingObserver {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-        ),
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(2)))),
-            const SizedBox(height: 20),
-            Text(spot.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            Row(
+      builder: (_) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.65,
+        minChildSize: 0.35,
+        maxChildSize: 0.95,
+        builder: (context, scrollController) => Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: SingleChildScrollView(
+            controller: scrollController,
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.eco, size: 16, color: Colors.green[700]),
-                const SizedBox(width: 4),
-                Text('${spot.speciesCount} Species Found', style: TextStyle(color: Colors.green[800], fontWeight: FontWeight.w600)),
-                const SizedBox(width: 12),
-                const Icon(Icons.info_outline, size: 16, color: Colors.grey),
-                const SizedBox(width: 4),
-                Expanded(child: Text(spot.details, style: const TextStyle(color: Colors.grey), overflow: TextOverflow.ellipsis)),
-              ],
-            ),
-            const SizedBox(height: 20),
-            const Text("NOTABLE BIRDS", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.blueGrey, letterSpacing: 1.1)),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: spot.birds.map((bird) => Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                decoration: BoxDecoration(
-                  color: Colors.blueAccent.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.blueAccent.withOpacity(0.3)),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+                Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(2)))),
+                const SizedBox(height: 20),
+                Text(spot.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 8),
+                Row(
                   children: [
-                    const Icon(Icons.flutter_dash, size: 14, color: Colors.blueAccent),
-                    const SizedBox(width: 6),
-                    Text(bird, style: const TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.w500)),
+                    Icon(Icons.eco, size: 16, color: Colors.green[700]),
+                    const SizedBox(width: 4),
+                    Text('${spot.speciesCount} Species Found', style: TextStyle(color: Colors.green[800], fontWeight: FontWeight.w600)),
                   ],
                 ),
-              )).toList(),
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blueAccent,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                const SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.info_outline, size: 16, color: Colors.grey),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        spot.details,
+                        style: const TextStyle(color: Colors.grey),
+                      ),
+                    ),
+                  ],
                 ),
-                onPressed: () {
-                  setState(() => _trackedSpot = spot);
-                  Navigator.pop(context);
-                },
-                icon: const Icon(Icons.track_changes),
-                label: const Text("Start Distance Tracking"),
-              ),
+                const SizedBox(height: 20),
+                const Text(
+                  "NOTABLE BIRDS",
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.blueGrey, letterSpacing: 1.1),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: spot.birds.map((bird) => Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.blueAccent.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: Colors.blueAccent.withOpacity(0.3)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.flutter_dash, size: 14, color: Colors.blueAccent),
+                        const SizedBox(width: 6),
+                        Text(bird, style: const TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.w500)),
+                      ],
+                    ),
+                  )).toList(),
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blueAccent,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    onPressed: () {
+                      setState(() => _trackedSpot = spot);
+                      Navigator.pop(context);
+                    },
+                    icon: const Icon(Icons.track_changes),
+                    label: const Text("Start Distance Tracking"),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
