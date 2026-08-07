@@ -26,11 +26,7 @@ class _LetterTile {
   final String value;
   bool isUsed;
 
-  _LetterTile({
-    required this.id,
-    required this.value,
-    this.isUsed = false,
-  });
+  _LetterTile({required this.id, required this.value, this.isUsed = false});
 }
 
 class _SortingGameScreenState extends State<SortingGameScreen> {
@@ -78,14 +74,14 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
         : [
             {
               "name": "Philippine Eagle",
-              "description": "Known for its massive ivory-white casque and resonant 'tik-tik' calls, this is the official bird of Aurora province.",
+              "description":
+                  "Known for its massive ivory-white casque and resonant 'tik-tik' calls, this is the official bird of Aurora province.",
               "image": "assets/birds/eagle.png",
               "answer": "PHILIPPINE EAGLE",
             },
           ];
     // Randomize order so each playthrough is different
     birds.shuffle();
-    
   }
 
   void _startRound() {
@@ -103,7 +99,8 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     letterTiles = [
       ...List.generate(
         answerLetters.length,
-        (index) => _LetterTile(id: 'answer-$index', value: answerLetters[index]),
+        (index) =>
+            _LetterTile(id: 'answer-$index', value: answerLetters[index]),
       ),
       ...List.generate(
         filler.length,
@@ -116,6 +113,7 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     try {
       await bgPlayer.setAsset("assets/audio/bg1.ogg");
       await bgPlayer.setLoopMode(LoopMode.one);
+      await bgPlayer.setVolume(0.35);
       if (isMusicPlaying) {
         await bgPlayer.play();
       }
@@ -137,11 +135,22 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
 
   Future<void> playSFX(bool isCorrect) async {
     try {
-      final audioPath = isCorrect ? 'assets/audio/right.ogg' : 'assets/audio/wrong.ogg';
+      final audioPath = isCorrect
+          ? 'assets/audio/right.ogg'
+          : 'assets/audio/wrong.ogg';
       await sfxPlayer.setAsset(audioPath);
       await sfxPlayer.play();
     } catch (e) {
       debugPrint('SFX Error: $e');
+    }
+  }
+
+  Future<void> playActionSFX(String fileName) async {
+    try {
+      await sfxPlayer.setAsset('assets/audio/$fileName');
+      await sfxPlayer.play();
+    } catch (e) {
+      debugPrint('Action SFX Error: $e');
     }
   }
 
@@ -154,7 +163,9 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: AlertDialog(
           backgroundColor: const Color(0xFFFFF7ED),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(28),
+          ),
           title: Row(
             children: [
               Container(
@@ -164,13 +175,21 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                   color: const Color(0xFFFFE3D5),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.lightbulb_rounded, color: Color(0xFFD32F2F), size: 28),
+                child: const Icon(
+                  Icons.lightbulb_rounded,
+                  color: Color(0xFFD32F2F),
+                  size: 28,
+                ),
               ),
               const SizedBox(width: 12),
               const Expanded(
                 child: Text(
                   'How to Play',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFF2E4D35)),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xFF2E4D35),
+                  ),
                 ),
               ),
             ],
@@ -179,16 +198,28 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _instructionRow('📝', 'Select the correct letters to form the hidden word.'),
+              _instructionRow(
+                '📝',
+                'Select the correct letters to form the hidden word.',
+              ),
               const SizedBox(height: 12),
-              _instructionRow('🔤', 'Arrange the letters in the correct order.'),
+              _instructionRow(
+                '🔤',
+                'Arrange the letters in the correct order.',
+              ),
               const SizedBox(height: 12),
               _instructionRow('❤️', 'An incorrect word costs 1 Heart.'),
               const SizedBox(height: 12),
-              _instructionRow('🏆', 'Complete all the words to finish the challenge and earn your reward!'),
+              _instructionRow(
+                '🏆',
+                'Complete all the words to finish the challenge and earn your reward!',
+              ),
             ],
           ),
-          actionsPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          actionsPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 12,
+          ),
           actions: [
             SizedBox(
               width: double.infinity,
@@ -202,11 +233,19 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                   Navigator.pop(ctx);
                 },
                 icon: const Icon(Icons.play_arrow_rounded, color: Colors.white),
-                label: const Text('Start Game', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                label: const Text(
+                  'Start Game',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF1F4F3A),
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
                 ),
               ),
             ),
@@ -225,7 +264,12 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF3C4A3E), height: 1.4),
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF3C4A3E),
+              height: 1.4,
+            ),
           ),
         ),
       ],
@@ -257,16 +301,29 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                 children: [
                   const Text(
                     'How to Play',
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF1F4F3A)),
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w900,
+                      color: Color(0xFF1F4F3A),
+                    ),
                   ),
                   const SizedBox(height: 16),
-                  _instructionRow('📝', 'Select the correct letters to form the hidden word.'),
+                  _instructionRow(
+                    '📝',
+                    'Select the correct letters to form the hidden word.',
+                  ),
                   const SizedBox(height: 12),
-                  _instructionRow('🔤', 'Arrange the letters in the right order in the slots.'),
+                  _instructionRow(
+                    '🔤',
+                    'Arrange the letters in the right order in the slots.',
+                  ),
                   const SizedBox(height: 12),
                   _instructionRow('❤️', 'An incorrect word costs 1 Heart.'),
                   const SizedBox(height: 12),
-                  _instructionRow('🏆', 'Finish all words to complete the challenge.'),
+                  _instructionRow(
+                    '🏆',
+                    'Finish all words to complete the challenge.',
+                  ),
                   const SizedBox(height: 22),
                   SizedBox(
                     width: double.infinity,
@@ -278,12 +335,23 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                         });
                         await playBG();
                       },
-                      icon: const Icon(Icons.play_arrow_rounded, color: Colors.white),
-                      label: const Text('Start Game', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                      icon: const Icon(
+                        Icons.play_arrow_rounded,
+                        color: Colors.white,
+                      ),
+                      label: const Text(
+                        'Start Game',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF1F4F3A),
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
                       ),
                     ),
                   ),
@@ -317,6 +385,8 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
       answerSlots[emptyIndex] = tile;
     });
 
+    playActionSFX('placing.ogg');
+
     // If all slots are filled, check the assembled word
     final isFull = !answerSlots.contains(null);
     if (isFull) {
@@ -338,7 +408,10 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     playSFX(false);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Wrong word! ${hearts > 0 ? 'Try again.' : 'Game over!'}', textAlign: TextAlign.center),
+        content: Text(
+          'Wrong word! ${hearts > 0 ? 'Try again.' : 'Game over!'}',
+          textAlign: TextAlign.center,
+        ),
         backgroundColor: dangerRed,
         behavior: SnackBarBehavior.floating,
         margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 28),
@@ -407,8 +480,6 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     });
   }
 
-  
-
   void _handleSlotTap(int index) {
     final tile = answerSlots[index];
     if (tile == null) return;
@@ -417,6 +488,8 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
       tile.isUsed = false;
       answerSlots[index] = null;
     });
+
+    playActionSFX('taking.ogg');
   }
 
   void _handleCorrectGuess() {
@@ -424,7 +497,10 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     playSFX(true);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Text('Correct! You identified the bird!', textAlign: TextAlign.center),
+        content: const Text(
+          'Correct! You identified the bird!',
+          textAlign: TextAlign.center,
+        ),
         backgroundColor: Colors.green,
         behavior: SnackBarBehavior.floating,
         margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 28),
@@ -466,7 +542,9 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
               },
             ),
           ),
-          Positioned.fill(child: Container(color: Colors.black.withOpacity(0.44))),
+          Positioned.fill(
+            child: Container(color: Colors.black.withOpacity(0.44)),
+          ),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -492,7 +570,11 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                               color: Colors.white,
                               letterSpacing: 1.1,
                               shadows: [
-                                Shadow(color: Colors.black.withOpacity(0.28), offset: const Offset(0, 3), blurRadius: 6),
+                                Shadow(
+                                  color: Colors.black.withOpacity(0.28),
+                                  offset: const Offset(0, 3),
+                                  blurRadius: 6,
+                                ),
                               ],
                             ),
                           ),
@@ -504,13 +586,16 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                             decoration: BoxDecoration(
                               color: Colors.white.withOpacity(0.18),
                               borderRadius: BorderRadius.circular(22),
-                              border: Border.all(color: Colors.white.withOpacity(0.6), width: 2),
+                              border: Border.all(
+                                color: Colors.white.withOpacity(0.6),
+                                width: 2,
+                              ),
                               boxShadow: [
                                 BoxShadow(
                                   color: Colors.black.withOpacity(0.26),
                                   blurRadius: 18,
                                   offset: const Offset(0, 8),
-                                )
+                                ),
                               ],
                             ),
                             child: ClipRRect(
@@ -519,10 +604,17 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                                 bird['image'] ?? 'assets/birds/eagle.png',
                                 fit: BoxFit.contain,
                                 errorBuilder: (context, error, stackTrace) {
-                                  debugPrint('Bird image load error (${bird['image']}): $error');
+                                  debugPrint(
+                                    'Bird image load error (${bird['image']}): $error',
+                                  );
                                   return Container(
                                     color: Colors.green[200],
-                                    child: const Center(child: Icon(Icons.image_not_supported_rounded, size: 60)),
+                                    child: const Center(
+                                      child: Icon(
+                                        Icons.image_not_supported_rounded,
+                                        size: 60,
+                                      ),
+                                    ),
                                   );
                                 },
                               ),
@@ -531,7 +623,10 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                           const SizedBox(height: 10),
                           Container(
                             width: double.infinity,
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 10,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.white.withOpacity(0.92),
                               borderRadius: BorderRadius.circular(18),
@@ -540,12 +635,17 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                                   color: Colors.black.withOpacity(0.12),
                                   blurRadius: 10,
                                   offset: const Offset(0, 4),
-                                )
+                                ),
                               ],
                             ),
                             child: Text(
                               bird['description'] != null &&
-                                      (bird['description']!.startsWith('desc_') || bird['description']!.startsWith('bird_'))
+                                      (bird['description']!.startsWith(
+                                            'desc_',
+                                          ) ||
+                                          bird['description']!.startsWith(
+                                            'bird_',
+                                          ))
                                   ? tr(bird['description']!)
                                   : bird['description'] ?? '',
                               textAlign: TextAlign.center,
@@ -584,16 +684,27 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
         children: [
           Row(
             children: [
-              _buildCircleButton(Icons.arrow_back_ios_new_rounded, () => Navigator.pop(context)),
+              _buildCircleButton(
+                Icons.arrow_back_ios_new_rounded,
+                () => Navigator.pop(context),
+              ),
               const SizedBox(width: 8),
-              _buildCircleButton(isMusicPlaying ? Icons.music_note_rounded : Icons.music_off_rounded, toggleMusic),
+              _buildCircleButton(
+                isMusicPlaying
+                    ? Icons.music_note_rounded
+                    : Icons.music_off_rounded,
+                toggleMusic,
+              ),
             ],
           ),
           Flexible(
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.black45,
                   borderRadius: BorderRadius.circular(18),
@@ -632,7 +743,9 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
           (index) => Padding(
             padding: const EdgeInsets.symmetric(horizontal: 2),
             child: Icon(
-              index < hearts ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+              index < hearts
+                  ? Icons.favorite_rounded
+                  : Icons.favorite_border_rounded,
               color: dangerRed,
               size: 18,
             ),
@@ -685,7 +798,10 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
 
     final screenWidth = MediaQuery.of(context).size.width;
     final totalLetters = normalized.replaceAll(RegExp(r'\s+'), '').length;
-    final slotSize = ((screenWidth - 88) / totalLetters.clamp(6, 11)).clamp(20.0, 28.0);
+    final slotSize = ((screenWidth - 88) / totalLetters.clamp(6, 11)).clamp(
+      20.0,
+      28.0,
+    );
     final slotGap = slotSize < 24 ? 4.0 : 5.0;
 
     final words = normalized.split(RegExp(r'\s+'));
@@ -693,7 +809,10 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     int currentIndex = 0;
 
     for (final word in words) {
-      final wordIndexes = List<int>.generate(word.length, (offset) => currentIndex + offset);
+      final wordIndexes = List<int>.generate(
+        word.length,
+        (offset) => currentIndex + offset,
+      );
       currentIndex += word.length;
       rows.add(wordIndexes);
     }
@@ -726,9 +845,14 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                     height: slotSize + 5,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: slotLetter == null ? slotGreen.withOpacity(0.85) : const Color(0xFFE6E1D0),
+                      color: slotLetter == null
+                          ? slotGreen.withOpacity(0.85)
+                          : const Color(0xFFE6E1D0),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.white.withOpacity(0.42), width: 1.1),
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.42),
+                        width: 1.1,
+                      ),
                     ),
                     child: slotLetter == null
                         ? null
@@ -755,8 +879,8 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
     final tileSize = screenWidth < 360
         ? 30.0
         : screenWidth < 420
-            ? 34.0
-            : 36.0;
+        ? 34.0
+        : 36.0;
 
     return Container(
       width: double.infinity,
@@ -796,7 +920,10 @@ class _SortingGameScreenState extends State<SortingGameScreen> {
                     colors: [Color(0xFFF6F2E8), Color(0xFFE8E0C5)],
                   ),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.white.withOpacity(0.7), width: 1.2),
+                  border: Border.all(
+                    color: Colors.white.withOpacity(0.7),
+                    width: 1.2,
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.12),
@@ -849,7 +976,11 @@ class _ResultDialog extends StatelessWidget {
             borderRadius: BorderRadius.circular(40),
             border: Border.all(color: color, width: 6),
             boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 20, offset: const Offset(0, 10)),
+              BoxShadow(
+                color: Colors.black.withOpacity(0.5),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
             ],
           ),
           child: Column(
@@ -857,32 +988,70 @@ class _ResultDialog extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(color: color.withOpacity(0.2), shape: BoxShape.circle),
-                child: Icon(failed ? Icons.sentiment_dissatisfied_rounded : Icons.star_rounded, size: 80, color: color),
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  failed
+                      ? Icons.sentiment_dissatisfied_rounded
+                      : Icons.star_rounded,
+                  size: 80,
+                  color: color,
+                ),
               ),
               const SizedBox(height: 20),
               Text(
                 failed ? 'Try Again' : 'Great Job!',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: color, letterSpacing: 1.2),
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w900,
+                  color: color,
+                  letterSpacing: 1.2,
+                ),
               ),
               const SizedBox(height: 15),
-              Text('Total Score', style: const TextStyle(letterSpacing: 2.0, color: Color(0xFF4E342E), fontWeight: FontWeight.bold)),
-              Text('$score', style: const TextStyle(fontSize: 60, fontWeight: FontWeight.w900, color: Color(0xFF4E342E))),
+              Text(
+                'Total Score',
+                style: const TextStyle(
+                  letterSpacing: 2.0,
+                  color: Color(0xFF4E342E),
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                '$score',
+                style: const TextStyle(
+                  fontSize: 60,
+                  fontWeight: FontWeight.w900,
+                  color: Color(0xFF4E342E),
+                ),
+              ),
               const SizedBox(height: 30),
               Row(
                 children: [
                   if (failed) ...[
                     Expanded(
-                      child: _buildDialogBtn(Icons.exit_to_app_rounded, 'Exit', Colors.grey[600]!, onExit),
+                      child: _buildDialogBtn(
+                        Icons.exit_to_app_rounded,
+                        'Exit',
+                        Colors.grey[600]!,
+                        onExit,
+                      ),
                     ),
                     const SizedBox(width: 10),
                   ],
                   Expanded(
-                    child: _buildDialogBtn(failed ? Icons.refresh_rounded : Icons.play_arrow_rounded, failed ? 'Retry' : 'Continue', color, onRetry),
+                    child: _buildDialogBtn(
+                      failed ? Icons.refresh_rounded : Icons.play_arrow_rounded,
+                      failed ? 'Retry' : 'Continue',
+                      color,
+                      onRetry,
+                    ),
                   ),
                 ],
-              )
+              ),
             ],
           ),
         ),
@@ -890,7 +1059,12 @@ class _ResultDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildDialogBtn(IconData icon, String label, Color color, VoidCallback onTap) {
+  Widget _buildDialogBtn(
+    IconData icon,
+    String label,
+    Color color,
+    VoidCallback onTap,
+  ) {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
         backgroundColor: color,
@@ -902,7 +1076,14 @@ class _ResultDialog extends StatelessWidget {
       icon: Icon(icon, color: Colors.white, size: 20),
       label: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14)),
+        child: Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w900,
+            fontSize: 14,
+          ),
+        ),
       ),
     );
   }
