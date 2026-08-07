@@ -158,6 +158,21 @@ class _ModulesScreenState extends State<ModulesScreen> {
     }
   }
 
+  int _parseProgressId(dynamic id) {
+    if (id is int) return id;
+    if (id is double) return id.toInt();
+    if (id is String) return int.tryParse(id) ?? 0;
+    return 0;
+  }
+
+  int _parseInt(dynamic value) {
+    if (value is int) return value;
+    if (value is double) return value.toInt();
+    if (value is String) return int.tryParse(value) ?? 0;
+    if (value is num) return value.toInt();
+    return 0;
+  }
+
   void completeModule(int moduleId, {int points = 10}) async {
     bool newlyUnlocked = false;
     if (widget.isGuest) {
@@ -176,7 +191,7 @@ class _ModulesScreenState extends State<ModulesScreen> {
         final doc = await docRef.get();
         final List progress = doc.data()?['progress'] ?? [];
 
-        if (!progress.any((m) => m['id'] == moduleId)) {
+        if (!progress.any((m) => _parseProgressId(m is Map ? m['id'] : null) == moduleId)) {
           newlyUnlocked = true;
           final moduleMap = kModules.firstWhere((m) => m["id"] == moduleId);
           final title = moduleMap["titleKey"] != null
@@ -224,12 +239,17 @@ class _ModulesScreenState extends State<ModulesScreen> {
             final data = snapshot.data!.data() as Map<String, dynamic>?;
             if (data != null) {
               displayName = data['fullName'] ?? "Explorer";
-              points = data['points'] ?? 0;
-              streak = data['streak'] ?? 0;
+              points = _parseInt(data['points']);
+              streak = _parseInt(data['streak']);
               lastClaimTimestamp = data['lastClaimDate'] as Timestamp?;
               final progress = List<dynamic>.from(data['progress'] ?? []);
               if (progress.isNotEmpty) {
-                unlockedLevel = (progress.map((m) => m['id'] as int).reduce((a, b) => a > b ? a : b)) + 1;
+                final validIds = progress
+                    .map<int>((m) => _parseProgressId(m is Map ? m['id'] : null))
+                    .where((id) => id > 0);
+                if (validIds.isNotEmpty) {
+                  unlockedLevel = validIds.reduce((a, b) => a > b ? a : b) + 1;
+                }
               }
             }
           }

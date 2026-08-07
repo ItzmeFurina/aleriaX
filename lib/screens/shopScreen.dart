@@ -7,11 +7,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 class ShopScreen extends StatefulWidget {
   final int userXP;
   final bool allModulesCompleted;
+  final List<dynamic> progress;
 
   const ShopScreen({
     super.key,
     required this.userXP,
     required this.allModulesCompleted,
+    required this.progress,
   });
 
   @override
@@ -30,6 +32,49 @@ class _ShopScreenState extends State<ShopScreen> {
   List<dynamic> userInventory = [];
   List<Map<String, dynamic>> shopItems = [];
   bool isLoading = true;
+
+  final List<Map<String, dynamic>> digitalBadges = [
+    {
+      'item_name': 'Module 1 Badge',
+      'badge_name': 'Conservation Status Explorer',
+      'description': 'Awarded for understanding the conservation status of birds and the importance of wildlife protection.',
+      'requirement': 'Complete Module 1',
+      'requiredModuleId': 1,
+      'cost': 0,
+      'category': 'digital',
+      'icon_name': 'award',
+    },
+    {
+      'item_name': 'Module 2 Badge',
+      'badge_name': 'Endemic Bird Explorer',
+      'description': 'Awarded for learning to identify the endemic birds of the Mount Palay-Palay–Mataas na Gulod Protected Landscape.',
+      'requirement': 'Complete Module 2',
+      'requiredModuleId': 2,
+      'cost': 0,
+      'category': 'digital',
+      'icon_name': 'award',
+    },
+    {
+      'item_name': 'Module 3 Badge',
+      'badge_name': 'Habitat Protector',
+      'description': 'Awarded for understanding the threats to birds and the importance of protecting their habitats.',
+      'requirement': 'Complete Module 3',
+      'requiredModuleId': 3,
+      'cost': 0,
+      'category': 'digital',
+      'icon_name': 'award',
+    },
+    {
+      'item_name': 'Module 4 Badge',
+      'badge_name': 'Forest Guardian',
+      'description': 'Awarded for completing the AleriaX learning journey and demonstrating a commitment to biodiversity conservation.',
+      'requirement': 'Complete Module 4',
+      'requiredModuleId': 4,
+      'cost': 0,
+      'category': 'digital',
+      'icon_name': 'award',
+    },
+  ];
 
   @override
   void initState() {
@@ -74,6 +119,10 @@ class _ShopScreenState extends State<ShopScreen> {
 
   int _getOwnedCount(String itemName) {
     return userInventory.where((item) => item['item_name'] == itemName).length;
+  }
+
+  bool _hasCompletedModule(int moduleId) {
+    return widget.progress.any((m) => m['id'] == moduleId);
   }
 
   IconData _getIconData(String? iconName) {
@@ -286,23 +335,20 @@ class _ShopScreenState extends State<ShopScreen> {
                 padding: const EdgeInsets.all(20),
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
-                    FadeInDown(
-                      duration: const Duration(milliseconds: 500),
-                      child: _buildSpecialItem(
-                        title: "Certificate of Recognition",
-                        desc: "Digital Biodiversity Guardian Honor",
-                        cost: 50,
-                        icon: LucideIcons.award,
-                        category: 'digital',
-                        isLocked: !widget.allModulesCompleted,
-                      ),
+                    _sectionHeader(LucideIcons.layoutGrid, "DIGITAL CERTIFICATES AND BADGES"),
+                    _buildSpecialItem(
+                      title: "Certificate of Recognition",
+                      desc: "Digital Biodiversity Guardian Honor",
+                      cost: 50,
+                      icon: LucideIcons.award,
+                      category: 'digital',
+                      isLocked: !widget.allModulesCompleted,
                     ),
+                    const SizedBox(height: 28),
+                    _buildBadgeGrid(),
                     const SizedBox(height: 32),
                     _sectionHeader(LucideIcons.package, "PHYSICAL REWARDS"),
                     _buildCategoryGrid('physical'),
-                    const SizedBox(height: 32),
-                    _sectionHeader(LucideIcons.layoutGrid, "DIGITAL CONTENT"),
-                    _buildCategoryGrid('digital'),
                     const SizedBox(height: 50),
                   ]),
                 ),
@@ -355,7 +401,7 @@ class _ShopScreenState extends State<ShopScreen> {
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        childAspectRatio: 0.75, // In-adjust para kumasya yung bagong text
+        childAspectRatio: 0.68,
         crossAxisSpacing: 16,
         mainAxisSpacing: 16,
       ),
@@ -372,6 +418,119 @@ class _ShopScreenState extends State<ShopScreen> {
           limit: int.tryParse(item['limit']?.toString() ?? '1') ?? 1,
         );
       },
+    );
+  }
+
+  Widget _buildBadgeGrid() {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        childAspectRatio: 0.65,
+        crossAxisSpacing: 16,
+        mainAxisSpacing: 16,
+      ),
+      itemCount: digitalBadges.length,
+      itemBuilder: (context, index) {
+        final item = digitalBadges[index];
+        return _buildBadgeItem(
+          item['item_name'] ?? "Badge",
+          item['badge_name'] ?? "",
+          item['description'] ?? "",
+          item['requirement'] ?? "",
+          (item['cost'] ?? 0).toInt(),
+          _getIconData(item['icon_name']),
+          item['requiredModuleId'] ?? 1,
+        );
+      },
+    );
+  }
+
+  Widget _buildBadgeItem(String title, String badgeName, String desc, String requirement, int cost, IconData icon, int requiredModuleId) {
+    bool isOwned = _getOwnedCount(title) > 0;
+    bool isUnlocked = _hasCompletedModule(requiredModuleId);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: [
+          BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 20, offset: const Offset(0, 8)),
+        ],
+      ),
+      child: Column(
+        children: [
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: isOwned ? Colors.green.withOpacity(0.1) : denrPrimaryGreen.withOpacity(0.05),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    isOwned ? LucideIcons.badgeCheck : (isUnlocked ? icon : LucideIcons.lock),
+                    color: isOwned ? Colors.green : (isUnlocked ? denrPrimaryGreen : Colors.grey),
+                    size: 28,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      color: isUnlocked ? Colors.black87 : Colors.grey,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  badgeName,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 12, color: Colors.grey[600], fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  "Complete Module $requiredModuleId",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 11, color: Colors.grey[500]),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: isOwned ? Colors.grey.shade100 : (isUnlocked ? denrDarkGreen : Colors.grey.shade200),
+                  foregroundColor: isOwned ? Colors.grey : (isUnlocked ? Colors.white : Colors.grey),
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                ),
+                onPressed: (isOwned || !isUnlocked)
+                    ? null
+                    : () => _confirmPurchase(title, cost, 'digital', desc, moduleRequired: false, limit: 1),
+                child: Text(
+                  isOwned ? "CLAIMED" : (isUnlocked ? "GET" : "LOCKED"),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

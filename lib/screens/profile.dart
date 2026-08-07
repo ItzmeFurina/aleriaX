@@ -51,6 +51,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  int _parseProgressId(dynamic id) {
+    if (id is int) return id;
+    if (id is double) return id.toInt();
+    if (id is String) return int.tryParse(id) ?? 0;
+    return 0;
+  }
+
+  int _parseInt(dynamic value) {
+    if (value is int) return value;
+    if (value is double) return value.toInt();
+    if (value is String) return int.tryParse(value) ?? 0;
+    if (value is num) return value.toInt();
+    return 0;
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
@@ -63,7 +78,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
         final data = snapshot.data?.data() as Map<String, dynamic>? ?? {};
         final name = data['username'] ?? 'Eco Guardian';
-        final points = data['points'] ?? 0;
+        final points = _parseInt(data['points']);
         final List<dynamic> progress = data['progress'] ?? [];
         final String? savedRank = data['currentRank']; // Galing sa Firestore
         claimedAchievements = List.from(data['claimedAchievements'] ?? []);
@@ -88,7 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     children: [
-                      _buildShopCard(points, isModulesAllDone), 
+                      _buildShopCard(points, isModulesAllDone, progress), 
                       const SizedBox(height: 12),
                       
                       // 🔥 NEW: INVENTORY / MY REWARDS BUTTON 🔥
@@ -266,7 +281,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildShopCard(int points, bool isAllDone) {
+  Widget _buildShopCard(int points, bool isAllDone, List<dynamic> progress) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)]),
@@ -279,7 +294,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ]),
           ElevatedButton(
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen(userXP: points, allModulesCompleted: isAllDone)));
+              Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen(userXP: points, allModulesCompleted: isAllDone, progress: progress)));
             }, 
             style: ElevatedButton.styleFrom(backgroundColor: denrDarkGreen, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))), 
             child: Text(tr('rewards'), style: const TextStyle(color: Colors.white))
@@ -315,10 +330,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildModuleList(List progress) {
-    final completedIds = progress.map<int>((m) => (m['id'] as int)).toList();
+    final completedIds = progress
+        .map<int>((m) => _parseProgressId(m is Map ? m['id'] : null))
+        .where((id) => id > 0)
+        .toList();
     return Column(
       children: kModules.map((m) {
-        final id = m['id'] as int;
+        final id = _parseProgressId(m['id']);
         final isDone = completedIds.contains(id);
         return Container(
           margin: const EdgeInsets.only(bottom: 12),

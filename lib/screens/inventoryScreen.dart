@@ -25,6 +25,13 @@ class InventoryScreen extends StatelessWidget {
     }
   }
 
+  String _sanitizeItemName(String name) {
+    return name.replaceAll(
+      RegExp(r'[\u{1F300}-\u{1FAFF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]', unicode: true),
+      '',
+    ).trim();
+  }
+
   // 🔥 FIXED QR GENERATOR FOR PDF RENDERING 🔥
   Future<Uint8List> _generateQrImage(String data) async {
     final qrValidationResult = QrValidator.validate(
@@ -192,6 +199,123 @@ class InventoryScreen extends StatelessWidget {
     }
   }
 
+  Future<void> _handleBadgeDownload(BuildContext context, String fullName, String itemName, String uid) async {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const Center(child: CircularProgressIndicator(color: Colors.green)),
+    );
+
+    try {
+      final pdf = pw.Document();
+      final String dateToday = DateFormat('MMMM dd, yyyy').format(DateTime.now());
+      final String qrData = "ALERIAX BADGE\nUSER: ${fullName.toUpperCase()}\nITEM: $itemName\nUID: $uid";
+      final Uint8List qrImageData = await _generateQrImage(qrData);
+
+      pdf.addPage(
+        pw.Page(
+          pageFormat: PdfPageFormat.a4.landscape,
+          build: (pw.Context context) {
+            return pw.Container(
+              padding: const pw.EdgeInsets.all(30),
+              child: pw.Row(
+                crossAxisAlignment: pw.CrossAxisAlignment.center,
+                children: [
+                  pw.Expanded(
+                    child: pw.Container(
+                      padding: const pw.EdgeInsets.all(24),
+                      decoration: pw.BoxDecoration(
+                        border: pw.Border.all(color: PdfColors.green900, width: 2),
+                        borderRadius: const pw.BorderRadius.all(pw.Radius.circular(20)),
+                      ),
+                      child: pw.Column(
+                        mainAxisAlignment: pw.MainAxisAlignment.center,
+                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                        children: [
+                          pw.Text("ALERIAX BADGE", style: pw.TextStyle(fontSize: 28, fontWeight: pw.FontWeight.bold, color: PdfColors.green900)),
+                          pw.SizedBox(height: 10),
+                          pw.Text(itemName, style: pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold)),
+                          pw.SizedBox(height: 12),
+                          pw.Text("Awarded to:", style: pw.TextStyle(fontSize: 12, color: PdfColors.grey800)),
+                          pw.Text(fullName.toUpperCase(), style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
+                          pw.SizedBox(height: 16),
+                          pw.Text("Date: $dateToday", style: pw.TextStyle(fontSize: 11, color: PdfColors.grey700)),
+                          pw.SizedBox(height: 8),
+                          pw.Text("Verified digital badge from the AleriaX learning platform.", style: pw.TextStyle(fontSize: 11, color: PdfColors.black)),
+                        ],
+                      ),
+                    ),
+                  ),
+                  pw.SizedBox(width: 20),
+                  pw.Container(
+                    padding: const pw.EdgeInsets.all(16),
+                    decoration: pw.BoxDecoration(
+                      border: pw.Border.all(color: PdfColors.green900, width: 2),
+                      borderRadius: const pw.BorderRadius.all(pw.Radius.circular(20)),
+                      color: PdfColors.green50,
+                    ),
+                    child: pw.Column(
+                      mainAxisAlignment: pw.MainAxisAlignment.center,
+                      children: [
+                        pw.Container(width: 120, height: 120, child: pw.Image(pw.MemoryImage(qrImageData))),
+                        pw.SizedBox(height: 10),
+                        pw.Text("Scan to verify", style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      );
+
+      final pdfBytes = await pdf.save();
+      if (!context.mounted) return;
+      Navigator.pop(context);
+
+      showModalBottomSheet(
+        context: context,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+        builder: (context) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text("BADGE OPTIONS", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.grey)),
+              const SizedBox(height: 15),
+              ListTile(
+                leading: const Icon(Icons.picture_as_pdf, color: Colors.red),
+                title: const Text("View / Download PDF"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Printing.layoutPdf(onLayout: (format) => pdfBytes, name: 'Badge_$itemName.pdf');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.share, color: Colors.blue),
+                title: const Text("Share to Social Media"),
+                onTap: () async {
+                  Navigator.pop(context);
+                  final tempDir = await getTemporaryDirectory();
+                  final file = await File('${tempDir.path}/AleriaX_Badge.pdf').create();
+                  await file.writeAsBytes(pdfBytes);
+                  await Share.shareXFiles(
+                    [XFile(file.path)],
+                    text: 'I just earned the $itemName badge on AleriaX! 🌿',
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      );
+    } catch (e) {
+      if (context.mounted) Navigator.pop(context);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Error: $e")));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
@@ -312,6 +436,7 @@ class InventoryScreen extends StatelessWidget {
         bool isTitle = itemName.toLowerCase().contains("title");
 
         IconData displayIcon = isCertificate ? Icons.verified_user : (isFrame ? Icons.portrait : (isTitle ? Icons.badge : Icons.stars));
+        final String safeItemName = _sanitizeItemName(itemName);
 
         return Card(
           elevation: 2,
@@ -334,7 +459,7 @@ class InventoryScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  itemName, 
+                  safeItemName, 
                   textAlign: TextAlign.center, 
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -347,26 +472,24 @@ class InventoryScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const Spacer(),
-                if (isCertificate)
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.green[800], 
-                        foregroundColor: Colors.white, 
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                        padding: EdgeInsets.zero,
-                      ),
-                      onPressed: () => _handleCertificateActions(context, fullName, itemName, uid),
-                      child: const Text("OPTIONS", style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: isCertificate ? Colors.green[800] : Colors.blue[800], 
+                      foregroundColor: Colors.white, 
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      padding: EdgeInsets.zero,
                     ),
-                  )
-                else
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    decoration: BoxDecoration(color: Colors.blue.shade50, borderRadius: BorderRadius.circular(20)),
-                    child: const Text("ACTIVE", style: TextStyle(fontSize: 10, color: Colors.blue, fontWeight: FontWeight.bold)),
+                    onPressed: () => isCertificate
+                        ? _handleCertificateActions(context, fullName, itemName, uid)
+                        : _handleBadgeDownload(context, fullName, itemName, uid),
+                    child: Text(
+                      "OPTIONS",
+                      style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+                    ),
                   ),
+                ),
               ],
             ),
           ),
