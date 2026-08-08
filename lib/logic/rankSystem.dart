@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class RankSystem {
   // --- RANK NAMES & LOGIC (Updated Thresholds) ---
   static String calculateRank(int modulesDone) {
-    if (modulesDone >= 4) return "Legendary Guardian";
+    if (modulesDone >= 4) return "Legendary";
     if (modulesDone >= 3) return "Gold Explorer";
     if (modulesDone >= 2) return "Silver Scout";
     if (modulesDone >= 1) return "Bronze Novice";

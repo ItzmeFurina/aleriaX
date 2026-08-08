@@ -225,7 +225,7 @@ class _LessonScreenState extends State<LessonScreen>
       case 2:
         return tr('letter_selection_game');
       case 3:
-        return tr('word_puzzle');
+        return tr('explore');
       case 4:
         return tr('match_the_correct_category');
       default:

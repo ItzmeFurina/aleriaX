@@ -68,7 +68,7 @@
   "finished_activity": "You have finished {lesson}.\n\nTap below to start the activity.",
   "take_quiz": "TAKE QUIZ",
   "letter_selection_game": "PLAY LETTER SELECTION GAME",
-  "word_puzzle": "WORD PUZZLE",
+  "explore": "Explore",
   "match_the_correct_category": "MATCH THE CORRECT CATEGORY",
   "module_completed": "MODULE COMPLETED",
   "must_pass_activity": "❌ You must PASS the activity to unlock the next module.",
