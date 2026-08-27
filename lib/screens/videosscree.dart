@@ -4,7 +4,8 @@ import 'package:animate_do/animate_do.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:video_player/video_player.dart';
 import 'package:chewie/chewie.dart';
-
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class VideosScreen extends StatelessWidget {
   const VideosScreen({super.key});
@@ -22,31 +23,31 @@ class VideosScreen extends StatelessWidget {
         "id": 1,
         "titleKey": "video_1_title",
         "descKey": "video_1_desc",
-        "title": "Bird Watching Basics",
+        "title": "Mts.palay-Palay",
         "thumbnail": "assets/image/birdwatch.jpg",
-        "desc": "Master the art of spotting avian species.",
-        "duration": "3:43",
-        "videoUrl": "assets/mp4/birdwatching.mp4", // <-- Palitan mo ng totoong file name mo
+        "desc": "discover Mts palay-palay.",
+        "duration": "8:59",
+        "videoUrl": "https://youtu.be/hu-EvhAPp44?si=Honr0C5dLtUvoCtN", // <-- Palitan mo ng totoong file name mo
       },
       {
         "id": 2,
         "titleKey": "video_2_title",
         "descKey": "video_2_desc",
-        "title": "Endemic Birds of Cavite",
+        "title": "Avian Archipelago",
         "thumbnail": "assets/image/endemicBird.jpg",
-        "desc": "An exclusive look at the unique birds found in the heart of Cavite.",
-        "duration": "00:07",
-        "videoUrl": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+        "desc": "An exclusive look at the unique birds",
+        "duration": "10:05",
+        "videoUrl": "https://youtu.be/__xXPhQsby4?si=rOfgs0ZMRVsdMU-r",
       },
       {
         "id": 3,
         "titleKey": "video_3_title",
         "descKey": "video_3_desc",
-        "title": "Conservation Techniques",
+        "title": "Did you know? Natural Wonders of CALABARZON",
         "thumbnail": "assets/image/ConservationTechnique.jpg",
-        "desc": "How we protect the biodiversity of Mt. Palay-Palay.",
-        "duration": "00:24",
-        "videoUrl": "assets/mp4/kokoro.mp4",
+        "desc": "Discover the 9 Natural Wonders of CALABARZON Under the Legislated NIPAS Protected Areas",
+        "duration": "1:00",
+        "videoUrl": "https://www.facebook.com/share/r/1E5xmPyrwU/",
       },
     ];
 
@@ -207,7 +208,50 @@ class VideosScreen extends StatelessWidget {
     );
   }
 
+  bool _isYouTubeVideo(String url) => YoutubePlayer.convertUrlToId(url) != null;
+
+  bool _isExternalWebLink(String url) {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return false;
+    final host = uri.host.toLowerCase();
+    return host.contains('youtube.com') ||
+        host.contains('youtu.be') ||
+        host.contains('facebook.com') ||
+        host.contains('fb.watch');
+  }
+
+  Future<void> _openExternalVideo(BuildContext context, String url) async {
+    final Uri externalUri = Uri.parse(url);
+    if (!await launchUrl(externalUri, mode: LaunchMode.externalApplication)) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Unable to open the video link right now.')),
+      );
+    }
+  }
+
+  Future<void> _handleVideoTap(BuildContext context, Map<String, dynamic> video) async {
+    final String videoUrl = video["videoUrl"] as String;
+
+    if (_isYouTubeVideo(videoUrl) || _isExternalWebLink(videoUrl)) {
+      await _openExternalVideo(context, videoUrl);
+      return;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SimpleVideoPlayer(
+          videoUrl: videoUrl,
+          title: video["title"]!,
+        ),
+      ),
+    );
+  }
+
   Widget _buildModernVideoCard(BuildContext context, Map<String, dynamic> video) {
+    final String videoUrl = video["videoUrl"] as String;
+
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
@@ -222,16 +266,8 @@ class VideosScreen extends StatelessWidget {
         ],
       ),
       child: InkWell(
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => SimpleVideoPlayer(
-                videoUrl: video["videoUrl"]!,
-                title: video["title"]!,
-              ),
-            ),
-          );
+        onTap: () async {
+          await _handleVideoTap(context, video);
         },
         borderRadius: BorderRadius.circular(25),
         child: Column(
@@ -303,12 +339,11 @@ class VideosScreen extends StatelessWidget {
                   Text(
                     video["descKey"] != null ? tr(video["descKey"] as String) : video["desc"],
                     style: TextStyle(
-                      fontSize: 12, 
-                      color: Colors.blueGrey.shade600, 
+                      fontSize: 12,
+                      color: Colors.blueGrey.shade600,
                       height: 1.4,
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
                   ),
                   const SizedBox(height: 15),
                   Row(
@@ -330,6 +365,90 @@ class VideosScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class YouTubeVideoPlayer extends StatefulWidget {
+  final String videoUrl;
+  final String title;
+
+  const YouTubeVideoPlayer({
+    super.key,
+    required this.videoUrl,
+    required this.title,
+  });
+
+  @override
+  State<YouTubeVideoPlayer> createState() => _YouTubeVideoPlayerState();
+}
+
+class _YouTubeVideoPlayerState extends State<YouTubeVideoPlayer> {
+  late YoutubePlayerController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    final videoId = YoutubePlayer.convertUrlToId(widget.videoUrl);
+    if (videoId == null) {
+      throw ArgumentError('Invalid YouTube URL: ${widget.videoUrl}');
+    }
+
+    _controller = YoutubePlayerController(
+      initialVideoId: videoId,
+      flags: const YoutubePlayerFlags(
+        autoPlay: true,
+        mute: false,
+        enableCaption: true,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        title: Text(widget.title, style: const TextStyle(color: Colors.white, fontSize: 16)),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.white),
+        actions: [
+          IconButton(
+            onPressed: () async {
+              final Uri youtubeUri = Uri.parse(widget.videoUrl);
+              if (!await launchUrl(youtubeUri, mode: LaunchMode.externalApplication)) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Hindi mabuksan ang YouTube ngayon.')),
+                );
+              }
+            },
+            icon: const Icon(Icons.open_in_new, color: Colors.white),
+            tooltip: 'Open on YouTube',
+          ),
+        ],
+      ),
+      body: Center(
+        child: YoutubePlayerBuilder(
+          player: YoutubePlayer(
+            controller: _controller,
+            showVideoProgressIndicator: true,
+            progressIndicatorColor: const Color(0xFF4CAF50),
+            progressColors: const ProgressBarColors(
+              playedColor: Color(0xFF4CAF50),
+              handleColor: Color(0xFF1B5E20),
+            ),
+          ),
+          builder: (context, player) => player,
         ),
       ),
     );
