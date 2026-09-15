@@ -129,6 +129,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       _buildSectionHeader(context, title: tr('learning_progress')),
                       const SizedBox(height: 12),
                       _buildModuleList(progress),
+                      const SizedBox(height: 12),
+                      _buildAboutUsCard(context),
                       const SizedBox(height: 40),
                       _buildLogoutButton(context),
                       const SizedBox(height: 40),
@@ -353,6 +355,163 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ]),
         );
       }).toList(),
+    );
+  }
+
+  Widget _buildAboutUsCard(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: denrPrimaryGreen.withValues(alpha: 0.2)),
+      ),
+      child: InkWell(
+        onTap: () => _showAboutUsModal(context),
+        borderRadius: BorderRadius.circular(16),
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          leading: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: denrPrimaryGreen.withValues(alpha: 0.1),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.info_outline, color: denrPrimaryGreen),
+          ),
+          title: const Text('About Us', style: TextStyle(fontWeight: FontWeight.bold)),
+          subtitle: const Text('Learn more about AleriaX'),
+          trailing: const Icon(Icons.chevron_right, color: denrPrimaryGreen),
+        ),
+      ),
+    );
+  }
+
+  void _showAboutUsModal(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+      ),
+      builder: (context) => Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.8,
+        ),
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 5,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300],
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  Image.asset(
+                    'assets/cockatoo.png',
+                    width: 48,
+                    height: 48,
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    'AleriaX',
+                    style: TextStyle(
+                      color: denrDarkGreen,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'A multimedia e-learning mobile application designed for avian biodiversity awareness in the Mounts Palay-Palay – Mataas-na-Gulod Protected Landscape.',
+                style: TextStyle(color: Colors.black87, height: 1.5),
+              ),
+              const SizedBox(height: 24),
+              const Text(
+                'Project Team',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Abhidave T. Tan\nJelsey Alison T. Pera\nAdrian Lee G. Bustamante',
+                style: TextStyle(height: 1.6),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Thesis Adviser',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              const Text('Dr. Ricky Jay Riel'),
+              const SizedBox(height: 20),
+              const Text(
+                'Technical Critic',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              const Text('Dr. Michelle C. Tanega'),
+              const SizedBox(height: 20),
+              const Text(
+                'Beneficiary',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Department of Environment and Natural Resources (DENR)',
+              ),
+              const SizedBox(height: 16),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Image.asset(
+                    'assets/image/Beneficiary.jpg',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Center(
+                child: Text(
+                  'AleriaX project stakeholders and beneficiaries',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.grey, fontSize: 11),
+                ),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Institution',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              const Text('Cavite State University Naic - BS Information Technology'),
+              const SizedBox(height: 28),
+              const Center(
+                child: Text(
+                  'Version 1.0.0\n© 2026 AleriaX. All Rights Reserved.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.grey, fontSize: 11, height: 1.5),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
