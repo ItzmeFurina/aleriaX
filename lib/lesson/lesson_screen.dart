@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:video_player/video_player.dart';
 import 'package:chewie/chewie.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -33,7 +32,7 @@ class LessonScreen extends StatefulWidget {
 
 class _LessonScreenState extends State<LessonScreen>
     with SingleTickerProviderStateMixin {
-  late VideoPlayerController _videoController;
+  late RestrictiveVideoPlayerController _videoController;
   ChewieController? _chewieController;
 
   // 👉 DITO TAYO NAGHIWALAY NG STATE
@@ -54,7 +53,7 @@ class _LessonScreenState extends State<LessonScreen>
   void initState() {
     super.initState();
 
-    _videoController = VideoPlayerController.asset(widget.lessonData.videoPath)
+    _videoController = RestrictiveVideoPlayerController.asset(widget.lessonData.videoPath)
       ..initialize().then((_) {
         if (mounted) setState(() {});
       })
@@ -81,15 +80,34 @@ class _LessonScreenState extends State<LessonScreen>
     _loadCompletionStatus();
   }
 
+  Future<void> _saveVideoCompletionStatus() async {
+    if (widget.isGuest) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('module_${widget.lessonData.moduleId}_video_completed', true);
+      return;
+    }
+
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid != null) {
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uid)
+          .set({'module_${widget.lessonData.moduleId}_video_completed': true}, SetOptions(merge: true));
+    }
+  }
+
   Future<void> _loadCompletionStatus() async {
     if (widget.isGuest) {
       final prefs = await SharedPreferences.getInstance();
-      final completed =
+      final videoCompleted =
+          prefs.getBool('module_${widget.lessonData.moduleId}_video_completed') ?? false;
+      final activityCompleted =
           prefs.getBool('module_${widget.lessonData.moduleId}_passed') ?? false;
-      if (completed) {
+
+      if (videoCompleted || activityCompleted) {
         setState(() {
-          lessonFinished = true;
-          activityPassed = true; // Set to true dahil naka-record na sa SharedPreferences
+          lessonFinished = videoCompleted || activityCompleted;
+          activityPassed = activityCompleted;
         });
       }
     } else {
@@ -99,12 +117,15 @@ class _LessonScreenState extends State<LessonScreen>
             .collection('users')
             .doc(uid)
             .get();
-        final completed =
+        final videoCompleted =
+            doc.data()?['module_${widget.lessonData.moduleId}_video_completed'] ?? false;
+        final activityCompleted =
             doc.data()?['module_${widget.lessonData.moduleId}_passed'] ?? false;
-        if (completed) {
+
+        if (videoCompleted || activityCompleted) {
           setState(() {
-            lessonFinished = true;
-            activityPassed = true; // Set to true dahil naka-record na sa Firebase
+            lessonFinished = videoCompleted || activityCompleted;
+            activityPassed = activityCompleted;
           });
         }
       }
@@ -116,6 +137,7 @@ class _LessonScreenState extends State<LessonScreen>
         _videoController.value.position >= _videoController.value.duration &&
         !lessonFinished) {
       setState(() => lessonFinished = true);
+      _saveVideoCompletionStatus();
       _showFinishedDialog();
     }
   }

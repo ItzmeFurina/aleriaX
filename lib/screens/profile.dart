@@ -446,10 +446,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 'Project Team',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 8),
-              const Text(
-                'Abhidave T. Tan\nJelsey Alison T. Pera\nAdrian Lee G. Bustamante',
-                style: TextStyle(height: 1.6),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildTeamMemberCard('Abhidave T. Tan', 'assets/image/abhidave.jpg'),
+                  _buildTeamMemberCard('Jelsey Alison T. Pera', 'assets/image/jelsey.jpg'),
+                  _buildTeamMemberCard('Adrian Lee G. Bustamante', 'assets/image/adrian.jpg'),
+                ],
               ),
               const SizedBox(height: 20),
               const Text(
@@ -457,14 +462,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              const Text('Dr. Ricky Jay Riel'),
+              _buildRoleCard('Dr. Ricky Jay Riel', 'assets/image/ricky_jay.jpg'),
               const SizedBox(height: 20),
               const Text(
                 'Technical Critic',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              const Text('Dr. Michelle C. Tanega'),
+              _buildRoleCard('Dr. Michelle C. Tanega', 'assets/image/michelle.jpg'),
               const SizedBox(height: 20),
               const Text(
                 'Beneficiary',
@@ -501,16 +506,83 @@ class _ProfileScreenState extends State<ProfileScreen> {
               const SizedBox(height: 8),
               const Text('Cavite State University Naic - BS Information Technology'),
               const SizedBox(height: 28),
-              const Center(
+              Center(
                 child: Text(
                   'Version 1.0.0\n© 2026 AleriaX. All Rights Reserved.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey, fontSize: 11, height: 1.5),
+                  style: TextStyle(
+                    color: denrPrimaryGreen.withValues(alpha: 0.8),
+                    fontSize: 11,
+                    height: 1.5,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildTeamMemberCard(String name, String imagePath) {
+    return SizedBox(
+      width: 100,
+      child: Column(
+        children: [
+          ClipOval(
+            child: Image.asset(
+              imagePath,
+              width: 76,
+              height: 76,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            name,
+            textAlign: TextAlign.center,
+            softWrap: true,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12,
+              height: 1.2,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRoleCard(String name, String imagePath) {
+    return SizedBox(
+      width: 110,
+      child: Column(
+        children: [
+          ClipOval(
+            child: Image.asset(
+              imagePath,
+              width: 76,
+              height: 76,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            name,
+            textAlign: TextAlign.center,
+            softWrap: true,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12,
+              height: 1.2,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
       ),
     );
   }
