@@ -398,7 +398,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         constraints: BoxConstraints(
           maxHeight: MediaQuery.of(context).size.height * 0.8,
         ),
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
         decoration: const BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
@@ -417,38 +417,55 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 22),
               Row(
                 children: [
                   Image.asset(
                     'assets/cockatoo.png',
-                    width: 48,
-                    height: 48,
+                    width: 56,
+                    height: 56,
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   Text(
                     'AleriaX',
                     style: TextStyle(
                       color: denrDarkGreen,
                       fontSize: 24,
                       fontWeight: FontWeight.w900,
+                      letterSpacing: 0.2,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
+              const Divider(height: 1, thickness: 1, color: Color(0xFFE8F1E8)),
+              const SizedBox(height: 18),
               const Text(
-                'A multimedia e-learning mobile application designed for avian biodiversity awareness in the Mounts Palay-Palay – Mataas-na-Gulod Protected Landscape.',
-                style: TextStyle(color: Colors.black87, height: 1.5),
+                'AleriaX is an educational mobile application developed to promote awareness of avian biodiversity in the Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape. In support of wildlife conservation and environmental education efforts, the application provides interactive lessons, bird information, and multimedia content to encourage greater awareness and appreciation of endemic birds and their habitats.',
+                style: TextStyle(
+                  color: Colors.black87,
+                  height: 1.6,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
-              const SizedBox(height: 24),
-              const Text(
-                'Project Team',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              const SizedBox(height: 22),
+              const Divider(height: 1, thickness: 1, color: Color(0xFFE8F1E8)),
+              const SizedBox(height: 20),
+              const Center(
+                child: Text(
+                  'Project Team',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: denrDarkGreen,
+                    letterSpacing: 0.5,
+                  ),
+                ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildTeamMemberCard('Abhidave T. Tan', 'assets/image/abhidave.jpg'),
@@ -456,28 +473,62 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   _buildTeamMemberCard('Adrian Lee G. Bustamante', 'assets/image/adrian.jpg'),
                 ],
               ),
-              const SizedBox(height: 20),
-              const Text(
-                'Thesis Adviser',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              const SizedBox(height: 22),
+              const Divider(height: 1, thickness: 1, color: Color(0xFFE8F1E8)),
+              const SizedBox(height: 18),
+              const Center(
+                child: Text(
+                  'Thesis Adviser',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: denrDarkGreen,
+                    letterSpacing: 0.5,
+                  ),
+                ),
               ),
-              const SizedBox(height: 8),
-              _buildRoleCard('Dr. Ricky Jay Riel', 'assets/image/ricky_jay.jpg'),
-              const SizedBox(height: 20),
-              const Text(
-                'Technical Critic',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              const SizedBox(height: 12),
+              Center(
+                child: _buildRoleCard('Dr. Ricky Jay Riel', 'assets/image/ricky_jay.jpg'),
               ),
-              const SizedBox(height: 8),
-              _buildRoleCard('Dr. Michelle C. Tanega', 'assets/image/michelle.jpg'),
-              const SizedBox(height: 20),
+              const SizedBox(height: 22),
+              const Divider(height: 1, thickness: 1, color: Color(0xFFE8F1E8)),
+              const SizedBox(height: 18),
+              const Center(
+                child: Text(
+                  'Technical Critic',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: denrDarkGreen,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Center(
+                child: _buildRoleCard('Dr. Michelle C. Tanega', 'assets/image/michelle.jpg'),
+              ),
+              const SizedBox(height: 22),
+              const Divider(height: 1, thickness: 1, color: Color(0xFFE8F1E8)),
+              const SizedBox(height: 18),
               const Text(
                 'Beneficiary',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: denrDarkGreen,
+                  letterSpacing: 0.5,
+                ),
               ),
               const SizedBox(height: 8),
               const Text(
                 'Department of Environment and Natural Resources (DENR)',
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
               const SizedBox(height: 16),
               ClipRRect(
@@ -495,16 +546,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Text(
                   'AleriaX project stakeholders and beneficiaries',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey, fontSize: 11),
+                  style: TextStyle(color: Colors.grey, fontSize: 11, fontWeight: FontWeight.w500),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 22),
+              const Divider(height: 1, thickness: 1, color: Color(0xFFE8F1E8)),
+              const SizedBox(height: 18),
               const Text(
                 'Institution',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: denrDarkGreen,
+                  letterSpacing: 0.5,
+                ),
               ),
               const SizedBox(height: 8),
-              const Text('Cavite State University Naic - BS Information Technology'),
+              const Text(
+                'Cavite State University Naic - BS Information Technology',
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  height: 1.5,
+                ),
+              ),
               const SizedBox(height: 28),
               Center(
                 child: Text(
@@ -514,7 +580,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     color: denrPrimaryGreen.withValues(alpha: 0.8),
                     fontSize: 11,
                     height: 1.5,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -530,12 +596,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
       width: 100,
       child: Column(
         children: [
-          ClipOval(
-            child: Image.asset(
-              imagePath,
-              width: 76,
-              height: 76,
-              fit: BoxFit.cover,
+          Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.12),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            child: ClipOval(
+              child: Image.asset(
+                imagePath,
+                width: 76,
+                height: 76,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -558,23 +636,35 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildRoleCard(String name, String imagePath) {
     return SizedBox(
-      width: 110,
+      width: 120,
       child: Column(
         children: [
-          ClipOval(
-            child: Image.asset(
-              imagePath,
-              width: 76,
-              height: 76,
-              fit: BoxFit.cover,
+          Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.12),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            child: ClipOval(
+              child: Image.asset(
+                imagePath,
+                width: 80,
+                height: 80,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
           const SizedBox(height: 8),
           Text(
             name,
             textAlign: TextAlign.center,
-            softWrap: true,
-            maxLines: 2,
+            softWrap: false,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               fontSize: 12,

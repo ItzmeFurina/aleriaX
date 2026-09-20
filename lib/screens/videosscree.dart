@@ -33,7 +33,7 @@ class VideosScreen extends StatelessWidget {
         "id": 2,
         "titleKey": "video_2_title",
         "descKey": "video_2_desc",
-        "title": "Avian Archipelago",
+        "title": "Philippine Avian Species",
         "thumbnail": "assets/image/endemicBird.jpg",
         "desc": "An exclusive look at the unique birds",
         "duration": "10:05",
