@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:chewie/chewie.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -132,13 +133,35 @@ class _LessonScreenState extends State<LessonScreen>
     }
   }
 
+  void _markLessonCompleted() {
+    if (lessonFinished || !mounted) {
+      return;
+    }
+
+    setState(() => lessonFinished = true);
+    _saveVideoCompletionStatus();
+    _showFinishedDialog();
+  }
+
   void _videoListener() {
-    if (_videoController.value.isInitialized &&
-        _videoController.value.position >= _videoController.value.duration &&
-        !lessonFinished) {
-      setState(() => lessonFinished = true);
-      _saveVideoCompletionStatus();
-      _showFinishedDialog();
+    if (!_videoController.value.isInitialized) {
+      return;
+    }
+
+    final position = _videoController.value.position;
+    final duration = _videoController.value.duration;
+
+    if (duration <= Duration.zero) {
+      return;
+    }
+
+    final naturallyCompleted = RestrictiveVideoPlayerController.hasNaturallyCompleted(
+      currentPosition: position,
+      duration: duration,
+    );
+
+    if (naturallyCompleted && !lessonFinished) {
+      _markLessonCompleted();
     }
   }
 
@@ -151,10 +174,26 @@ class _LessonScreenState extends State<LessonScreen>
     super.dispose();
   }
 
+  void _applyOrientationForActivity() {
+    if (widget.lessonData.moduleId == 3) {
+      SystemChrome.setPreferredOrientations([
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.landscapeRight,
+      ]);
+      return;
+    }
+
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  }
+
   // 👉 START ACTIVITY FUNCTION (DYNAMIC ROUTING)
   void _startActivity() {
     if (!lessonFinished) return;
     _videoController.pause();
+    _applyOrientationForActivity();
 
     // Shared callback para i-save ang progress kapag pumasa
     Future<void> handleActivityComplete({required bool passed, required int score}) async {

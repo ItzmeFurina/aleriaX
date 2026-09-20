@@ -3,15 +3,50 @@ import 'package:video_player/video_player.dart';
 class RestrictiveVideoPlayerController extends VideoPlayerController {
   RestrictiveVideoPlayerController.asset(String assetPath) : super.asset(assetPath);
 
+  static bool hasNaturallyCompleted({
+    required Duration currentPosition,
+    required Duration duration,
+    Duration tolerance = const Duration(milliseconds: 250),
+  }) {
+    if (duration <= Duration.zero) {
+      return false;
+    }
+
+    return currentPosition + tolerance >= duration;
+  }
+
+  static bool shouldBlockForwardScrub({
+    required Duration currentPosition,
+    required Duration requestedPosition,
+    required Duration duration,
+    Duration tolerance = const Duration(milliseconds: 250),
+  }) {
+    if (requestedPosition <= currentPosition) {
+      return false;
+    }
+
+    if (duration <= Duration.zero) {
+      return false;
+    }
+
+    return currentPosition + tolerance < duration;
+  }
+
   @override
   Future<void> seekTo(Duration position) async {
     final currentPosition = value.position;
     final duration = value.duration;
 
-    // Allow the player to naturally seek to the end so the lesson completion
-    // trigger still fires when the video is fully watched.
-    // Block only user-initiated forward scrubbing before the end of the video.
-    if (position > currentPosition && position < duration) {
+    // Keep the scrub bar visible for progress display, but block user-driven
+    // forward scrubbing while the video is still playing. This prevents a user
+    // from dragging the bar to the end and falsely marking the lesson complete.
+    final shouldBlock = shouldBlockForwardScrub(
+      currentPosition: currentPosition,
+      requestedPosition: position,
+      duration: duration,
+    );
+
+    if (shouldBlock) {
       return super.seekTo(currentPosition);
     }
 
