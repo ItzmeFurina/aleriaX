@@ -440,9 +440,66 @@ class _ProfileScreenState extends State<ProfileScreen> {
               const SizedBox(height: 18),
               const Divider(height: 1, thickness: 1, color: Color(0xFFE8F1E8)),
               const SizedBox(height: 18),
-              const Text(
-                'AleriaX is an educational mobile application developed to promote awareness of avian biodiversity in the Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape. In support of wildlife conservation and environmental education efforts, the application provides interactive lessons, bird information, and multimedia content to encourage greater awareness and appreciation of endemic birds and their habitats.',
-                style: TextStyle(
+              Text(
+                tr('about_the_app'),
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: denrDarkGreen,
+                  letterSpacing: 0.5,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                tr('about_the_app_desc'),
+                textAlign: TextAlign.justify,
+                style: const TextStyle(
+                  color: Colors.black87,
+                  height: 1.6,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 22),
+              const Divider(height: 1, thickness: 1, color: Color(0xFFE8F1E8)),
+              const SizedBox(height: 18),
+              Text(
+                tr('purpose_of_aleriax'),
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: denrDarkGreen,
+                  letterSpacing: 0.5,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                tr('purpose_of_aleriax_desc'),
+                textAlign: TextAlign.justify,
+                style: const TextStyle(
+                  color: Colors.black87,
+                  height: 1.6,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 22),
+              const Divider(height: 1, thickness: 1, color: Color(0xFFE8F1E8)),
+              const SizedBox(height: 18),
+              Text(
+                tr('target_users'),
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: denrDarkGreen,
+                  letterSpacing: 0.5,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                tr('target_users_desc'),
+                textAlign: TextAlign.justify,
+                style: const TextStyle(
                   color: Colors.black87,
                   height: 1.6,
                   fontSize: 14,
@@ -562,14 +619,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Cavite State University Naic - BS Information Technology',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  height: 1.5,
-                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: 42,
+                    height: 42,
+                    child: Image.asset(
+                      'assets/image/cvsu-logo.png',
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Text(
+                      'Cavite State University Naic – BS Information Technology',
+                      softWrap: true,
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 28),
               Center(
@@ -636,7 +710,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildRoleCard(String name, String imagePath) {
     return SizedBox(
-      width: 120,
+      width: 150,
       child: Column(
         children: [
           Container(
@@ -663,9 +737,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Text(
             name,
             textAlign: TextAlign.center,
-            softWrap: false,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            softWrap: true,
+            maxLines: 2,
+            overflow: TextOverflow.visible,
             style: const TextStyle(
               fontSize: 12,
               height: 1.2,
@@ -694,12 +768,192 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _buildGuestView() {
     return Scaffold(
       backgroundColor: denrSoftWhite,
-      body: Center(
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          const Icon(Icons.person_off, size: 70, color: Colors.grey),
-          const SizedBox(height: 20),
-          ElevatedButton(onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const AuthScreen())), child: Text(tr('login'))),
-        ]),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [denrDarkGreen, denrPrimaryGreen],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.08),
+                      blurRadius: 12,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.15),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.person_outline, color: Colors.white, size: 28),
+                        ),
+                        const Spacer(),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.12),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: const Text(
+                            'GUEST',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.3,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'Eco Explorer',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 28,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    const Text(
+                      'DENR BIODIVERSITY GUARDIAN',
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 2,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tr('profile_status'),
+                      style: TextStyle(
+                        color: denrDarkGreen,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.1,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      tr('not_signed_in'),
+                      style: const TextStyle(
+                        color: Colors.black87,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      tr('sign_in_unlock_message'),
+                      style: const TextStyle(
+                        color: Colors.black54,
+                        fontSize: 13,
+                        height: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () => Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(builder: (_) => const AuthScreen()),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: denrDarkGreen,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: Text(
+                          tr('login'),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: denrPrimaryGreen.withValues(alpha: 0.2)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.04),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: InkWell(
+                  onTap: () => _showAboutUsModal(context),
+                  borderRadius: BorderRadius.circular(16),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    leading: SizedBox(
+                      width: 32,
+                      height: 32,
+                      child: Image.asset(
+                        'assets/image/cvsu-logo.png',
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    title: const Text('About Us', style: TextStyle(fontWeight: FontWeight.bold)),
+                    subtitle: const Text('Learn more about AleriaX'),
+                    trailing: const Icon(Icons.chevron_right, color: denrPrimaryGreen),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
