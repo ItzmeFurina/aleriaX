@@ -94,8 +94,6 @@ class InventoryScreen extends StatelessWidget {
                   child: pw.Column(
                     mainAxisAlignment: pw.MainAxisAlignment.center,
                     children: [
-                      pw.Text("Republic of the Philippines", style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold)),
-                      pw.Text("Department of Environment and Natural Resources", style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold, color: PdfColors.green800)),
                       pw.SizedBox(height: 10),
                       pw.Divider(color: PdfColors.green900, thickness: 2),
                       pw.SizedBox(height: 25),
