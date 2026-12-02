@@ -75,11 +75,9 @@ This project is developed using Flutter and Dart, with Firebase serving as its b
 **Study Site:** Mount Palay-Palay–Mataas-na-Gulod Protected Landscape  
 **Institution:** Cavite State University – Naic Campus
 
-## Developers
+## 
 
 - Abhidave T. Tan
-- Jelsey Alison T. Pera
-- Adrian Lee G. Bustamante
 
 ---
 
