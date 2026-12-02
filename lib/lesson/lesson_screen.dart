@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:video_player/video_player.dart';
+import 'package:flutter/services.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:chewie/chewie.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -9,6 +10,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../game/quizq.dart';
 import 'lesson_model.dart';
 import '../game/sorting_game.dart';
+import '../game/matching_game.dart';
 import 'package:aleriax/game/2dgame/bird_spotting.dart';
 
 class LessonScreen extends StatefulWidget {
@@ -31,7 +33,7 @@ class LessonScreen extends StatefulWidget {
 
 class _LessonScreenState extends State<LessonScreen>
     with SingleTickerProviderStateMixin {
-  late VideoPlayerController _videoController;
+  late RestrictiveVideoPlayerController _videoController;
   ChewieController? _chewieController;
 
   // 👉 DITO TAYO NAGHIWALAY NG STATE
@@ -52,7 +54,7 @@ class _LessonScreenState extends State<LessonScreen>
   void initState() {
     super.initState();
 
-    _videoController = VideoPlayerController.asset(widget.lessonData.videoPath)
+    _videoController = RestrictiveVideoPlayerController.asset(widget.lessonData.videoPath)
       ..initialize().then((_) {
         if (mounted) setState(() {});
       })
@@ -79,15 +81,34 @@ class _LessonScreenState extends State<LessonScreen>
     _loadCompletionStatus();
   }
 
+  Future<void> _saveVideoCompletionStatus() async {
+    if (widget.isGuest) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('module_${widget.lessonData.moduleId}_video_completed', true);
+      return;
+    }
+
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid != null) {
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uid)
+          .set({'module_${widget.lessonData.moduleId}_video_completed': true}, SetOptions(merge: true));
+    }
+  }
+
   Future<void> _loadCompletionStatus() async {
     if (widget.isGuest) {
       final prefs = await SharedPreferences.getInstance();
-      final completed =
+      final videoCompleted =
+          prefs.getBool('module_${widget.lessonData.moduleId}_video_completed') ?? false;
+      final activityCompleted =
           prefs.getBool('module_${widget.lessonData.moduleId}_passed') ?? false;
-      if (completed) {
+
+      if (videoCompleted || activityCompleted) {
         setState(() {
-          lessonFinished = true;
-          activityPassed = true; // Set to true dahil naka-record na sa SharedPreferences
+          lessonFinished = videoCompleted || activityCompleted;
+          activityPassed = activityCompleted;
         });
       }
     } else {
@@ -97,24 +118,50 @@ class _LessonScreenState extends State<LessonScreen>
             .collection('users')
             .doc(uid)
             .get();
-        final completed =
+        final videoCompleted =
+            doc.data()?['module_${widget.lessonData.moduleId}_video_completed'] ?? false;
+        final activityCompleted =
             doc.data()?['module_${widget.lessonData.moduleId}_passed'] ?? false;
-        if (completed) {
+
+        if (videoCompleted || activityCompleted) {
           setState(() {
-            lessonFinished = true;
-            activityPassed = true; // Set to true dahil naka-record na sa Firebase
+            lessonFinished = videoCompleted || activityCompleted;
+            activityPassed = activityCompleted;
           });
         }
       }
     }
   }
 
+  void _markLessonCompleted() {
+    if (lessonFinished || !mounted) {
+      return;
+    }
+
+    setState(() => lessonFinished = true);
+    _saveVideoCompletionStatus();
+    _showFinishedDialog();
+  }
+
   void _videoListener() {
-    if (_videoController.value.isInitialized &&
-        _videoController.value.position >= _videoController.value.duration &&
-        !lessonFinished) {
-      setState(() => lessonFinished = true);
-      _showFinishedDialog();
+    if (!_videoController.value.isInitialized) {
+      return;
+    }
+
+    final position = _videoController.value.position;
+    final duration = _videoController.value.duration;
+
+    if (duration <= Duration.zero) {
+      return;
+    }
+
+    final naturallyCompleted = RestrictiveVideoPlayerController.hasNaturallyCompleted(
+      currentPosition: position,
+      duration: duration,
+    );
+
+    if (naturallyCompleted && !lessonFinished) {
+      _markLessonCompleted();
     }
   }
 
@@ -127,17 +174,34 @@ class _LessonScreenState extends State<LessonScreen>
     super.dispose();
   }
 
+  void _applyOrientationForActivity() {
+    if (widget.lessonData.moduleId == 3) {
+      SystemChrome.setPreferredOrientations([
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.landscapeRight,
+      ]);
+      return;
+    }
+
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  }
+
   // 👉 START ACTIVITY FUNCTION (DYNAMIC ROUTING)
   void _startActivity() {
     if (!lessonFinished) return;
+    _videoController.pause();
+    _applyOrientationForActivity();
 
     // Shared callback para i-save ang progress kapag pumasa
     Future<void> handleActivityComplete({required bool passed, required int score}) async {
       if (!passed) {
         // Kapag bumagsak o nag-back, magpapakita ito at hindi ise-set ang activityPassed sa true
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("❌ You must PASS the activity to unlock the next module."),
+          SnackBar(
+            content: Text(tr('must_pass_activity')),
             backgroundColor: Colors.redAccent,
           ),
         );
@@ -188,10 +252,15 @@ class _LessonScreenState extends State<LessonScreen>
         nextScreen = BirdSpottingScreen(
           moduleId: widget.lessonData.moduleId,
           onComplete: ({required bool passed, required int score}) {
-            // Dahil 'onComplete' ang gamit sa BirdSpottingScreen, 
-            // tatawagin natin ang 'handleActivityComplete' para maging consistent
             handleActivityComplete(passed: passed, score: score);
           },
+        );
+        break;
+      case 4:
+        nextScreen = MatchingCategoryGameScreen(
+          moduleId: widget.lessonData.moduleId,
+          isGuest: widget.isGuest,
+          onGameComplete: handleActivityComplete,
         );
         break;
       default:
@@ -210,13 +279,18 @@ class _LessonScreenState extends State<LessonScreen>
 
   // 👉 DYNAMIC BUTTON TEXT
   String _getActivityName() {
-    // 👉 Tinitingnan na niya yung activityPassed imbes na lessonFinished
-    if (widget.alreadyPassed || activityPassed) return "MODULE COMPLETED"; 
+    if (widget.alreadyPassed || activityPassed) return tr('module_completed');
     switch (widget.lessonData.moduleId) {
-      case 1: return "TAKE QUIZ";
-      case 2: return "PLAY SORTING GAME"; 
-      case 3: return "WORD PUZZLE";
-      default: return "START ACTIVITY";
+      case 1:
+        return tr('take_quiz');
+      case 2:
+        return tr('letter_selection_game');
+      case 3:
+        return tr('explore');
+      case 4:
+        return tr('match_the_correct_category');
+      default:
+        return tr('start_activity');
     }
   }
 
@@ -228,6 +302,7 @@ class _LessonScreenState extends State<LessonScreen>
       case 1: return Icons.quiz;
       case 2: return Icons.category; 
       case 3: return Icons.sort_by_alpha;
+      case 4: return Icons.category_outlined;
       default: return Icons.play_lesson;
     }
   }
@@ -242,11 +317,13 @@ class _LessonScreenState extends State<LessonScreen>
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
-          "🎉 Congratulations!",
+          tr('congratulations'),
           style: TextStyle(color: denrDarkGreen, fontWeight: FontWeight.bold),
         ),
         content: Text(
-          "You have finished ${widget.lessonData.title}.\n\nTap below to start the activity.",
+          tr('finished_activity', namedArgs: {
+            'lesson': tr(widget.lessonData.titleKey),
+          }),
         ),
         actions: [
           ElevatedButton(
@@ -259,9 +336,9 @@ class _LessonScreenState extends State<LessonScreen>
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8)),
             ),
-            child: const Text(
-              "Start Activity",
-              style: TextStyle(color: Colors.white),
+            child: Text(
+              tr('start_activity'),
+              style: const TextStyle(color: Colors.white),
             ),
           ),
         ],
@@ -281,7 +358,9 @@ class _LessonScreenState extends State<LessonScreen>
         elevation: 0,
         centerTitle: true,
         title: Text(
-          "LESSON ${widget.lessonData.moduleId}",
+          tr('lesson_number', namedArgs: {
+            'lessonId': widget.lessonData.moduleId.toString(),
+          }),
           style: const TextStyle(
               fontWeight: FontWeight.bold,
               letterSpacing: 1.2,
@@ -314,7 +393,7 @@ class _LessonScreenState extends State<LessonScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      widget.lessonData.title,
+                      tr(widget.lessonData.titleKey),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 24,
@@ -323,7 +402,7 @@ class _LessonScreenState extends State<LessonScreen>
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      "Protecting biodiversity for a sustainable future.",
+                      tr('protecting_biodiversity'),
                       style: TextStyle(
                         color: Colors.white.withOpacity(0.85),
                         fontSize: 14,
@@ -370,7 +449,7 @@ class _LessonScreenState extends State<LessonScreen>
                     ),
 
                     const SizedBox(height: 24),
-                    _buildSectionHeader(Icons.info_outline, "Module Overview"),
+                    _buildSectionHeader(Icons.info_outline, tr('module_overview')),
                     const SizedBox(height: 12),
                     Container(
                       padding: const EdgeInsets.all(16),
@@ -380,7 +459,7 @@ class _LessonScreenState extends State<LessonScreen>
                         border: Border.all(color: Colors.black12),
                       ),
                       child: Text(
-                        widget.lessonData.description,
+                        tr(widget.lessonData.descriptionKey),
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.black87,
@@ -425,7 +504,7 @@ class _LessonScreenState extends State<LessonScreen>
                             Padding(
                               padding: const EdgeInsets.only(top: 8.0),
                               child: Text(
-                                "🔒 Complete the video to unlock",
+                                tr('complete_video_unlock'),
                                 style: TextStyle(
                                     color: Colors.grey[600], fontSize: 12),
                               ),
@@ -453,7 +532,7 @@ class _LessonScreenState extends State<LessonScreen>
                               Icon(Icons.eco, color: denrDarkGreen, size: 24),
                               const SizedBox(width: 8),
                               Text(
-                                "Eco Tips 🌱",
+                                tr('eco_tips_header'),
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -466,8 +545,8 @@ class _LessonScreenState extends State<LessonScreen>
                             padding: EdgeInsets.symmetric(vertical: 8.0),
                             child: Divider(),
                           ),
-                          ...widget.lessonData.ecoTips
-                              .map((tip) => _buildBulletPoint(tip)),
+                          ...widget.lessonData.ecoTipsKeys
+                              .map((tipKey) => _buildBulletPoint(tr(tipKey))),
                         ],
                       ),
                     ),

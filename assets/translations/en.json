@@ -1,0 +1,898 @@
+{
+  "app_title": "AleriaX",
+  "login_title": "Log In",
+  "verify_account": "Verify Your Account",
+  "create_account": "Create Your Account",
+  "login": "Login",
+  "signup": "Sign Up",
+  "email_or_username": "Email or Username",
+  "email": "Email",
+  "password": "Password",
+  "username": "Username",
+  "first_name": "First Name",
+  "last_name": "Last Name",
+  "sign_in": "Sign In",
+  "sign_up": "Sign Up",
+  "forgot_password": "Forgot Password?",
+  "continue_as_guest": "Continue as Guest",
+  "or": "OR",
+  "resend_email": "Resend Email",
+  "resend_in": "Resend in {seconds}s",
+  "cancel_change_details": "Cancel & Change Details",
+  "verification_sent": "Verification link sent! Check your email.",
+  "email_verified": "Email Verified! Registered Successfully...",
+  "no_internet": "No internet connection",
+  "login_failed": "Login failed",
+  "registration_failed": "Registration failed",
+  "required_field": "Required field",
+  "minimum_6_chars": "Minimum 6 characters",
+  "verify_email_message": "Verify your email to finish.\nWe sent a link to your inbox.",
+  "language": "Language",
+  "english": "English",
+  "tagalog": "Tagalog",
+  "language_changed_to": "Language changed to {language}",
+  "profile_status": "Profile Status",
+  "not_signed_in": "Not signed in",
+  "sign_in_unlock_message": "Sign in to unlock lessons, rewards, and your biodiversity progress.",
+  "about_the_app": "About the App",
+  "about_the_app_desc": "AleriaX is a mobile educational application designed to make bird learning more engaging and accessible. It provides bird information, interactive lessons, and biodiversity awareness content to help users explore and understand the rich avian life in the protected landscape.",
+  "purpose_of_aleriax": "Purpose of AleriaX",
+  "purpose_of_aleriax_desc": "The purpose of AleriaX is to promote awareness and conservation of birds and their habitats within the Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape (MPPMNGPL). Through digital learning, it provides accessible educational content about avian biodiversity and habitat protection while supporting the DENR’s environmental education efforts.",
+  "target_users": "Target Users",
+  "target_users_desc": "AleriaX is intended for students, teachers, visitors, nature enthusiasts, and anyone interested in Philippine birds, biodiversity education, and wildlife conservation.",
+  "modules_done": "Modules Done",
+  "rank": "Rank",
+  "achievements": "Achievements",
+  "view_all": "View All",
+  "learning_progress": "Learning Progress",
+  "my_rewards_qr_codes": "My Rewards & QR Codes",
+  "available_xp_wallet": "Available XP Wallet",
+  "rewards": "Rewards",
+  "sign_out": "Sign Out",
+  "get_started": "GET STARTED",
+  "next": "NEXT",
+  "welcome": "Welcome, {name}",
+  "our_elearning_platform": "Our E-learning\nPlatform",
+  "our_mission": "Our mission is to nurture the next generation of conservationists by providing the tools and knowledge needed to protect the avian treasures of Mt. Palay-Palay.",
+  "learn_anywhere": "Learn Anywhere",
+  "learn_anywhere_desc": "Access our complete bird education content from any device, anytime, anywhere. Your learning journey has no limits.",
+  "master_identification": "Master Bird Identification",
+  "master_identification_desc": "Interactive lessons, quizzes, and maps to help you become an expert in bird identification and observation.",
+  "modules": "Modules",
+  "videos": "Videos",
+  "images": "Images",
+  "maps": "Maps",
+  "profile": "Profile",
+  "module_overview": "Module Overview",
+  "instructions_title": "How to use the AleriaX",
+  "instructions_step_1": "Tap a module card to open its lessons.",
+  "instructions_step_2": "Complete lessons to unlock the next module and earn points.",
+  "instructions_step_3": "Watch your progress and streak at the top of the screen.",
+  "instructions_step_4": "Claim the daily bonus to maintain your streak and earn rewards.",
+  "instructions_tip": "Tip: Follow modules in order to unlock more content.",
+  "got_it": "GOT IT",
+  "lesson_number": "LESSON {lessonId}",
+  "protecting_biodiversity": "Protecting biodiversity for a sustainable future.",
+  "congratulations": "🎉 Congratulations!",
+  "finished_activity": "You have finished {lesson}.\n\nTap below to start the activity.",
+  "take_quiz": "TAKE QUIZ",
+  "letter_selection_game": "PLAY LETTER SELECTION GAME",
+  "explore": "Explore",
+  "match_the_correct_category": "MATCH THE CORRECT CATEGORY",
+  "module_completed": "MODULE COMPLETED",
+  "must_pass_activity": "❌ You must PASS the activity to unlock the next module.",
+  "unlock_header_1": "Nice Job!",
+  "unlock_header_2": "Great Job!",
+  "unlock_header_3": "Wow, Amazing!",
+  "unlock_header_4": "Wow, Congrats! You finished all the lessons!",
+  "unlock_header_default": "Awesome!",
+  "unlock_submessage_1": "You've completed the first module. You're getting more knowledgeable already!",
+  "unlock_submessage_2": "I didn't expect you to be this fast! You're becoming a real bird expert!",
+  "unlock_submessage_3": "Look at you go! You've mastered the basics. I'm so proud of your progress!",
+  "unlock_submessage_4": "I'm so amazed by you! You finished all the lessons like a true explorer!",
+  "unlock_submessage_default": "You're on fire! Keep up the fantastic work, Explorer!",
+  "module_unlocked": "Module {id} is now Unlocked! 🔓",
+  "continue_journey": "CONTINUE THE JOURNEY",
+  "eco_tips_header": "Eco Tips 🌱",
+ "lesson_1_description": "The Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape (MPPMNGPL) is one of Cavite's most important protected areas, recognized for its rich biodiversity and as a vital sanctuary for Philippine bird species. In this lesson, you will learn about its location, ecological importance, unique natural features, environmental threats, and why this protected landscape is essential to the Philippines' natural heritage.",
+  "module_1_title": "Introduction To Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape",
+  "module_1_description": "Learn about the Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape and its importance in conserving Philippine bird species.",
+ "module_2_title": "Endemic Birds of MPPMNGPL",
+"module_2_description": "Discover the endemic bird species found in MPPMNGPL and learn about their unique characteristics and ecological roles.",
+
+"module_3_title": "Threats to Endemic Birds and Conservation Efforts",
+"module_3_description": "Learn about the major threats facing endemic birds and the conservation efforts that protect their habitats and biodiversity.",
+
+"module_4_title": "Understanding Bird Conservation Status",
+"module_4_description": "Learn how bird species are classified based on their conservation status and why these categories are important for protecting Philippine wildlife.",
+  "video_1_title": "Mts. Palay-Palay–Mataas na Gulod Protected Landscape",
+"video_1_desc": "Learn more about its natural environment, biodiversity, and importance as a protected area for the conservation of native flora and fauna",
+  "video_2_title": "Philippine Avian Species",
+  "video_2_desc": "An exclusive look at the unique birds",
+  "video_3_title": "Did you know? Natural Wonders of CALABARZON",
+  "video_3_desc": "Discover the 9 Natural Wonders of CALABARZON Under the Legislated NIPAS Protected Areas",
+  "learning_trail": "LEARNING TRAIL",
+  "video_library": "Video Library",
+  "learning_videos": "ADDITIONAL VIDEOS",
+  "educational_hub": "EDUCATIONAL HUB",
+  "watch_protect_biodiversity": "Watch & Protect\nBiodiversity",
+  "essential_guides": "Essential Additional Videos",
+  "watch_now": "WATCH NOW",
+  "lesson_1_title": "Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape",
+  "lesson_1_eco_tip_1": "Leave no trace.",
+"lesson_1_eco_tip_2": "Stay on marked trails.",
+"lesson_1_eco_tip_3": "Respect birds and wildlife.",
+"lesson_1_eco_tip_4": "Protect natural habitats.",
+"lesson_1_eco_tip_5": "Support conservation.",
+  "lesson_2_title": "What is Biodiversity?",
+ "lesson_2_description": "Meet the endemic birds of MPPMNGPL and discover what makes them unique. Learn about their characteristics, ecological roles, and why protecting their habitats is essential for conserving the Philippines' rich biodiversity.",
+"lesson_2_eco_tip_1": "Protect bird habitats.",
+"lesson_2_eco_tip_2": "Plant native trees.",
+"lesson_2_eco_tip_3": "Never disturb nests.",
+"lesson_2_eco_tip_4": "Learn about endemic birds.",
+"lesson_2_eco_tip_5": "Help conserve wildlife.",
+  "lesson_3_title": "Avian Species Conservation",
+  "lesson_3_description": "Learn about the major threats facing endemic birds in MPPMNGPL and the conservation efforts that help protect them. Discover how habitat loss, illegal hunting, climate change, and human activities affect bird populations, and explore simple ways everyone can help conserve wildlife and their habitats.",
+  "lesson_3_eco_tip_1": "Protect bird habitats.",
+"lesson_3_eco_tip_2": "Observe birds quietly.",
+"lesson_3_eco_tip_3": "Keep forests clean.",
+"lesson_3_eco_tip_4": "Report illegal hunting.",
+"lesson_3_eco_tip_5": "Support conservation.",
+  "lesson_4_title": "Understanding Bird Conservation Status",
+
+"lesson_4_description": "Learn how birds are classified based on their risk of extinction and why conservation status is important. Discover the different wildlife categories established by the DENR, understand the threats birds face, and explore how these classifications guide conservation efforts to protect the rich biodiversity of MPPMNGPL and the Philippines.",
+
+"lesson_4_eco_tip_1": "Protect bird habitats.",
+"lesson_4_eco_tip_2": "Respect wildlife laws.",
+"lesson_4_eco_tip_3": "Report illegal wildlife trade.",
+"lesson_4_eco_tip_4": "Support bird conservation.",
+"lesson_4_eco_tip_5": "Help protect biodiversity.",
+  "start_activity": "Start Activity",
+  "complete_video_unlock": "🔒 Complete the video to unlock",
+  "quiz_failed": "QUIZ FAILED",
+  "quiz_cleared": "QUIZ CLEARED!",
+  "total_score": "TOTAL SCORE",
+  "exit": "EXIT",
+  "retry": "RETRY",
+  "continue": "CONTINUE",
+  "no_data_found": "No Data Found",
+  "sorting_perfect": "✨ PERFECT!",
+  "sorting_try_again": "❌ OOPS! Try again!",
+  "sort_category_endangered": "ENDANGERED",
+  "sort_category_safe": "LEAST CONCERN\n(Safe)",
+  "image_error": "IMG",
+  "score_label": "SCORE: {score}",
+  "sorting_species_counter": "SPECIES {current} OF {total}",
+  "sorting_level_failed": "LEVEL FAILED",
+  "sorting_level_cleared": "LEVEL CLEARED!",
+  "ranger_mission_title": "📋 RANGER MISSION",
+  "ranger_mission_description": "Welcome to Mt. Palay-Palay!\n\n• Identify all the local birds 📸\n• Answer litter trivia questions 🗑️\n• Watch your health! Wrong answers will cost you a ❤️.",
+  "ranger_start_mission": "START MISSION",
+  "ranger_missions_title": "📋 RANGER MISSIONS",
+  "mission_clean_up_litter": "Clean Up Litter: {cleaned} / {total}",
+  "mission_spot_birds": "Spot Birds: {spotted} / {total}",
+  "mission_note": "💡 Explore the forest to complete the mission.",
+  "identify_button": "IDENTIFY",
+  "clean_up_button": "CLEAN UP",
+  "clean_up_quiz_title": "♻️ Clean-Up Quiz",
+  "ranger_npc_title": "Ranger NPC",
+  "npc_intro": "Welcome to the forest! The place is full of litter caused by humans. Can you help me clean it and make the place beautiful again?",
+  "npc_after_cleanup": "Wow! Thank you for helping clean the trail. 🌿 Because of your effort, the forest is a safer place for birds and other wildlife.",
+  "npc_protecting_birds": "But protecting birds isn't only about cleaning the environment. It's also about understanding the threats they face and how we can help protect them.",
+  "npc_quiz_prompt": "Let's see how much you've learned! I'll ask you a few questions. Choose the correct answer to continue.",
+  "npc_start_quiz": "Start Quiz",
+  "npc_next": "Next",
+  "npc_clean_area_first": "Please clean the area first. The litter still needs your help.",
+  "npc_thank_you_helping": "Thank you for helping! You are becoming a good tourist.",
+  "ok_button": "OK",
+  "Trash left on hiking trails can pollute the forest and harm wildlife. Always dispose of your waste properly.": "Trash left on hiking trails can pollute the forest and harm wildlife. Always dispose of your waste properly.",
+  "Loud noises, such as shouting or playing music, can disturb birds and may even cause them to leave their nests.": "Loud noises, such as shouting or playing music, can disturb birds and may even cause them to leave their nests.",
+  "By staying on designated trails, you help protect bird habitats while keeping yourself safe during your hike.": "By staying on designated trails, you help protect bird habitats while keeping yourself safe during your hike.",
+  "Wild birds should never be fed or touched. Doing so can change their natural behavior and make them dependent on people.": "Wild birds should never be fed or touched. Doing so can change their natural behavior and make them dependent on people.",
+  "Great job! By keeping the forest clean and following responsible hiking practices, you're helping protect the habitat of endemic birds.": "Great job! By keeping the forest clean and following responsible hiking practices, you're helping protect the habitat of endemic birds.",
+  "Plastic waste can remain in nature for many years, polluting habitats and threatening wildlife.": "Plastic waste can remain in nature for many years, polluting habitats and threatening wildlife.",
+  "Many birds rely on sounds to communicate, find mates, and warn each other of danger. Excessive noise can interrupt these behaviors.": "Many birds rely on sounds to communicate, find mates, and warn each other of danger. Excessive noise can interrupt these behaviors.",
+  "Staying on marked trails helps protect plants and prevents accidental damage to bird habitats.": "Staying on marked trails helps protect plants and prevents accidental damage to bird habitats.",
+  "Wild birds are healthiest when they find their own food naturally. Feeding them can change their normal behavior.": "Wild birds are healthiest when they find their own food naturally. Feeding them can change their normal behavior.",
+  "Every responsible action—like cleaning up litter and respecting wildlife—helps protect endemic birds for future generations.": "Every responsible action—like cleaning up litter and respecting wildlife—helps protect endemic birds for future generations.",
+  "Litter can hurt animals and pollute rivers.": "Litter can hurt animals and pollute rivers.",
+  "Cleaning up small trash helps keep parks and forests safe.": "Cleaning up small trash helps keep parks and forests safe.",
+  "A single clean area can make people more careful about the environment.": "A single clean area can make people more careful about the environment.",
+  "Picking up litter also helps prevent pests and disease.": "Picking up litter also helps prevent pests and disease.",
+  "What do forests provide for endemic birds?": "What do forests provide for endemic birds?",
+  "Roads and buildings": "Roads and buildings",
+  "Food, nesting sites, and shelter": "Food, nesting sites, and shelter",
+  "Factories and farms": "Factories and farms",
+  "Large lakes": "Large lakes",
+  "What happens when forests are cleared for agriculture, urban development, or illegal logging?": "What happens when forests are cleared for agriculture, urban development, or illegal logging?",
+  "Bird populations increase": "Bird populations increase",
+  "Many bird species lose the habitat they need to survive": "Many bird species lose the habitat they need to survive",
+  "Birds build more nests": "Birds build more nests",
+  "Forests become healthier": "Forests become healthier",
+  "Why are some birds captured from the wild?": "Why are some birds captured from the wild?",
+  "For educational programs": "For educational programs",
+  "For the illegal pet trade or hunted for food": "For the illegal pet trade or hunted for food",
+  "For scientific research": "For scientific research",
+  "For birdwatching": "For birdwatching",
+  "What can climate change affect?": "What can climate change affect?",
+  "Food availability, nesting sites, and suitable habitats": "Food availability, nesting sites, and suitable habitats",
+  "Bird feather colors": "Bird feather colors",
+  "Mountain height": "Mountain height",
+  "Forest size only": "Forest size only",
+  "Which extreme weather events mentioned in the lesson can damage forest ecosystems?": "Which extreme weather events mentioned in the lesson can damage forest ecosystems?",
+  "Earthquakes and landslides": "Earthquakes and landslides",
+  "Typhoons and prolonged droughts": "Typhoons and prolonged droughts",
+  "Tornadoes and hailstorms": "Tornadoes and hailstorms",
+  "Floods only": "Floods only",
+  "How can pollution affect birds?": "How can pollution affect birds?",
+  "It helps birds find food": "It helps birds find food",
+  "It damages bird habitats and threatens their health": "It damages bird habitats and threatens their health",
+  "It improves nesting sites": "It improves nesting sites",
+  "It increases bird populations": "It increases bird populations",
+  "Which activity may cause birds to abandon their nests?": "Which activity may cause birds to abandon their nests?",
+  "Quiet birdwatching": "Quiet birdwatching",
+  "Excessive tourism, loud noise, and disturbing nesting areas": "Excessive tourism, loud noise, and disturbing nesting areas",
+  "Tree planting": "Tree planting",
+  "Cleaning hiking trails": "Cleaning hiking trails",
+  "Which hiking practice can damage vegetation and bird habitats?": "Which hiking practice can damage vegetation and bird habitats?",
+  "Staying on designated trails": "Staying on designated trails",
+  "Leaving designated trails": "Leaving designated trails",
+  "Bringing your trash home": "Bringing your trash home",
+  "Observing wildlife quietly": "Observing wildlife quietly",
+  "Why should people avoid feeding wild birds?": "Why should people avoid feeding wild birds?",
+  "It can alter their natural behavior": "It can alter their natural behavior",
+  "It makes them stronger": "It makes them stronger",
+  "It helps them migrate": "It helps them migrate",
+  "It improves their eyesight": "It improves their eyesight",
+  "What is the purpose of protected areas like MPPMNGPL?": "What is the purpose of protected areas like MPPMNGPL?",
+  "To promote tourism": "To promote tourism",
+  "To conserve forests that provide food, shelter, and breeding grounds for wildlife": "To conserve forests that provide food, shelter, and breeding grounds for wildlife",
+  "To allow wildlife collection": "To allow wildlife collection",
+  "To build hiking facilities": "To build hiking facilities",
+  "What is Republic Act No. 9147 also known as?": "What is Republic Act No. 9147 also known as?",
+  "National Parks Act": "National Parks Act",
+  "Wildlife Resources Conservation and Protection Act of 2001": "Wildlife Resources Conservation and Protection Act of 2001",
+  "Clean Air Act": "Clean Air Act",
+  "Ecological Solid Waste Management Act": "Ecological Solid Waste Management Act",
+  "What is the purpose of research and monitoring?": "What is the purpose of research and monitoring?",
+  "To understand bird populations and improve conservation strategies": "To understand bird populations and improve conservation strategies",
+  "To increase tourism": "To increase tourism",
+  "To build more trails": "To build more trails",
+  "To relocate birds": "To relocate birds",
+  "What is the goal of environmental education?": "What is the goal of environmental education?",
+  "To increase hunting": "To increase hunting",
+  "To encourage communities to appreciate wildlife and participate in conservation": "To encourage communities to appreciate wildlife and participate in conservation",
+  "To reduce biodiversity": "To reduce biodiversity",
+  "To expand cities": "To expand cities",
+  "According to the lesson, conservation is most effective when...": "According to the lesson, conservation is most effective when...",
+  "Only scientists work together": "Only scientists work together",
+  "Only the government participates": "Only the government participates",
+  "Local communities, government agencies, researchers, and volunteers work together": "Local communities, government agencies, researchers, and volunteers work together",
+  "Only park rangers protect wildlife": "Only park rangers protect wildlife",
+  "Which action can help protect endemic birds?": "Which action can help protect endemic birds?",
+  "Capture wild birds": "Capture wild birds",
+  "Bring your trash home after hiking": "Bring your trash home after hiking",
+  "Feed wild animals": "Feed wild animals",
+  "Leave designated trails": "Leave designated trails",
+  "cancel": "CANCEL",
+  "submit": "SUBMIT",
+  "bird_correct_title": "Correct! 🎉",
+  "awesome": "Awesome!",
+  "identify_bird_title": "📸 Identify the Bird!",
+  "bird_hint": "What bird is this?",
+ "quiz_1_easy_q1_question": "What is the primary purpose of the Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape (MPPMNGPL)?",
+"quiz_1_easy_q1_choice_1": "To protect biodiversity and natural ecosystems",
+"quiz_1_easy_q1_choice_2": "To develop commercial establishments",
+"quiz_1_easy_q1_choice_3": "To increase agricultural production",
+"quiz_1_easy_q1_choice_4": "To build residential communities",
+
+"quiz_1_easy_q2_question": "Where is MPPMNGPL primarily located?",
+"quiz_1_easy_q2_choice_1": "Cavite",
+"quiz_1_easy_q2_choice_2": "Laguna",
+"quiz_1_easy_q2_choice_3": "Quezon",
+"quiz_1_easy_q2_choice_4": "Batangas",
+
+"quiz_1_easy_q3_question": "Under which law was MPPMNGPL first recognized as a protected landscape?",
+"quiz_1_easy_q3_choice_1": "Republic Act No. 7586 (NIPAS Act of 1992)",
+"quiz_1_easy_q3_choice_2": "Republic Act No. 9147",
+"quiz_1_easy_q3_choice_3": "Republic Act No. 9003",
+"quiz_1_easy_q3_choice_4": "Republic Act No. 8749",
+
+"quiz_1_easy_q4_question": "Which law strengthened the protection of MPPMNGPL?",
+"quiz_1_easy_q4_choice_1": "Expanded NIPAS Act of 2018",
+"quiz_1_easy_q4_choice_2": "Wildlife Resources Conservation Act",
+"quiz_1_easy_q4_choice_3": "Clean Air Act",
+"quiz_1_easy_q4_choice_4": "Clean Water Act",
+
+"quiz_1_easy_q5_question": "Why is MPPMNGPL recognized as an Important Bird Area?",
+"quiz_1_easy_q5_choice_1": "Because it provides habitat for many endemic bird species",
+"quiz_1_easy_q5_choice_2": "Because it is the largest zoo in Cavite",
+"quiz_1_easy_q5_choice_3": "Because all migratory birds permanently live there",
+"quiz_1_easy_q5_choice_4": "Because it is used for bird trading",
+
+"quiz_1_easy_q6_question": "MPPMNGPL was originally declared as a ________.",
+"quiz_1_easy_q6_choice_1": "Game refuge and bird sanctuary",
+"quiz_1_easy_q6_choice_2": "National highway",
+"quiz_1_easy_q6_choice_3": "Commercial forest",
+"quiz_1_easy_q6_choice_4": "Mining reservation",
+
+"quiz_1_easy_q7_question": "What is an endemic bird species?",
+"quiz_1_easy_q7_choice_1": "A bird naturally found only in a particular country or region",
+"quiz_1_easy_q7_choice_2": "A bird raised by humans",
+"quiz_1_easy_q7_choice_3": "A bird that migrates every season",
+"quiz_1_easy_q7_choice_4": "A bird found worldwide",
+
+"quiz_1_easy_q8_question": "Why is protecting endemic bird habitats important?",
+"quiz_1_easy_q8_choice_1": "Because these birds cannot naturally be found anywhere else",
+"quiz_1_easy_q8_choice_2": "Because they reproduce faster than other birds",
+"quiz_1_easy_q8_choice_3": "Because they only live in cities",
+"quiz_1_easy_q8_choice_4": "Because they do not need forests",
+
+"quiz_1_easy_q9_question": "Which of the following lists contains only endemic bird species mentioned in the lesson?",
+"quiz_1_easy_q9_choice_1": "Philippine Eagle-Owl, Philippine Falconet, Philippine Hawk-Cuckoo, Philippine Drongo-Cuckoo, Philippine Hawk-Owl, Philippine Fairy-Bluebird, Philippine Trogon, Philippine Bulbul, Luzon Hornbill,Philippine Pygmy Woodpecker",
+"quiz_1_easy_q9_choice_2": "Bald Eagle, Ostrich, Emperor Penguin, Flamingo, Peacock, Golden Eagle, Scarlet Macaw, Toco Toucan, Snowy Owl, Atlantic Puffin",
+"quiz_1_easy_q9_choice_3": "Philippine Duck, Cattle Egret, Eurasian Tree Sparrow, Rock Pigeon, Barn Swallow, White-breasted Waterhen, Black-crowned Night Heron, Little Egret, Yellow Bittern, Zebra Dove",
+"quiz_1_easy_q9_choice_4": "Chicken, Duck, Goose, Turkey, Quail, Pigeon, Guinea Fowl, Muscovy Duck, Domestic Canary, Domestic Pigeon",
+
+"quiz_1_easy_q10_question": "Which mountain is part of MPPMNGPL?",
+"quiz_1_easy_q10_choice_1": "Mt. Pico de Loro",
+"quiz_1_easy_q10_choice_2": "Mt. Apo",
+"quiz_1_easy_q10_choice_3": "Mt. Pulag",
+"quiz_1_easy_q10_choice_4": "Mt. Arayat",
+
+"quiz_1_easy_q11_question": "Which of the following is an important natural feature of MPPMNGPL?",
+"quiz_1_easy_q11_choice_1": "Limestone formations",
+"quiz_1_easy_q11_choice_2": "Glaciers",
+"quiz_1_easy_q11_choice_3": "Deserts",
+"quiz_1_easy_q11_choice_4": "Coral reefs",
+
+"quiz_1_easy_q12_question": "What important role does MPPMNGPL play for nearby communities?",
+"quiz_1_easy_q12_choice_1": "It serves as an important watershed",
+"quiz_1_easy_q12_choice_2": "It produces electricity",
+"quiz_1_easy_q12_choice_3": "It supplies fossil fuels",
+"quiz_1_easy_q12_choice_4": "It manufactures products",
+
+"quiz_1_easy_q13_question": "Which of the following is identified as a major threat to MPPMNGPL?",
+"quiz_1_easy_q13_choice_1": "Illegal logging",
+"quiz_1_easy_q13_choice_2": "Tree planting",
+"quiz_1_easy_q13_choice_3": "Habitat restoration",
+"quiz_1_easy_q13_choice_4": "Wildlife monitoring",
+
+"quiz_1_easy_q14_question": "Which activity is encouraged inside MPPMNGPL when practiced responsibly?",
+"quiz_1_easy_q14_choice_1": "Ecotourism",
+"quiz_1_easy_q14_choice_2": "Illegal hunting",
+"quiz_1_easy_q14_choice_3": "Mining",
+"quiz_1_easy_q14_choice_4": "Forest clearing",
+
+"quiz_1_easy_q15_question": "Which government agency is responsible for managing MPPMNGPL?",
+"quiz_1_easy_q15_choice_1": "Department of Environment and Natural Resources (DENR)",
+"quiz_1_easy_q15_choice_2": "Department of Tourism (DOT)",
+"quiz_1_easy_q15_choice_3": "Department of Agriculture (DA)",
+"quiz_1_easy_q15_choice_4": "Department of Education (DepEd)",
+
+"quiz_1_easy_q16_question": "Why is biodiversity important in MPPMNGPL?",
+"quiz_1_easy_q16_choice_1": "It supports healthy ecosystems and wildlife",
+"quiz_1_easy_q16_choice_2": "It increases pollution",
+"quiz_1_easy_q16_choice_3": "It replaces forests with buildings",
+"quiz_1_easy_q16_choice_4": "It encourages illegal hunting",
+
+"quiz_1_easy_q17_question": "Which municipality is mentioned as being near MPPMNGPL?",
+"quiz_1_easy_q17_choice_1": "Ternate",
+"quiz_1_easy_q17_choice_2": "Lucena",
+"quiz_1_easy_q17_choice_3": "Calamba",
+"quiz_1_easy_q17_choice_4": "Taguig",
+
+"quiz_1_easy_q18_question": "Why does the lesson describe MPPMNGPL as more than just a hiking destination?",
+"quiz_1_easy_q18_choice_1": "Because it is a vital ecosystem that supports wildlife",
+"quiz_1_easy_q18_choice_2": "Because it has shopping centers",
+"quiz_1_easy_q18_choice_3": "Because it is a residential area",
+"quiz_1_easy_q18_choice_4": "Because it is a transportation hub",
+
+"quiz_1_easy_q19_question": "Which of the following best describes the goal of conservation efforts in MPPMNGPL?",
+"quiz_1_easy_q19_choice_1": "To protect ecosystems and wildlife for future generations",
+"quiz_1_easy_q19_choice_2": "To increase commercial development",
+"quiz_1_easy_q19_choice_3": "To expand urban settlements",
+"quiz_1_easy_q19_choice_4": "To promote illegal resource extraction",
+
+"quiz_1_easy_q20_question": "Why should protected landscapes like MPPMNGPL be conserved?",
+"quiz_1_easy_q20_choice_1": "Because they preserve the country's natural heritage and biodiversity",
+"quiz_1_easy_q20_choice_2": "Because they are suitable for factories",
+"quiz_1_easy_q20_choice_3": "Because they are ideal for mining",
+"quiz_1_easy_q20_choice_4": "Because they reduce the need for forests",
+
+"quiz_1_medium_q1_question": "How does MPPMNGPL contribute to the conservation of Philippine bird species?",
+"quiz_1_medium_q1_choice_1": "By protecting important habitats where endemic birds can survive and reproduce",
+"quiz_1_medium_q1_choice_2": "By allowing unrestricted hunting of wildlife",
+"quiz_1_medium_q1_choice_3": "By converting forests into agricultural land",
+"quiz_1_medium_q1_choice_4": "By promoting commercial bird trading",
+
+"quiz_1_hard_q1_question": "Why are the NIPAS Act of 1992 and the Expanded NIPAS Act of 2018 important to MPPMNGPL?",
+"quiz_1_hard_q1_choice_1": "They provide legal protection for the area's ecosystems while supporting responsible ecotourism and environmental education.",
+"quiz_1_hard_q1_choice_2": "They allow commercial logging inside protected forests.",
+"quiz_1_hard_q1_choice_3": "They encourage wildlife collection and trade.",
+"quiz_1_hard_q1_choice_4": "They permit unrestricted development within protected landscapes.",
+  "quiz_2_easy_q1_question": "Which bird is known for its colorful feathers?",
+  "quiz_2_easy_q1_choice_1": "Parrot",
+  "quiz_2_easy_q1_choice_2": "Crow",
+  "quiz_2_easy_q1_choice_3": "Owl",
+  "quiz_2_easy_q1_choice_4": "Pigeon",
+  "litter_q0_question": "How long does it take for a plastic bottle to decompose in nature?",
+  "litter_q0_choice_0": "1 year",
+  "litter_q0_choice_1": "400+ years",
+  "litter_q1_question": "How many years does it take before an aluminum can forms?",
+  "litter_q1_choice_0": "50 years",
+  "litter_q1_choice_1": "200+ years",
+  "litter_q2_question": "What should I do with my plastic bag to protect nature?",
+  "litter_q2_choice_0": "Throw it in the sea",
+  "litter_q2_choice_1": "Put it in the trash",
+  "litter_q3_question": "How long does paper take to decompose?",
+  "litter_q3_choice_0": "3-6 months",
+  "litter_q3_choice_1": "10 years",
+  "litter_q4_question": "What percent of ocean pollution comes from plastic?",
+  "litter_q4_choice_0": "5-10%",
+  "litter_q4_choice_1": "80%",
+  "bird_0_trivia": "You spotted the Philippine Cockatoo!\n\n💡 Fun Fact: The Katala is critically endangered and is often found in Palawan and parts of Mt. Palay-Palay.",
+  "bird_1_trivia": "Great job! 🦅\n\n💡 Fun Fact: The Philippine Eagle is one of the most endangered birds in the world and a symbol of caring for nature.",
+  "gallery_banner_title": "ALERIAX GALLERY",
+  "gallery_banner_subtitle": "Mt-Palay-Palay Avian\nBiodiversity",
+  "gallery_banner_caption": "Protect our wings, preserve our future.",
+  "gallery_section_title": "Mt-Palay-Palay Avian Species",
+  "conservation_guide_title": "Conservation Guide",
+  "conservation_guide_subtitle": "Understand the color-coded species categories.",
+  "conservation_guide_threatened_title": "Threatened Species",
+  "conservation_guide_threatened_desc": "A general term for species or subspecies considered critically endangered, endangered, vulnerable, or other accepted wildlife categories whose population is at risk of extinction.",
+  "conservation_guide_critically_title": "Critically Endangered Species",
+  "conservation_guide_critically_desc": "A species or subspecies facing extremely high risk of extinction in the wild in the immediate future.",
+  "conservation_guide_endangered_title": "Endangered Species",
+  "conservation_guide_endangered_desc": "A species or subspecies that is not critically endangered but whose survival in the wild is unlikely if causal factors continue operating.",
+  "conservation_guide_vulnerable_title": "Vulnerable Species",
+  "conservation_guide_vulnerable_desc": "A species or subspecies that is not critically endangered nor endangered but is under threat from adverse factors and is likely to move to endangered status in the near future.",
+  "conservation_guide_other_threatened_title": "Other Threatened Species",
+  "conservation_guide_other_threatened_desc": "A species or subspecies that is not critically endangered, endangered, nor vulnerable but is under threat from adverse factors and may move to vulnerable status in the future.",
+  "conservation_guide_other_wildlife_title": "Other Wildlife Species",
+  "conservation_guide_other_wildlife_desc": "Non-threatened species that may become threatened due to predation, habitat destruction, or other causes as listed by the Secretary upon recommendation.",
+  "unknown_bird": "UNKNOWN BIRD",
+  "story_origin": "About the Bird",
+  "natural_habitat": "Natural Habitat",
+  "physical_characteristics": "Physical Characteristics",
+  "cultural_significance": "Cultural Significance",
+  "behavior": "BEHAVIOR",
+  "diet": "DIET",
+  "sound_file_missing": "Sound file missing",
+  "family": "Family",
+  "order": "Order",
+  "vulnerable": "Vulnerable",
+  "least concern": "Least Concern",
+  "near threatened": "Near Threatened",
+  "critically endangered": "Critically Endangered",
+ 
+  "bird_0_about": "A medium-small forest bird endemic to the Philippines, characterized by its entirely black, glossy plumage and slightly flared tail. While it closely resembles the Balicassiao and Hair-crested Drongo, it is smaller with a thinner, decurved bill. It is recognized by its distinctive rising whistled song and its interesting ecological role as a nest parasite.",
+  
+  "bird_0_habitat": "This species inhabits lowland forests and forest edges, typically found within the canopy and middle story. It is found in primary and secondary forest growth across various regions in the Philippines, including Luzon, Mindoro, and Mindanao.",
+  
+  "bird_0_description": "A slender bird with velvety blue-black underparts and glossy bluish-black wings and tail. It features a medium-small build and a slightly forked or flared tail, lacking the deep fork typical of true drongos. The bill is black, slender, and slightly decurved, while the eyes are dark brown.",
+  
+  "bird_0_behavior": "It forages for insects within the forest canopy and is usually solitary and secretive despite having a conspicuous call. It is a known nest parasite, meaning it lays its eggs in the nests of other bird species rather than building its own. Its vocalization is a series of ascending whistled notes, often consisting of 5 to 9 shrill notes depending on the specific island race.",
+
+  
+"bird_1_about": "The Philippine Bulbul (Hypsipetes philippinus) is a medium-sized bird found in lowland and montane forests, forest edges, and advanced secondary growth. It is common, noisy, and easily noticed. It occurs from lowlands up to over 2000 meters and is often seen singly, in groups, or in mixed flocks. It has a musical and varied call that differs by race.",
+
+"bird_1_habitat": "This species lives in forest edges, advanced secondary growth, and both lowland and montane forests. It can also be found in more open wooded areas. It is widely distributed in suitable habitats across the Philippines, especially in Luzon, and often stays in trees while moving in groups or flocks.",
+
+"bird_1_description": "A medium-sized bird with generally olive-brown to dark brown upperparts and a pale belly. It has an orange-brown throat and chest with pale streaking, a dark head with faint gray streaks, and a fairly long black bill. It can be distinguished from similar species like the Yellowish Bulbul by its lack of yellow underparts, and from the Streak-breasted Bulbul by its smaller size, shorter bill, and warmer throat color.",
+
+"bird_1_behavior": "The Philippine Bulbul is active, social, and very vocal. It is often seen singly but more commonly in groups or mixed flocks. It feeds while moving through trees in forests and wooded areas. Its call is musical, consisting of short loud whistled phrases with a slightly metallic quality. It may also produce downslurred squeals and chattering sounds.",
+  "bird_2_about": "The Luzon Hornbill (Penelopides manillae) is a fairly common forest bird found in lowland and foothill forests of Luzon and nearby islands. It usually lives up to about 1,500 meters above sea level and is often seen in small groups in forest edges and woodland areas. It is active and highly visible compared to other forest birds.",
+
+"bird_2_habitat": "This hornbill lives in lowland and foothill tropical forests, including forest edges and secondary growth areas. It is commonly found in Luzon and nearby islands, usually staying in the forest canopy and wooded areas where it moves and feeds.",
+
+"bird_2_description": "A medium to fairly large bird, but one of the smallest hornbills in the Philippines. It has black wings, black rump, and a black tail with a pale band. The bill is fairly short with black bands. It has bare skin around the eyes and chin with a bluish tint. Males have pale underparts with a black cheek, while females are mostly dark or blackish overall.",
+
+"bird_2_behavior": "The Luzon Luzon Hornbill is social and usually seen in small groups. It flies fast with a darting movement through the forest canopy. It often perches on exposed branches or dead tree snags. Its call is a sharp, nasal honk that sounds like a squeaky toy or small trumpet. It becomes more rapid and frequent during flight and movement through the forest.",
+  "bird_3_about": "The Philippine Coucal (Centropus viridis) is a large, long-tailed bird commonly found in grasslands, forest edges, and disturbed areas from lowlands up to about 2000 meters. It is usually seen alone or in pairs and is shy, often staying hidden in vegetation.",
+
+"bird_3_habitat": "It lives in open areas, grasslands, forest edges, and disturbed habitats from lowlands to mid-mountain regions. It is widespread in suitable habitats across the Philippines and is often heard more than seen due to its secretive behavior.",
+
+"bird_3_description": "A large bird with a long tail and an entirely dark body. It is mostly black, with rufous or reddish wings. Some populations may show variation, including darker or black-winged forms. It is much larger than similar coucal species and is adapted for moving through dense grass and low vegetation.",
+
+"bird_3_behavior": "The Philippine Coucal is shy and secretive, usually seen alone or in pairs. It forages on or near the ground, feeding on insects and small animals such as reptiles. It is more active during dawn and dusk. Its call is loud and distinctive, including repeated staccato notes like 'wok-wok-wok' and explosive calls such as 'jek-wok-wok'. It is often heard before it is seen due to its hidden behavior.",
+  "bird_4_about": "A fairly large, long-tailed bird that is unmistakable to spot. It holds a unique status as the only species of trogon found in the Philippines.",
+  "bird_4_habitat": "Commonly found in lowland forests, lower mountain forests, and forests that have grown back after being cleared or damaged. They prefer to stay in the lower, shaded levels of the forest beneath the tall treetops, usually resting on vines or branches about 5 to 10 meters above the ground.",
+  "bird_4_description": "A medium-sized bird measuring around 304 mm (12 inches) in length. Both sexes share a brown back, barred wings, a white undertail, a yellow bill, and distinct blue skin around the eyes. The spectacular male stands out with a black head, a pink chest, and a brilliant red belly. The female, on the other hand, is more subdued, featuring an olive-brown head and mustard-yellow underparts",
+  "bird_4_behavior": "Usually seen alone or in pairs, they like to sit quietly on vines or branches in the shadows before flying out to grab fruit from nearby trees. Their unique song is a soft, descending series of notes that speeds up at first, then gradually slows down toward the end.",
+  "bird_5_about": "The smallest Philippine woodpecker, which is completely unmistakable as no other woodpecker of a similar size occurs within its range. It is an endemic bird that is frequently seen joining mixed-species feeding flocks.",
+  "bird_5_habitat": "Found in lowland, foothill, and montane forests, forest edges, and more open wooded areas. It actively utilizes the forest layers from the understory all the way up to the canopy.",
+  "bird_5_description": "A small woodpecker characterized by dark brown upperparts cut by white barring on the back and white bands on the head. It features white, speckled underparts that reach a dotted moustache stripe on the face. Males are distinguished by a red mark on the back of the head.",
+  "bird_5_behavior": "An active bird that climbs up tree trunks and branches to look for food, often traveling in groups with other bird species. It communicates using a sharp, single 'pilt' call or a fast, stuttering trill that lasts about 2.3 seconds and slightly drops in pitch. Like other woodpeckers, it also communicates by drumming on trees.",
+  "bird_6_about": "The Philippine Jungle Crow (Corvus macrorhynchos philippinus) is a large crow endemic to the Philippines. It is highly adaptable and can be found in forests, farmlands, and urban areas. It is known for its intelligence and bold behavior. It has an entirely black body with a slightly glossy appearance and a long, dagger-like bill with a curved upper edge.",
+  "bird_6_habitat": "It lives in a wide range of habitats including woodlands, agricultural fields, open scrub forests, and urban environments. It is highly adaptable and can survive in both natural and human-modified landscapes as long as food is available.",
+  "bird_6_description": "A large black crow with glossy feathers that may show a slight sheen in good lighting. It has a long, strong, dagger-like bill with a curved upper ridge. It is larger than some other crow species found in parts of the Philippines.",
+  "bird_6_behavior": "The Philippine Jungle Crow is a scavenger and opportunistic feeder. It eats carrion, leftover human food, and sometimes steals food from other birds. It is intelligent and can be aggressive, especially when defending food or territory. It may also gang up to harass or chase other birds, particularly raptors. Its call is harsh and croaking, similar to a typical crow sound.",
+  "bird_7_about": "The Mountain Shrike (Lanius validirostris) is an uncommon bird found in the mountains of Luzon. It is most often seen in open areas like clearings and forest edges rather than inside dense forest. It usually appears alone or in pairs at high elevations above 1000 meters.",
+
+"bird_7_habitat": "Found in montane forest zones of Luzon, especially in clearings, shrubland, and forest edges at high elevations above 1000 meters.",
+
+"bird_7_description": "A medium-sized shrike with a long tail and hooked bill. It has gray upperparts, darker wings and tail, white underparts, orange sides, and a black mask across the eyes. It can be separated from similar shrikes by its uniform gray back and thick black bill.",
+
+"bird_7_behavior": "Usually seen alone or in pairs in open mountain habitats. It gives a dry 'chit!' note and a repeated grating alarm call like 'krr-krr-krr-krr-krr'. Its main call is a series of harsh loud whistles such as 'piaaoo' or 'chaaoo', repeated about twice per second for 4–5 seconds.",
+"bird_8_about": "The Luzon Flameback (Chrysocolaptes haematribon) is a large woodpecker found in lowland and foothill forests of Luzon and nearby islands. It is a striking species that is easily recognized due to its bold coloration and patterns.",
+
+"bird_8_habitat": "It lives in lowland and foothill wooded areas, including forests and forest edges in Luzon and nearby islands. It is commonly found on trees where it forages on trunks and bark.",
+
+"bird_8_description": "A large woodpecker with a bright red back, yellowish belly with faint markings, and black areas on the tail, wings, neck, and chest. It has clear white spotting on the chest, neck, and a line behind the eye. The crest is red in males and black with white spots in females.",
+
+"bird_8_behavior": "It is active on tree trunks, where it climbs and searches for insects. It is usually seen alone or in pairs. Its call is a series of short ringing notes like 'ki-ki-ki-ki-ki!'. It can be distinguished from other similar-sized woodpeckers in its range, including the Northern Sooty-Woodpecker, which is entirely dark.", 
+"bird_9_about": "The Luzon Bleeding-heart (Gallicolumba luzonica) is a medium-sized ground dove endemic to Luzon. It is usually found on forest floors in lowland to lower mountain forests. It is shy, secretive, and often seen walking on the ground alone or in pairs.",
+
+"bird_9_habitat": "It lives in lowland and lower montane forests of Luzon, usually below 1000 meters. It prefers forest floors with dense cover and is rarely seen in open areas.",
+
+"bird_9_description": "A ground-dwelling dove with bluish-gray head and back, pale gray forehead, and blackish wings with gray wing bars. The throat, chest, and belly are white, with a distinct bright red patch on the center of the breast, known as the 'bleeding heart'.",
+
+"bird_9_behavior": "This dove is very shy and secretive, usually walking on the forest floor alone or in pairs. When disturbed, it flies only a short distance before returning to the ground. Its call is a soft, mournful sound like 'aa-oooot', rising at the end and repeated every 3–4 seconds.",
+"bird_10_about": "The Flame-breasted Fruit-Dove is a medium-sized forest pigeon endemic to Luzon, Philippines. It is known for its striking coloration, including a red cap and a vivid orange to crimson breast patch. This species is typically found in montane forests and is considered uncommon and local in distribution.",
+
+"bird_10_habitat": "This species inhabits montane and mossy forests, usually at elevations above 1,000 meters. It is most often observed in the forest canopy, either alone or in small groups, particularly in fruiting trees.",
+
+"bird_10_description": "A fairly large fruit dove with a body length of approximately 34–38 cm. It has a pale gray underside extending from the belly to the chest and neck, contrasting with a darker, sooty back and cheeks. The bird is distinguished by a bright orange breast patch with a deeper crimson area below, a pink to reddish crown, and dark upperparts. It closely resembles the Yellow-breasted Fruit-Dove but differs by having an orange (not yellow) breast and a darker pink crown.",
+
+"bird_10_behavior": "The Flame-breasted Fruit-Dove is shy and elusive, often flying off quickly when approached, producing loud wing-clapping sounds. It typically forages quietly in the canopy and is usually seen alone or in small groups. Its call is a deep, low 'hoo' or a rising-then-falling 'oo-woo' sound, often given only once or twice at first light.",
+"bird_11_about": "The Oriental Magpie-Robin is a medium-sized bird commonly found in lowland areas. It is well known for its clear, musical songs and its ability to imitate sounds from other birds.",
+
+"bird_11_habitat": "It lives in lowland areas such as gardens, farms, open woodlands, bamboo thickets, and secondary forests. It is often seen near human settlements.",
+
+"bird_11_description": "A medium-sized bird, about 19 cm long. It has a bold white wing stripe that runs across the wing and white outer tail feathers that are visible in flight. Males are black and white, while females are grayish-brown and white. Juveniles look similar to females but have a scaly pattern on the head and upper body. The white wing patch is a key feature that helps identify it.", 
+"bird_11_behavior": "Often seen singing from high, exposed perches. It has a wide range of clear, melodious calls and is known to imitate other bird species. The most commonly heard sound is a whistle given at dawn. It is noisy and fairly conspicuous, with calls that are clear, melodious, and repetitive.",
+"bird_12_about":
+"The Lowland White-eye (Zosterops meyeni) is a common bird in the lowlands, particularly in Batan Island. It is found in the Philippines (subspecies meyeni) and on Lanyu and Lüdao Islands southeast of Taiwan (subspecies batanis).", 
+
+"bird_12_habitat":
+"This species thrives in lowlands, specifically inhabiting second growth, scrub, tropical broadleaf forests, and gardens. It does not overlap altitudinally with the Mountain White-eye.", 
+
+"bird_12_description":
+"A tiny songbird measuring around 102 mm to 120 mm (4 to 4.7 inches). It features green upperparts, a gray belly, a yellow throat, and a distinct, broad white ring around the eye. It differs from the Mountain White-eye, which has darker olive upperparts, greyer underparts, and black below the eye.", 
+
+"bird_12_behavior":
+"It travels and actively forages in noisy, conspicuous small flocks. Its vocalizations vary from a 'swit' or 'swit-tzee' call to twittering, wheezy notes, and harsh, buzzy calls.",
+"bird_13_about":
+"The Guaiabero (Bolbopsittacus lunulatus) is a common, lovebird-sized parrot found in the lowlands and foothills of Luzon. They are typically seen singly, in pairs, or in groups, especially at feeding trees.", 
+
+"bird_13_habitat":
+"This species is common in forests and forest edges, usually inhabiting wooded areas below 1000 meters.", 
+
+"bird_13_description":
+"A very plump, stocky parrot measuring around 165 mm (6 inches) with a short tail and a blackish bill, featuring no red in its plumage. It is overall green with a darker back, paler green underparts and rump, and darker wings with blue edges and black tips. Males have a blue face and collar, while females have reduced blue on the face with a yellow, scaled collar and rump. While similar in length to the Philippine Hanging-Parrot, the Guaiabero is shorter-tailed, stockier, and has a black rather than a red bill.", 
+
+"bird_13_behavior":
+"It exhibits a very fast, bullet-like flight pattern. Its voice consists of high-pitched ringing notes, giving a 1 or 2-note 'zeet' or 'zeet zeet' call that is softer while foraging and louder as a call note during flight.",
+
+"bird_14_about":
+"The Crested Serpent-Eagle (Spilornis cheela) is a rather large, heavily built eagle commonly seen soaring over forests. It is noted for its distinctive large-headed look caused by its dark, white-tipped bushy crest.", 
+
+"bird_14_habitat":
+"This common eagle ranges from the lowlands to over 2000 meters in elevation. It is frequently seen perched upright in well-wooded areas or soaring over forest canopies.", 
+
+"bird_14_description":
+"A large eagle measuring 510 mm (20 inches) in length with a wingspan of 1070 mm (42 inches). It features a dark, white-tipped bushy crest, bare yellow lores and eyes, and rufous-brown underparts covered in neatly arranged, dark-edged bold white spots. In flight, it displays broad rounded wings with a wide black trailing edge and a diagnostic broad white band near the trailing edge of the underwing. Juveniles are predominantly white with dark streaks below and a distinct dark mask through and behind the eye.", 
+
+"bird_14_behavior":
+"When raised in alarm, its crest frames the face to make its head look larger and fiercer. In flight, it holds its wings slightly forward with a slight dihedral. When perched, its wingtips nearly cover the broad white sub-terminal band on its tail. Its vocalization is a loud, lazy whistled scream often heard in the forest, sounding like 'seee-ap weep weep', 'aahh-e-a reep', or a 1-3 note scream.",
+"bird_15_about":
+"A small, common bird found from the foothills to the mountains. It is unmistakable within its range and often serves as one of the core species when traveling in mixed flocks or family units.", 
+
+"bird_15_habitat":
+"This species is common in all levels of the canopy, ranging from lowland forests to montane mossy forests, as well as more open wooded areas.", 
+
+"bird_15_description":
+"A small bird measuring around 113 mm (4 inches) in length. It features a distinctive yellow and black plumage, characterized by a yellow cheek and underparts, a black bib, cap, and wing, whitish blotches on the wing, and a black tail with a white tip and edge markings. The female is notably not as bright as the male.", 
+
+"bird_15_behavior":
+"It usually travels in family units or in mixed flocks. Its vocalization is always cheerful and loud, varying by race; its song consists of either a level 'sweeet sweet sweet sweet sweet', an alternating 'chi-bow sweet-zee-sweet-zee-sweet-zee', or a medium-pitched whistle followed by two high notes repeated as 'chuu chit-chit! chuu chit-chit! chuu'. It also gives nasal rasps typical of tits.",
+"bird_16_about":
+"A tiny swiftlet that is common and highly conspicuous, ranging from sea coasts to mountains. It occurs over most habitats throughout its range and is always seen in flight when away from its nesting colonies.", 
+
+"bird_16_habitat":
+"This species ranges across almost all habitats, frequently flying low over forests, streams, clearings, and roads.", 
+
+"bird_16_description":
+"A tiny swiftlet measuring around 94 mm (3.5 inches) in length with a head width of 14 mm and a slightly forked tail. It is characterized by glossy, blue-black upperparts (often showing a greenish-blue tinge) and a diagnostic white belly. It is smaller and shorter-winged than the Uniform, Three-toed, Bare-legged, Mayr’s, Mountain, and White-rumped Swiftlets. Some forms show a poorly defined white rump, which is sharply defined compared to other white-rumped races.", 
+
+"bird_16_behavior":
+"It displays a unique bat-like, fluttering flight action that distinguishes it from other species. It often flies within flocks that regularly mix with other swiftlet species. It is not known to echolocate and gives a twittering call.",
+"bird_17_about":
+"The Rufous-tailed Jungle-Flycatcher (Rhinomyias ruficauda) is a drab, medium-sized flycatcher endemic to the central and southern Philippines, ranging from the eastern Visayas south to Mindanao and Basilan. It was formerly grouped with the Crocker Jungle Flycatcher and Sulu Jungle Flycatcher under the name 'Chestnut-tailed Jungle Flycatcher.'", 
+
+"bird_17_habitat":
+"This uncommon species inhabits lowland and foothill forests, up to about 1000 meters in elevation. It is typically found in the dark forest understory or along the forest edge.", 
+
+"bird_17_description":
+"A medium-sized flycatcher measuring around 146 mm (5.5 inches) in length with a long, slender bill. It features a warm rufous tail, a white throat, a faint olive breast band, and a diffusely brown-washed chest. It is distinguished from the smaller Cryptic and Little Slaty Flycatchers, which have buffier breast bands and more rufous upperparts. Note that the Sulu race (occularis) features a broad rufous eyering.", 
+
+"bird_17_behavior":
+"It is generally unobtrusive and difficult to spot, typically seen perched upright a few meters from the ground in the dark understory where it forays for food. Its vocalizations include a rapid 1 to 3 note 'chirr chirr' often followed by a buzz or trill, as well as a song made of a jumbled series of high and squeaky notes interspersed with short buzzes.",
+"bird_18_about":
+"The Philippine Hanging-Parrot (Colasisi) is the smallest parrot in the Philippines. It is a very small, common bird often found in lowland and foothill wooded areas, and even in city gardens.", 
+
+"bird_18_habitat":
+"This species is common across all forest types, ranging from lowlands to montane forests. It is also frequently found in gardens, particularly near coconut and banana plants.", 
+
+"bird_18_description":
+"Measuring about 150 mm (6 inches) in length, this parrot has a small body and a long, pointed orange upper bill with orange legs. It is overall green with a red forehead and rump, and a small orange patch on the back of its head. Males have variable amounts of red or orange on the crown and a large orange chest patch, while females feature a bluish face. Compared to the Guaiabero, it is smaller-bodied with a longer tail.", 
+
+"bird_18_behavior":
+"It feeds primarily on flowers and nectar, especially from coconuts and bananas. It exhibits a fast, undulating flight pattern. Its voice is distinctive, consisting of a pulsing series of sharp, twittering notes like 'twick twick twick', 'tsik-tsik-tsik!', or a rapid 2-note 'seep seep' repeated while flying.",
+"bird_19_about":
+"The Black Shama (Copsychus cebuensis) is a medium-sized, long-tailed bird that is uncommon and shy. It is endemic to Cebu, and it is the only bird of its similar shape and size found on the island.", 
+
+"bird_19_habitat":
+"This species inhabits lowland forests, bamboo groves, and scrub, with a specific preference for valley bottoms and dense forest understories.", 
+
+"bird_19_description":
+"A medium-sized bird measuring around 203 mm (8 inches) in length, featuring a long tail. Males are entirely black with a beautiful glossy sheen, whereas females are characterized by a sooty gray body paired with a rusty-colored belly.", 
+
+"bird_19_behavior":
+"It is a shy bird that catches insects on the ground, within the undergrowth, or even on the wing while flying. Its vocalization consists of a long, varied series of melodious whistles, with a song that sounds like a series of long, slightly out-of-tune, and often quavering whistles.",
+"bird_20_about":
+"A small, chunky, and widespread little barbet that is common, noisy, and conspicuous. It features streaked underparts and a well-patterned face, making it one of the more distinctively marked small birds within its range.", 
+
+"bird_20_habitat":
+"This species favors open woodlands, forest edges, and gardens in lowland and foothill areas. It is found in all forest types and can range up into higher elevations in the Philippines and Indonesia.", 
+
+"bird_20_description":
+"A small bird measuring around 146 mm (5.5 inches) in length with a thick dark bill. It is green above and striped yellow and green below, featuring a red forehead/crown and yellow coloration around the eye and throat. A black eyestripe and a black band border the rear of the crown, and it showcases a distinct red 'badge' across its upper chest. Females average slightly duller than males with narrower red badges, while immatures lack all red and have faint streaking on the throat. Note that subspecies in the central Philippines have bright red-and-black faces.", 
+
+"bird_20_behavior":
+"It is commonly found in the canopy, often perched on exposed dead limbs either alone or in pairs. While common, it can be hard to see in the dense foliage, but it is easily identified by its vocalization—a long, prolonged series of loud single notes that sound like 'poke poke poke...' or 'kuk-kuk-kuk', given less than 1.0 second apart and repeated for several minutes, often performed in a duet.",
+
+"bird_21_about":
+"The Common Emerald-Dove (Chalcophaps indica) is a brightly-colored, medium-sized dove that is common but quite shy. It is a distinctive bird of the forest floor, easily recognized by its vibrant coloration and quiet nature.", 
+
+"bird_21_habitat":
+"This species inhabits a wide variety of forested habitats, ranging from early second-growth forests to virgin forests and montane areas, from the lowlands up to about 1000 meters in elevation. It is frequently seen along well-shaded trails, logging roads, and forest clearings.", 
+
+"bird_21_description":
+"A chunky dove measuring around 251 mm (10 inches) in length. It features diagnostic bright emerald-green wings, a coral-red bill, an ash-gray forehead, and two broad, whitish-gray bars on its lower back and rump. Males display an extensive silver cap on their head, which the female lacks.", 
+
+"bird_21_behavior":
+"It is a terrestrial bird that spends a lot of time on the forest floor, often encountered when it is flushed from a dark trail. When moving through the forest, it typically flies low down pathways and roads. Its vocalization is a series of solemn, mournful, and hiccuping coos sounding like 'ti-woo, ti-woo, ti-woo' or a pulsing 'tik-hooot' every 1.5 seconds, where the first part is barely audible and the second part is drawn out and rising.",
+"bird_22_about":
+"The Coleto (Sarcops calvus) is a fairly large, unmistakable, and highly distinctive bird. It is a common sight in the forest canopy and open wooded areas, typically traveling in small groups.", 
+
+"bird_22_habitat":
+"This species is common in forests, forest edges, and clearings, ranging from the lowlands up to low elevations in the mountains. It frequently favors the canopy and is often seen perched out in the open on exposed snags or dead branches.", 
+
+"bird_22_description":
+"A fairly large bird measuring approximately 292 mm (11.5 inches) in length. It is incredibly unique and unmistakable due to its head being mostly covered with bare, pinkish flesh. It features a pale gray mantle that runs from the back of the neck down to a whitish-gray rump and sides. The rest of its underparts and wings are sharply contrasting in black.", 
+
+"bird_22_behavior":
+"It is a highly social bird that travels through the canopy in small groups. When in flight, its wings produce a distinct whirring sound. Its vocalization is incredibly varied and complex—a delightful combination of tinkling, chime-like notes mixed with mechanical, harsh gurgles, sputters, clicks, squeals, metallic warbling, and piping notes.",
+
+"bird_23_about":
+" is a small, long-billed, and long-tailed bird that is common but noisy and secretive. It is a distinctive occupant of the lower levels of lowland forests.", 
+
+"bird_23_habitat":
+"This species is common in dense, tangled undergrowth within forests, second-growth vegetation, and forest edges. It is typically found in lowland areas, where it stays low to the ground and hidden in the foliage.", 
+
+"bird_23_description":
+"A small bird measuring around 128 mm (5 inches) in length with a long bill, a long tail, and orange legs. It features a prominent rufous cap, olive-green wings and tail, a gray back of the neck, a gray back, and a streaked gray chest with a pale belly. In Luzon, a green-backed race is restricted to the central and northern areas, overlapping with the Grey-backed Tailorbird in central Luzon. It is somewhat similar to leaf-warblers but stands out due to its longer bill and rufous cap.", 
+
+"bird_23_behavior":
+"It is a noisy but shy bird that is not easy to see as it moves through the dense undergrowth alone or in pairs, occasionally cocking its tail upward. Its vocalizations are loud and varied, including a continuous 'tuutt p-p-p-p' or 'chew-a-dee twee-purrr' with a sharp 'speee' alarm call. Its song is a medium-pitched, whistled melody sounding like 'plik-wod plick-wee,' which is sometimes performed as a duet, and it also delivers downslurred nasal scolds.",
+
+"bird_24_about":
+"The Brahminy Kite (Haliastur indus) is a medium-sized raptor that is common in open areas and highly associated with water. It is an unmistakable bird of prey known for its striking colors and rounded tail, distinguishing it from other kites.", 
+
+"bird_24_habitat":
+"This species is common in open areas, often found near inland and coastal wetlands, but it also ranges into the mountains up to elevations of 1500 meters. In certain regions like Australia, it is largely restricted to coastal wetlands and is alternately known as the 'Red-backed Sea Eagle.'", 
+
+"bird_24_description":
+"A large bird of prey measuring around 510 mm (20 inches) in length with a massive wingspan of 1220 mm (48 inches). Adults are unmistakable, featuring a diagnostic contrasting white head and breast that sharply stands out against their otherwise brick brown or rufous plumage and black primary feathers. Immatures and juveniles are darker brownish-black with a paler or buff head, a reddish-brown breast with pale shaft streaks, and prominent white patches under the wings. They can be distinguished from the much larger immature Grey-headed Fish-Eagle.", 
+
+"bird_24_behavior":
+"It is frequently seen soaring over waterways and open fields. In flight, its wings are held forward and slightly bent at the wrist. Its vocalization is highly distinctive, consisting of a nasal, drawn-out call that sounds like 'ah-a-eeehhhh' or a cat-like 'Kyeeerrh.'",
+"bird_25_about":
+"The Blue-throated Bee-eater (Merops viridis) is a bright green, medium-sized insect hunter that is fairly common. It is a distinctive bird known for its colorful plumage, specialized hunting habits, and long central tail feathers.", 
+
+"bird_25_habitat":
+"This species is fairly common in open country, cleared fields adjacent to forests, and grasslands. It is frequently seen perched in high, open areas such as exposed branches, snags, and telephone wires.", 
+
+"bird_25_description":
+"A striking bird measuring around 280 mm (11 inches) in length, including its long trailing central tail feathers. Adults have a bright green body, a distinct bright blue throat, and an orange-brown (chestnut) crown and nape, with both sexes looking alike. Juveniles can be distinguished by their paler blue throat, lack of orange-brown coloration, and absence of the long tail extensions. It is separated from the similar Blue-tailed Bee-eater by its blue throat and chestnut head.", 
+
+"bird_25_behavior":
+"It is an active insect hunter that catches its prey on the wing while flying, either alone or in groups. It often hunts from exposed perches like telephone lines, where it rubs its venomous quarry (such as bees and wasps) against the surface to disarm it before eating. Its vocalization consists of a loud, clear, and inflected 'phil-ip phil-ip phil-ip', 'pit pit pit', or 'chileep' given while in flight.",
+"bird_26_about":
+"The Blue-headed Fantail (Rhipidura cyaniceps) is a medium-sized, long-tailed bird that is common in forests. It is an active and lively species that is frequently seen participating in mixed-species feeding flocks.", 
+
+"bird_26_habitat":
+"This species thrives in both primary and secondary forests, spanning from the lowlands up to mountain elevations of about 2000 meters. It is native to the islands of Luzon and Catanduanes.", 
+
+"bird_26_description":
+"A medium-sized bird showcasing distinct sexual dimorphism in size, with males measuring around 180 mm (7 inches) and females around 152 mm (6 inches) in length. It features a dull blue head, chest, back, and shoulders, accented by paler blue streaking on the crown and chest. It has a buff belly, contrasted by a rufous lower back, rump, outer tail feathers, and wings, along with dark central tail feathers and a dark edge to the wing. While it looks somewhat similar to the Black-naped Monarch, it can be easily distinguished by its rufous rump and tail.", 
+
+"bird_26_behavior":
+"It is a highly active forager that often cocks and fans its long tail out wide while searching for food. Its vocalization consists of single sharp 'pik!' or 'chick' notes given at intervals, which can speed up into a rapid metallic staccato series sounding like 'chip-chip-chip-chip chip chip'.",
+"bird_27_about":
+"The Black-naped Oriole (Oriolus chinensis) is a medium-sized, strikingly vibrant bird that is common and widespread. It is a typical yellow and black Old World oriole known for its large size, bold colors, and loud, pleasant vocalizations.", 
+
+"bird_27_habitat":
+"This adaptable species thrives in a wide variety of habitats, including early second-growth forests, open scrub, plantations, and gardens. While it is frequently found in lowland open country, it actively forages up in the forest canopy.", 
+
+"bird_27_description":
+"A fairly large bird measuring around 268 mm (10.5 inches) in length. It features a highly distinctive bright golden-yellow and black plumage that separates it from other orioles. The adult male is entirely golden-yellow, except for its black wings, black tail (both with yellow tips), a deep pinkish bill, and a broad black band extending through the eyes. The female is similar to the male but displays more yellowish-green upperparts, while juveniles are characterized by having streaked underparts.", 
+
+"bird_27_behavior":
+"It is a fairly tame, conspicuous, and noisy bird that can be found alone or traveling in groups. Its loud and melodious calls can be heard from far away, consisting of a pleasant, repeated 'pee-yaaaaooww' or 'kee-aaaooww' given every few seconds. It is a highly social caller, and several birds are often heard vocalizing together in a chorus.",
+"bird_28_about":
+"The Asian Glossy Starling (Aplonis panayensis) is a medium-sized, fierce-looking songbird that is common and highly gregarious. It is a noisy species native to Southeast and South Asia, known for its highly social nature and adaptability to human environments.", 
+
+"bird_28_habitat":
+"This species thrives in urban, suburban, and agricultural areas, being a common sight in cities, towns, parks, and farmlands. It ranges across the lowlands from second-growth vegetation down to busy downtown city centers, completely avoiding true forests. It is frequently seen perching on telephone wires, fence posts, and buildings, and it commonly roosts in trees or even behind commercial billboards.", 
+
+"bird_28_description":
+"A heavily built songbird measuring around 202 mm (8 inches) in length, characterized by its thick, decurved bill. Adults appear entirely dark, but reveal a striking greenish metallic gloss under good lighting. They are most famous for their piercing, ruby-red eyes (though some regional populations outside the Philippines have pale irises). Juveniles look remarkably different, featuring a dark gray-brown upper body and a heavily streaked white belly. It is larger than the Short-tailed Glossy Starling, which is instead confined to higher elevations in or near forests.", 
+
+"bird_28_behavior":
+"It is a highly social and conspicuous bird that travels, flies, and roosts in small to very large, noisy flocks. Their movements to and from roosting sites are loud and energetic. Its vocalization is a prominent, loud 'seeeup' interspersed with sharp, metallic notes that sound like 'chank' and 'chillank.'",
+"bird_29_about":
+"The Balicassiao (Dicrurus balicassius) is a medium-sized, long-tailed bird that is common in forests. It is the only drongo found within its range in the northern and central Philippines, known for its loud, noisy groups and striking black plumage.", 
+
+"bird_29_habitat":
+"This species is common in lowland and foothill forests, as well as forest edges, usually occurring below elevations of 1200 meters. It is native to the northern and central parts of the Philippines.", 
+
+"bird_29_description":
+"A medium-sized bird measuring around 266 mm (10 inches) in length. It features an entirely black plumage accented by glossy blue upperparts and glossy streaks on the head and neck. Its long tail is highly distinct, flaring out and splaying at the tip with upturned edges. A white-bellied race found in the central Philippines may represent a separate species altogether. It is larger with a thicker bill and upturned tail tips compared to the similar Philippine Drongo-Cuckoo, and it is less chunky with a longer, more splayed tail than the Philippine Fairy-Bluebird.", 
+
+"bird_29_behavior":
+"It is a vocal bird that travels in noisy groups and frequently perches out in the open, flying out to catch insects and other prey mid-air. It is an excellent mimic; its vocalizations consist of a complex mixture of clear whistles, grating scolds, screeches, sharp 'chunk' sounds, and frequent imitations of other bird species.",
+"bird_30_about":
+"The Black-naped Monarch (Hypothymis azurea) is a small, beautifully colored flycatcher-like bird that is a common resident across the Philippines. It is a highly active and conspicuous forest inhabitant known for its striking blue male plumage and spirited aerial hunting skills.", 
+
+"bird_30_habitat":
+"This adaptable species is a common resident all over the Philippines, thriving in both dry and wet forested areas from sea level up into the foothills. It is frequently found in disturbed forests and forest edges.", 
+
+"bird_30_description":
+"A small bird measuring around 150 mm (6 inches) in length, exhibiting distinct differences between sexes. The beautiful male is a vibrant azure-blue with a prominent black nape patch, a thin black gorget (throat band), and black feathers on top of the bill, complemented by grayish-white underparts. The female lacks the black nape patch and gorget markings, featuring a brown back, gray-brown wings, and bright blue restricted only to her head. Both sexes share the black feathers above the bill and grayish-white underparts.", 
+
+"bird_30_behavior":
+"It is an active and agile bird that often joins mixed-species feeding flocks. Like typical flycatchers, it hawks in mid-air to catch its insect prey on the wing. Its vocalizations include a bland, unremarkable song consisting of a repeated 'wi-wi-wi-wi-wi-wi-wi'. Its calls are much more distinctive, featuring a rising 'wheeet...' followed by a raspy 'twe-chitt', a harsh nasal 'wheh', and a sharp, explosive 'whi-cheh!'",
+"bird_31_about":
+"The Black-chinned Fruit-Dove (Ptilinopus leclancheri) is a medium-sized, portly green dove of tropical forest canopies. It is a stunning species native to the Philippines, known for the striking and contrasting colors of both the male and female birds.", 
+
+"bird_31_habitat":
+"This species inhabits tropical lowland forest canopies and forest patches up to elevations of 1500 meters. While generally uncommon on the larger islands, it can be quite common on smaller islands, such as the Batan Islands.", 
+
+"bird_31_description":
+"A heavily built dove measuring between 254 to 280 mm (10 to 11 inches) in length, exhibiting strong differences between sexes. The male is unmistakable, featuring a cream-white head, neck, and upper breast that sharply contrast with its dark wings, tail, and body, though its black chin is very difficult to see in the field. The female is altogether a dark mossy green with a contrasting pale yellow bill, making her unlike any other pigeon in its range. Immature birds can be identified by their gray throat, lack of a yellow wash on the breast, and a whitish belly. It can be distinguished from the larger Spotted Imperial-Pigeon, which also has a gray breast and dark belly but lacks the black chin.", 
+
+"bird_31_behavior":
+"It is a quiet and low-profile canopy dweller that can be difficult to spot despite its bright colors. Its vocalization is a deep, throaty, and hollow 'rrrooooooo' or 'rooo0000' that starts sharply, tapers off at the end, and lasts about 0.4 to 0.7 seconds. This call is often repeated but does not carry very far through the dense forest.",
+"bird_32_about":
+"The White-browed Shama (Copsychus luzoniensis) is a medium-sized, long-tailed songbird native to the lowland and foothill forests of the Philippines. It is a shy and elusive forest inhabitant that is far more frequently heard than seen, highly renowned for its exceptionally beautiful and melodious singing voice.", 
+
+"bird_32_habitat":
+"This species is common near the ground in lowland and foothill forest habitats, typically occurring at elevations below 1000 meters. It thrives in dense understory layers, where it lives either alone or in pairs.", 
+
+"bird_32_description":
+"A medium-sized bird exhibiting distinct sexual dimorphism in its size and plumage. Males measure around 180 mm (7 inches) and feature a glossy black head, chest, and upperparts, accented by a single white wingbar, a white belly, pale orange sides, and white outer tail feathers. Females are slightly smaller, measuring around 166 mm (6.5 inches), and sport a gray face and chest, a brown cheek, crown, back, and wings. Both sexes share a highly prominent, long white eyebrow (supercilium) and a rufous rump. It can be distinguished from the Philippine Magpie-Robin by its white eyebrow and rufous rump, and from the White-browed Shortwing (which overlaps around 1000 meters) by its white breast and belly.", 
+
+"bird_32_behavior":
+"It is a shy, low-profile bird that spends most of its time near the forest floor, making it difficult to spot in the wild. Despite its secretive nature, it is highly conspicuous due to its vocalization. Its song is a pleasant, varied, and loud series of melodious whistles that rise and fall, lasting up to 11 seconds and often finishing in a low, descending warbling trill.",
+
+"bird_33_about":
+"The Yellow-vented Bulbul (Pycnonotus goiavier) is a medium-sized, attractive songbird that is highly common and recognizable. As the most common urban bulbul in Southeast Asia, it is a familiar and welcome presence known for its cheerful, bubbling vocalizations.", 
+
+"bird_33_habitat":
+"This adaptable species thrives in urban and suburban environments, being a common sight in cities, parks, gardens, towns, and plantations. It also inhabits open forests, forest edges, scrub, and early secondary growth, but it is completely absent from mature, undisturbed forests. It frequently nests right in residential gardens.", 
+
+"bird_33_description":
+"A distinctively marked songbird measuring around 190 mm (7.5 inches) in length. It features a brown upper body, whitish underparts, and bright yellow undertail coverts (vent). Its head is characterized by a diagnostic broad white eyebrow, a thick black line extending between the bill and the eye, and a weak, slightly peaked crest with a dark front edge. The combination of the broad white eyebrow and bright yellow vent is entirely diagnostic for this species.", 
+
+"bird_33_behavior":
+"It is a conspicuous and social bird found alone, in pairs, or traveling in small groups. It is highly vocal, delivering rolling, variable songs and lively, multiple-note calls. Its noisy but pleasant bubbling sounds include repeated notes like 'cho', 'chop', 'cho-cho', 'pi-ro', or 'pi-rop', which are often strung together into longer, musical series.",
+"bird_34_about":
+"The White-eared Brown-Dove (Phapitreron leucotis) is a fairly small, distinctively marked dove native to the Philippines. It is a common forest inhabitant that is highly conspicuous due to its unique, accelerating vocalizations and easily recognized facial markings.", 
+
+"bird_34_habitat":
+"This adaptable species is common across a wide range of habitats, from early second growth and lowland forests to foothill and montane forests up to elevations of 1600 meters. It thrives in both dense forest interiors and forest edges.", 
+
+"bird_34_description":
+"A fairly small dove measuring around 230 mm (9 inches) in length. It features a brown upper body, a gray or pinkish head, neck, and chest, a pale pinkish belly, and distinct white corners to its tail. Its most diagnostic features are the prominent black and pale streaks under the eye, a small triangle of bare skin behind the eye, a bluish iridescent patch on the back of the neck, and a greenish-bronze collar. It can be distinguished from other brown-doves in its range by its smaller size, shorter bill, and gray undertail coverts. Specifically, it differs from the Amethyst Brown-Dove by having blue on the back of the neck and white under the base of the tail.", 
+
+"bird_34_behavior":
+"It is typically encountered singly or in pairs moving through the forest and edge habitats. While it can be low-profile visually, it is highly conspicuous by its call. Its song features a distinct, easily imitated whistling 'hoot-ho hoot-ho hoot hoot hoot hoot-hoot-hoot' that accelerates but decreases down the scale, as well as an accelerating series of rising 'wup' notes.",
+"bird_35_about":
+"The Garden Sunbird (Cinnyris jugularis) is a tiny, highly active songbird that is endemic to the Philippines (excluding Palawan). Formerly grouped under the 'Olive-backed Sunbird,' it is a very familiar and recognizable backyard species known for its spirited movements and cheerful chirping.", 
+
+"bird_35_habitat":
+"This adaptable species is the most common lowland sunbird in the country, thriving in coconut plantations, second growth, scrub, forest edges, parks, towns, and suburban gardens below elevations of 1000 meters. It is a familiar sound even in urban environments and cities.", 
+
+"bird_35_description":
+"A tiny sunbird measuring around 114 mm (4.5 inches) in length. Both sexes share a plain olive-green upper body, a uniform yellow belly, and distinct white tail edges that are flared out in flight. It exhibits distinct differences between sexes: the spectacular male flashes a striking, iridescent blue throat, while the female features a plain yellow throat and a yellow eyebrow. It can be distinguished from other sunbirds in its range by its uniform olive back and yellow underparts. The 'aurora' subspecies from Palawan resembles the Flaming Sunbird, but their geographical ranges do not overlap.", 
+
+"bird_35_behavior":
+"It is a highly energetic and active bird that constantly flits through the canopy and garden flowers to feed on nectar and small insects. Its vocalizations include a fast, jumbled series of rising whistles and squeaks, a sharp 'che-wheeeeet', and a loud, clear, rising 'sweeet sweeet' or 'dweet' that is frequently heard throughout the day.",
+"bird_36_about":
+"The Spotted Wood-Kingfisher (Actenoides lindsayi) is a striking, medium-sized forest-dwelling kingfisher native to the Philippines. Unlike typical river kingfishers, it is a shy inhabitant of the dark forest interior, celebrated for its beautifully patterned plumage and loud pre-dawn vocalizations.", 
+
+"bird_36_habitat":
+"This species is fairly common in lowland and foothill forest habitats. It primarily stays within the dense understory of the forest, where it can be found living either singly or in pairs.", 
+
+"bird_36_description":
+"A medium-sized kingfisher measuring around 254 mm (10 inches) in length, featuring a bicolored bill that is black on top and orange below. It is unmistakable in its range, characterized by a dark green upper body with heavy buff spotting, and whitish underparts with dark scaling. Its head has a distinctive dark green cap, a broad black band through the eye reaching the back of the head, and a turquoise border sitting above the black eyestripe and wrapping around the nape. It exhibits distinct differences between sexes: the male boasts a full rufous collar, throat, and band below the eye, complemented by a bright blue moustache and a blue band behind the eye. In contrast, the female features a green moustache and a green band behind the eye.", 
+
+"bird_36_behavior":
+"It is a low-profile bird that perches completely motionless in dark recesses of the understory, making it highly elusive during the day. However, it becomes very noisy during the pre-dawn chorus. Its dawn song consists of a single downslurred whistle, 'wee-ooo', repeated every few seconds. Its vocalization also features a ringing whistle 'ptuuooo' and an explosive, stuttering trill 'tu-tu-tu-tu-tu' that is followed by a descending, drawn-out 'tuuu tuuu tuu-a tuu-a tuu-a'.",
+"bird_37_about":
+"The Spotted Buttonquail (Turnix ocellatus) is a medium-sized ground bird endemic to the island of Luzon in the Philippines. It is a secretive and elusive species that prefers walking over flying, highly recognized as the largest buttonquail species found in the country.", 
+
+"bird_37_habitat":
+"This species is common in mixed habitats from the lowlands up to mountain regions reaching elevations of 2200 meters. It thrives in scrub, open dry forests, bamboo thickets, forest leaf litter, and the edges of shrubs, though it is rarely found in pure grassland. It is frequently encountered along forested roads.", 
+
+"bird_37_description":
+"A medium-sized ground-dwelling bird measuring around 180 mm (7 inches) in length, featuring distinctive yellow legs and a yellow bill. It features a brown back with a strong checkered pattern, prominent black spots on the wings, a rufous chest, and a speckled head. It exhibits distinct differences between sexes: the female has a black throat and a black head accented with white stripes and spots, while the male has a white throat. It is the largest Philippine buttonquail and can be distinguished from the smaller, rarer Worcester's Buttonquail by its grayish-buff flanks and undertail coverts. It can also be separated from the Small and Luzon Buttonquails by its larger overall size.", 
+
+"bird_37_behavior":
+"It is a highly secretive and cautious bird that mostly forages quietly on the ground within forest leaf litter. Once it detects danger or is spotted by humans, it quickly runs back into thick cover rather than taking flight. Its vocalization is a soft, low hooting that is highly typical of buttonquails, though it was historically considered unknown.",
+"bird_38_about":
+"The Red Junglefowl (Gallus gallus) is a medium-to-large ground bird widespread throughout South and Southeast Asia. Famously known as the 'original chicken,' it is the primary wild ancestor of all domestic chickens. While it has been introduced to many regions globally, genuine wild-type populations remain a key feature of pristine tropical forest floors.", 
+
+"bird_38_habitat":
+"This species is common in forest interiors and forest edges, occurring from the lowlands up to mountain regions reaching elevations of 2000 meters. It spends almost all of its time on the forest floor, where it both actively forages and builds its nests.", 
+
+"bird_38_description":
+"A large ground bird showing immense variance in size due to its long tail feathers; it measures around 420 mm (16.5 inches) without them, and up to 660 mm (26 inches) with them. Both sexes heavily resemble domestic and feral chickens. It can be distinguished from the Tabon Scrubfowl and Peacock-Pheasant by its distinct chicken-like silhouette. In many areas, it has interbred widely with feral and domestic chickens, producing intermediate hybrids that can be nearly impossible to separate from genuine wild-type birds by sight alone.", 
+
+"bird_38_behavior":
+"It is a solitary bird that creeps quietly through the forest leaf litter. Unlike domestic or completely feral chickens that may tolerate proximity, true wild birds are highly wary and will immediately fly away when flushed or startled. Within its native range, vocalization is key for accurate identification: the wild male's crowing sounds like a domestic rooster's call, but it is noticeably hoarser and is distinctly choked off, leaving off the very last note.",
+"bird_39_about":
+"The Red-keeled Flowerpecker (Dicaeum australe) is a small, energetic songbird native to the Philippines. It is a highly active canopy-dweller widely known for its striking red markings and its continuous, sharp vocalizations.", 
+
+"bird_39_habitat":
+"This species is common in the canopy of lowland and foothill forests, forest edges, and more open woodland or open country not far from forested areas. It thrives at lower elevations where it moves rapidly through the treetops.", 
+
+"bird_39_description":
+"A small bird measuring around 100 mm (4 inches) in length, featuring a fairly long and slender bill. It has black upperparts glossed with blue, while its white underparts are washed with a pale gray. Its most unmistakable feature is the bright scarlet stripe running down the center of its breast and belly (the keel). It has a longer, thinner bill than the Bicolored and Cebu Flowerpeckers. It is also similar to the Fire-breasted Flowerpecker but explicitly lacks the black line that runs down the belly of that species. Immatures lack the red keel and may be confused with the Whiskered Flowerpecker, which can be distinguished by its white moustache and dark malar stripe. The Buzzing Flowerpecker can be differentiated by its even longer bill.", 
+
+"bird_39_behavior":
+"It is a tiny, fast-moving bird that spends most of its time high up in the forest canopy searching for fruits and nectar. It is a highly vocal species that calls continuously while moving. Its vocalizations include a sharp, repetitive 'seeep seeep seeep' followed by 'zit zit zit', as well as sharp 'chik!' calls that sometimes descend into a more varied, rapid series and a trill.",
+"bird_40_about":
+"The Red-crested Malkoha (Dasylophus superciliosus) is a large, distinctive cuckoo species endemic to the northern Philippines. It is a striking, long-tailed forest dweller known for its unique shaggy crest and its habit of skulking through dense vine tangles.", 
+
+"bird_40_habitat":
+"This species is fairly common in lowland and foothill forests, forest edges, and secondary growth. It is primarily found in the lower strata of the forest, specifically seeking out dense foliage and heavy vine tangles in the understory.", 
+
+"bird_40_description":
+"A large bird with a long tail, measuring around 413 mm (16.5 inches) in length. It features an all-blackish plumage with a soft bluish gloss on the back and prominent white tips to its graduated tail feathers. Its head is highly unmistakable, featuring a shaggy red crest rising from the crown, a wide red ring of bare skin around the eye, and a pea-green to yellow bill that shows red coloration at its base. It is similar in size and shape to the Scale-feathered Malkoha, but the Red-crested Malkoha is easily distinguished by its lack of an obvious white hood.", 
+
+"bird_40_behavior":
+"It is found living singly or moving in small groups, characterized by a distinct floppy flight style when crossing open spaces. It is a secretive bird that spends its time skulking quietly through thick foliage to forage for insects and other small animal prey. Its vocalizations include a sharp 'jok!' and a soft, guttural, slightly metallic 'cheuk' that sounds as if it is coming from the back of the throat, typically repeated once or twice with non-uniform intervals.",
+"bird_41_about":
+"The Red-bellied Pitta (Pitta erythrogaster) is a plump, beautifully colored, short-tailed terrestrial bird native to the Philippines. Though brilliantly patterned, it is a shy and inconspicuous species that spends most of its time hidden in the forest understory, moving gracefully on its long legs.", 
+
+"bird_41_habitat":
+"This species is fairly common and inhabits a wide variety of habitats from lowlands to hills, usually below elevations of 1000 meters. It thrives in virgin forests, degraded forest patches, scrub, and dense bamboo thickets, where it primarily stays on the ground.", 
+
+"bird_41_description":
+"A medium-sized terrestrial bird measuring around 165 mm (6.5 inches) in length. It is characterized by a striking red belly, a solid black throat, a vivid blue chest band, and a completely ruddy-colored head. It can be distinguished from the Whiskered Pitta by its much smaller size, its black throat, its lack of a pale whisker mark, and its more extensive ruddy coloration on the head. Juveniles look entirely different, presenting a dull brown plumage with blue accents on the rump and tail, and a horn-colored bill tipped and based with a pale shade.", 
+
+"bird_41_behavior":
+"It lives either singly or in pairs and is known to be fairly tame, yet it remains visually inconspicuous as it quietly forages on the ground through leaf litter. Its song is a highly unique, two-part quivering whistle: the first part is a long, hollow, rising, and wavering 'wwaaaaauuup' or 'waaaaaaopop', while the second part is a mournful, descending 'aaaaawwwwww' or 'aaaaawwwwwow'. When alarmed, it gives off a sharp, piercing 'whit' call.",
+"bird_42_about":
+"The Pygmy Flowerpecker (Dicaeum pygmaeum) is an exceptionally tiny songbird native to the Philippines. Living up to its name, it is recognized as one of the smallest birds in the country, known for its highly energetic movements and persistent, high-pitched vocalizations.", 
+
+"bird_42_habitat":
+"This species is common and active in the canopy or high understory of forests, forest edges, and secondary growth. It is primarily found in the lowlands up to middle elevations in the mountains, usually staying below 1000 meters, though it has occasionally been recorded higher.", 
+
+"bird_42_description":
+"An exceptionally tiny bird measuring just 77 to 84 mm (3 to 3.3 inches) in length, featuring a short, thin, and slightly curved bill. It has gray sides, a whitish color stretching from the throat down to the belly, and yellowish coloration on the rump, under the base of the tail, and along the edges of the wing feathers. It exhibits distinct differences between sexes: males have a narrow white throat that contrasts sharply with a dark, slightly glossy blackish head and upperparts, along with a yellowish belly. Females feature a grayish head that contrasts with an olive-green back and a lighter olive rump. While it shares structural similarities with the Scarlet-collared, Black-belted, and Red-keeled Flowerpeckers, it can be easily distinguished by the complete lack of red on its underparts.", 
+
+"bird_42_behavior":
+"It is a noisy, restless, and fast-moving bird that flits constantly through the treetops to feed on mistletoe berries, fruits, and nectar. Its voice includes a loud, randomly spaced 'tip tip...' or a regular 'tuk!' call, which sounds remarkably like tapping two small pebbles together. This is sometimes mixed with a high-pitched, piping 'tsii!' note.",
+
+"desc_hanging_parrot": "Known locally as 'Colasisi or Kulasisi', this small bright green bird sleeps upside down like a bat! It loves fruits and nectar, helping spread seeds across the forest.",
+  "desc_luzon_hornbill": "Famous for its large curved bill and loud calls, this canopy bird is a key fruit-eater that helps plant new trees across the forest.",
+  "desc_drongo_cuckoo": "A glossy black bird heard before it is seen. It uses distinct whistling calls and feeds on insects to keep the ecosystem balanced.",
+  "desc_pygmy_woodpecker": "One of the smallest woodpeckers in the country! It scales tree trunks to hunt pests under the bark, keeping forest trees healthy.",
+  "desc_coucal": "Recognized by its chestnut-colored wings and deep booming call. It hunts for insects and small pests near the forest floor."
+
+}

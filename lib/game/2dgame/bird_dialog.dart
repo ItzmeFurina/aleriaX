@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class BirdDialog extends StatefulWidget {
   final String imagePath;
@@ -57,12 +58,12 @@ class _BirdDialogState extends State<BirdDialog> {
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text(
-          "Tumpak! 🎉",
-          style: TextStyle(color: Color(0xFF388E3C), fontWeight: FontWeight.bold),
+        title: Text(
+          tr('bird_correct_title'),
+          style: const TextStyle(color: Color(0xFF388E3C), fontWeight: FontWeight.bold),
         ),
         content: Text(
-          widget.trivia,
+          tr(widget.trivia),
           style: const TextStyle(fontSize: 16),
         ),
         actions: [
@@ -70,7 +71,7 @@ class _BirdDialogState extends State<BirdDialog> {
             onPressed: () {
               Navigator.pop(ctx);
             },
-            child: const Text("Awesome!"),
+            child: Text(tr('awesome')),
           )
         ],
       ),
@@ -100,10 +101,10 @@ class _BirdDialogState extends State<BirdDialog> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
-                    "📸 I-identify ang Ibon!",
+                  Text(
+                    tr('identify_bird_title'),
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   ),
                   const SizedBox(height: 10),
                   
@@ -127,7 +128,7 @@ class _BirdDialogState extends State<BirdDialog> {
                     decoration: InputDecoration(
                       isDense: true, // Ginawang manipis
                       contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                      hintText: "Anong ibon ito?",
+                      hintText: tr('bird_hint'),
                       filled: true,
                       fillColor: Colors.grey.shade200,
                       border: OutlineInputBorder(
@@ -144,12 +145,12 @@ class _BirdDialogState extends State<BirdDialog> {
                       ElevatedButton(
                         onPressed: () => Navigator.pop(context),
                         style: ElevatedButton.styleFrom(backgroundColor: Colors.grey),
-                        child: const Text("CANCEL", style: TextStyle(color: Colors.white)),
+                        child: Text(tr('cancel'), style: const TextStyle(color: Colors.white)),
                       ),
                       ElevatedButton(
                         onPressed: _checkAnswer,
                         style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF388E3C)),
-                        child: const Text("SUBMIT", style: TextStyle(color: Colors.white)),
+                        child: Text(tr('submit'), style: const TextStyle(color: Colors.white)),
                       )
                     ],
                   ),

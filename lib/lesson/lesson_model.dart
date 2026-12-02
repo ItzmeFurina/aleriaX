@@ -1,16 +1,72 @@
+import 'package:video_player/video_player.dart';
+
+class RestrictiveVideoPlayerController extends VideoPlayerController {
+  RestrictiveVideoPlayerController.asset(String assetPath) : super.asset(assetPath);
+
+  static bool hasNaturallyCompleted({
+    required Duration currentPosition,
+    required Duration duration,
+    Duration tolerance = const Duration(milliseconds: 250),
+  }) {
+    if (duration <= Duration.zero) {
+      return false;
+    }
+
+    return currentPosition + tolerance >= duration;
+  }
+
+  static bool shouldBlockForwardScrub({
+    required Duration currentPosition,
+    required Duration requestedPosition,
+    required Duration duration,
+    Duration tolerance = const Duration(milliseconds: 250),
+  }) {
+    if (requestedPosition <= currentPosition) {
+      return false;
+    }
+
+    if (duration <= Duration.zero) {
+      return false;
+    }
+
+    return currentPosition + tolerance < duration;
+  }
+
+  @override
+  Future<void> seekTo(Duration position) async {
+    final currentPosition = value.position;
+    final duration = value.duration;
+
+    // Keep the scrub bar visible for progress display, but block user-driven
+    // forward scrubbing while the video is still playing. This prevents a user
+    // from dragging the bar to the end and falsely marking the lesson complete.
+    final shouldBlock = shouldBlockForwardScrub(
+      currentPosition: currentPosition,
+      requestedPosition: position,
+      duration: duration,
+    );
+
+    if (shouldBlock) {
+      return super.seekTo(currentPosition);
+    }
+
+    return super.seekTo(position);
+  }
+}
+
 class LessonData {
   final int moduleId;
-  final String title;
-  final String description;
+  final String titleKey;
+  final String descriptionKey;
   final String videoPath;
-  final List<String> ecoTips;
+  final List<String> ecoTipsKeys;
 
   LessonData({
     required this.moduleId,
-    required this.title,
-    required this.description,
+    required this.titleKey,
+    required this.descriptionKey,
     required this.videoPath,
-    required this.ecoTips,
+    required this.ecoTipsKeys,
   });
 }
 
@@ -18,55 +74,54 @@ class LessonData {
 final List<LessonData> denrLessons = [
   LessonData(
     moduleId: 1,
-    title: "Mt. Palay-Palay Overview",
-    description:
-        "Mt. Palay-Palay is a protected forest area in the Philippines rich with biodiversity. "
-        "Located in the Calabarzon region, this mountain sanctuary is home to unique flora and fauna. "
-        "It serves as a critical habitat for endemic bird species and provides essential ecosystem services. "
-        "Learning about this mountain helps us understand the importance of forest conservation.",
-    videoPath: "assets/mp4/kokoro.mp4",
-    ecoTips: [
-      "Respect wildlife habitats",
-      "Avoid littering in protected areas",
-      "Stick to marked trails",
-      "Do not pick endangered plants",
-      "Report environmental violations"
+    titleKey: "lesson_1_title",
+    descriptionKey: "lesson_1_description",
+    videoPath: "assets/mp4/Module1.mp4",
+    ecoTipsKeys: [
+      "lesson_1_eco_tip_1",
+      "lesson_1_eco_tip_2",
+      "lesson_1_eco_tip_3",
+      "lesson_1_eco_tip_4",
+      "lesson_1_eco_tip_5",
     ],
   ),
   LessonData(
     moduleId: 2,
-    title: "What is Biodiversity?",
-    description:
-        "Biodiversity refers to the variety of all living things on Earth. "
-        "It includes plants, animals, fungi, microorganisms, and the ecosystems where they live. "
-        "It also covers the differences within species, between species, and between ecosystems. "
-        "The richer the biodiversity, the healthier and more stable the environment becomes. "
-        "Mt. Palay-Palay is an example of high biodiversity in the Philippines.",
-    videoPath: "assets/mp4/kokoro.mp4",
-    ecoTips: [
-      "Plant native trees",
-      "Reduce plastic usage",
-      "Support local conservation",
-      "Learn about endemic species",
-      "Share biodiversity knowledge"
+    titleKey: "lesson_2_title",
+    descriptionKey: "lesson_2_description",
+    videoPath: "assets/mp4/Module2.mp4",
+    ecoTipsKeys: [
+      "lesson_2_eco_tip_1",
+      "lesson_2_eco_tip_2",
+      "lesson_2_eco_tip_3",
+      "lesson_2_eco_tip_4",
+      "lesson_2_eco_tip_5",
     ],
   ),
   LessonData(
     moduleId: 3,
-    title: "Avian Species Conservation",
-    description:
-        "Learn about the endemic birds of Mt. Palay-Palay and why their conservation is critical. "
-        "The mountain is home to several bird species found nowhere else in the world. "
-        "These avian species play important roles in seed dispersal and pest control. "
-        "Understanding their behavior and habitat needs helps us protect them effectively. "
-        "Bird watching is also an eco-friendly activity that supports local communities.",
-    videoPath: "assets/mp4/kokoro.mp4",
-    ecoTips: [
-      "Do not feed wild birds",
-      "Keep a safe distance when observing",
-      "Report illegal poaching",
-      "Support bird sanctuaries",
-      "Practice responsible bird watching"
+    titleKey: "lesson_3_title",
+    descriptionKey: "lesson_3_description",
+    videoPath: "assets/mp4/Module3.mp4",
+    ecoTipsKeys: [
+      "lesson_3_eco_tip_1",
+      "lesson_3_eco_tip_2",
+      "lesson_3_eco_tip_3",
+      "lesson_3_eco_tip_4",
+      "lesson_3_eco_tip_5",
+    ],
+  ),
+  LessonData(
+    moduleId: 4,
+    titleKey: "lesson_4_title",
+    descriptionKey: "lesson_4_description",
+    videoPath: "assets/mp4/Module4.mp4",
+    ecoTipsKeys: [
+      "lesson_4_eco_tip_1",
+      "lesson_4_eco_tip_2",
+      "lesson_4_eco_tip_3",
+      "lesson_4_eco_tip_4",
+      "lesson_4_eco_tip_5",
     ],
   ),
 ];

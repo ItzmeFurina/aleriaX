@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -157,6 +158,21 @@ class _ModulesScreenState extends State<ModulesScreen> {
     }
   }
 
+  int _parseProgressId(dynamic id) {
+    if (id is int) return id;
+    if (id is double) return id.toInt();
+    if (id is String) return int.tryParse(id) ?? 0;
+    return 0;
+  }
+
+  int _parseInt(dynamic value) {
+    if (value is int) return value;
+    if (value is double) return value.toInt();
+    if (value is String) return int.tryParse(value) ?? 0;
+    if (value is num) return value.toInt();
+    return 0;
+  }
+
   void completeModule(int moduleId, {int points = 10}) async {
     bool newlyUnlocked = false;
     if (widget.isGuest) {
@@ -171,26 +187,34 @@ class _ModulesScreenState extends State<ModulesScreen> {
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) return;
       try {
-        final doc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
-        if (doc.exists) {
-          final List progress = doc.data()?['progress'] ?? [];
-          if (!progress.any((m) => m['id'] == moduleId)) {
-            newlyUnlocked = true;
-            final moduleMap = kModules.firstWhere((m) => m["id"] == moduleId);
-            final title = moduleMap["title"] as String;
-            await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-              'progress': FieldValue.arrayUnion([{'id': moduleId, 'title': title, 'completed': true}]),
-              'points': FieldValue.increment(points),
-            }, SetOptions(merge: true));
-          }
+        final docRef = FirebaseFirestore.instance.collection('users').doc(user.uid);
+        final doc = await docRef.get();
+        final List progress = doc.data()?['progress'] ?? [];
+
+        if (!progress.any((m) => _parseProgressId(m is Map ? m['id'] : null) == moduleId)) {
+          newlyUnlocked = true;
+          final moduleMap = kModules.firstWhere((m) => m["id"] == moduleId);
+          final title = moduleMap["titleKey"] != null
+              ? tr(moduleMap["titleKey"] as String)
+              : moduleMap["title"] as String;
+          await docRef.set({
+            'progress': FieldValue.arrayUnion([{'id': moduleId, 'title': title, 'completed': true}]),
+            if (points > 0) 'points': FieldValue.increment(points),
+          }, SetOptions(merge: true));
         }
-      } catch (e) { debugPrint("Error: $e"); }
+      } catch (e) {
+        debugPrint("Error: $e");
+      }
     }
-    if (newlyUnlocked && moduleId < kModules.length) {
+    if (newlyUnlocked) {
+      final nextModuleId = moduleId < kModules.length ? moduleId + 1 : moduleId;
       showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (context) => UnlockSuccessDialog(completedId: moduleId, unlockedId: moduleId + 1),
+        builder: (context) => UnlockSuccessDialog(
+          completedId: moduleId,
+          unlockedId: nextModuleId,
+        ),
       );
     }
   }
@@ -215,12 +239,17 @@ class _ModulesScreenState extends State<ModulesScreen> {
             final data = snapshot.data!.data() as Map<String, dynamic>?;
             if (data != null) {
               displayName = data['fullName'] ?? "Explorer";
-              points = data['points'] ?? 0;
-              streak = data['streak'] ?? 0;
+              points = _parseInt(data['points']);
+              streak = _parseInt(data['streak']);
               lastClaimTimestamp = data['lastClaimDate'] as Timestamp?;
               final progress = List<dynamic>.from(data['progress'] ?? []);
               if (progress.isNotEmpty) {
-                unlockedLevel = (progress.map((m) => m['id'] as int).reduce((a, b) => a > b ? a : b)) + 1;
+                final validIds = progress
+                    .map<int>((m) => _parseProgressId(m is Map ? m['id'] : null))
+                    .where((id) => id > 0);
+                if (validIds.isNotEmpty) {
+                  unlockedLevel = validIds.reduce((a, b) => a > b ? a : b) + 1;
+                }
               }
             }
           }
@@ -286,9 +315,9 @@ class _ModulesScreenState extends State<ModulesScreen> {
                               ),
                             ),
                             const SizedBox(width: 10),
-                            const Text(
-                              "LEARNING TRAIL", 
-                              style: TextStyle(
+                            Text(
+                              tr('learning_trail'), 
+                              style: const TextStyle(
                                 fontSize: 14, 
                                 fontWeight: FontWeight.w900, 
                                 color: denrDarkGreen, 
@@ -373,8 +402,8 @@ class _ModulesScreenState extends State<ModulesScreen> {
                     return FadeInUp(
                       delay: Duration(milliseconds: 100 * index),
                       child: ModuleCard(
-                        title: m["title"] as String? ?? "Module",
-                        description: m["description"] as String? ?? "",
+                        title: m["titleKey"] != null ? tr(m["titleKey"] as String) : m["title"] as String? ?? "Module",
+                        description: m["descriptionKey"] != null ? tr(m["descriptionKey"] as String) : m["description"] as String? ?? "",
                         time: m["time"] as String? ?? "0 min",
                         imagePath: m["imagePath"] as String?, 
                         topics: (m["topics"] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? ["Ecosystems", "Nature"],

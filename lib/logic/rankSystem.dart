@@ -3,19 +3,19 @@ import 'package:flutter/material.dart';
 class RankSystem {
   // --- RANK NAMES & LOGIC (Updated Thresholds) ---
   static String calculateRank(int modulesDone) {
-    if (modulesDone >= 8) return "Legendary Guardian"; // 🔥 Module 8
-    if (modulesDone >= 5) return "Expert Explorer";    // 🔥 Module 5
-    if (modulesDone >= 3) return "Silver Scout";       // 🔥 Module 3
+    if (modulesDone >= 4) return "Legendary";
+    if (modulesDone >= 3) return "Gold Explorer";
+    if (modulesDone >= 2) return "Silver Scout";
     if (modulesDone >= 1) return "Bronze Novice";
     return "Eco Newbie";
   }
 
   // --- PROGRESS TRACKER (Para sa text sa Profile) ---
   static String getNextRankRequirement(int modulesDone) {
-    if (modulesDone < 1) return "Complete 1 module for Bronze";
-    if (modulesDone < 3) return "Complete ${3 - modulesDone} more for Silver";
-    if (modulesDone < 5) return "Complete ${5 - modulesDone} more for Expert";
-    if (modulesDone < 8) return "Complete ${8 - modulesDone} more for Legend";
+    if (modulesDone < 1) return "Complete 1 module for Bronze Novice";
+    if (modulesDone < 2) return "Complete ${2 - modulesDone} more for Silver Scout";
+    if (modulesDone < 3) return "Complete ${3 - modulesDone} more for Gold Explorer";
+    if (modulesDone < 4) return "Complete ${4 - modulesDone} more for Legendary Guardian";
     return "Maximum Rank Reached!";
   }
 

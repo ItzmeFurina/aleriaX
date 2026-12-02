@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 // Instructions dialog extracted to a separate file to keep screens clean.
 // Usage: import this file and call `showInstructionsDialog(context)` or
@@ -36,10 +37,10 @@ class InstructionsDialog extends StatelessWidget {
               const SizedBox(height: 20),
 
               // 2. TITLE
-              const Text(
-                'How to use the AleriaX',
+              Text(
+                tr('instructions_title'),
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 22, 
                   fontWeight: FontWeight.w900, 
                   color: _denrDarkGreen,
@@ -49,10 +50,10 @@ class InstructionsDialog extends StatelessWidget {
               const SizedBox(height: 20),
 
               // 3. INSTRUCTIONS
-              _buildInstructionRow(Icons.touch_app, 'Tap a module card to open its lessons.'),
-              _buildInstructionRow(Icons.lock_open, 'Complete lessons to unlock the next module and earn points.'),
-              _buildInstructionRow(Icons.trending_up, 'Watch your progress and streak at the top of the screen.'),
-              _buildInstructionRow(Icons.card_giftcard, 'Claim the daily bonus to maintain your streak and earn rewards.'),
+              _buildInstructionRow(Icons.touch_app, tr('instructions_step_1')),
+              _buildInstructionRow(Icons.lock_open, tr('instructions_step_2')),
+              _buildInstructionRow(Icons.trending_up, tr('instructions_step_3')),
+              _buildInstructionRow(Icons.card_giftcard, tr('instructions_step_4')),
               
               const SizedBox(height: 16),
               
@@ -63,14 +64,14 @@ class InstructionsDialog extends StatelessWidget {
                   color: _denrPrimaryGreen.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(Icons.lightbulb_outline, color: _denrDarkGreen, size: 20),
-                    SizedBox(width: 10),
+                    const Icon(Icons.lightbulb_outline, color: _denrDarkGreen, size: 20),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Tip: Follow modules in order to unlock more content.',
-                        style: TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: _denrDarkGreen),
+                        tr('instructions_tip'),
+                        style: const TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: _denrDarkGreen),
                       ),
                     ),
                   ],
@@ -93,9 +94,9 @@ class InstructionsDialog extends StatelessWidget {
                     ),
                     elevation: 2,
                   ),
-                  child: const Text(
-                    'GOT IT',
-                    style: TextStyle(
+                  child: Text(
+                    tr('got_it'),
+                    style: const TextStyle(
                       fontSize: 16, 
                       fontWeight: FontWeight.w900, 
                       letterSpacing: 1
